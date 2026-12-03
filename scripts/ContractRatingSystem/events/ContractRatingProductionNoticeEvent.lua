@@ -43,23 +43,23 @@ end
 function ContractRatingProductionNoticeEvent:run(connection)
     if not connection:getIsServer() or g_currentMission == nil then return end
 
-    local name = self.productionName ~= "" and self.productionName or "Производственный рецепт"
+    local name = self.productionName ~= "" and TaigaLocalization.resolve(self.productionName) or TaigaLocalization.get("taiga_production_recipe_9232c")
     if self.kind == ContractRatingProductionNoticeEvent.PERMISSION then
-        InfoDialog.show("Недостаточно прав для управления производством: " .. name,
+        InfoDialog.show(TaigaLocalization.get("taiga_no_permission_to_manage_production_e562b") .. name,
             nil, nil, DialogElement.TYPE_WARNING)
         return
     end
 
     local message = string.format(
-        "%s: требуется рейтинг %d, текущий %g.",
+        TaigaLocalization.get("taiga_s_required_rating_d_current_g_320d1"),
         name, self.required, self.current)
 
     if self.kind == ContractRatingProductionNoticeEvent.DISABLED then
         g_currentMission:addIngameNotification(
             FSBaseMission.INGAME_NOTIFICATION_CRITICAL,
-            "Рецепт автоматически отключён. " .. message)
+            TaigaLocalization.get("taiga_recipe_automatically_disabled_f5f37") .. message)
     else
-        InfoDialog.show("Недостаточно рейтинга для включения рецепта. " .. message,
+        InfoDialog.show(TaigaLocalization.get("taiga_rating_too_low_to_enable_this_1e971") .. message,
             nil, nil, DialogElement.TYPE_WARNING)
     end
 end

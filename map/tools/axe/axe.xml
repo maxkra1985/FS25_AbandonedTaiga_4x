@@ -3,7 +3,7 @@
 	<storeData>
 		<name>$l10n_tool_axe</name>
 		<functions>
-			<function>Топор позволяет рубить деревья, как и бензопила, но он менее эффективен.</function>
+			<function>$l10n_taiga_the_axe_can_fell_trees_like_2f440</function>
 		</functions>
 		<image>map/tools/axe/store_siekiera.png</image>
 		<price>50</price>

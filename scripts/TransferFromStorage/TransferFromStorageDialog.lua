@@ -59,7 +59,7 @@ function TransferFromStorageDialog:refresh()
     self.rows = self.placeable:transferFromStorageGetEntries()
     local maxPage = math.max(1, math.ceil(#self.rows / TransferFromStorageDialog.PAGE_SIZE))
     self.page = math.min(self.page, maxPage)
-    self.pageText:setText(string.format("Страница %d / %d", self.page, maxPage))
+    self.pageText:setText(string.format(TaigaLocalization.get("taiga_page_d_d_f17db"), self.page, maxPage))
 
     -- Скрываем перелистывание целиком, когда все материалы умещаются
     -- на одной странице. На остальных страницах используем мышь/фокус,
@@ -89,14 +89,14 @@ function TransferFromStorageDialog:refresh()
                 button:setText(row.actionText)
                 button:setDisabled(self.pending)
             else
-                status:setText("Не помещается")
+                status:setText(TaigaLocalization.get("taiga_not_enough_space_9dca5"))
             end
         end
     end
     self.prevButton:setDisabled(self.page <= 1 or self.pending)
     self.nextButton:setDisabled(self.page >= maxPage or self.pending)
     if #self.rows == 0 then
-        self.messageText:setText("На складе нет подходящих тюков или поддонов.")
+        self.messageText:setText(TaigaLocalization.get("taiga_there_are_no_suitable_bales_or_b7bb8"))
     end
 end
 
@@ -106,13 +106,13 @@ function TransferFromStorageDialog:requestTransfer(index)
     local row = self.rows[(self.page - 1) * TransferFromStorageDialog.PAGE_SIZE + index]
     if row == nil or not row.fits then return end
     self.pending = true
-    self.messageText:setText("Передача...")
+    self.messageText:setText(TaigaLocalization.get("taiga_transferring_8a0c3"))
     self:refresh()
     if not TransferFromStorageEvent.sendRequest(
         self.placeable, row.isBale, row.fillType, row.amount
     ) then
         self.pending = false
-        self.messageText:setText("Нет соединения с сервером.")
+        self.messageText:setText(TaigaLocalization.get("taiga_no_connection_to_the_server_2b408"))
         self:refresh()
     end
 end
@@ -169,7 +169,7 @@ function TransferFromStorageDialog.onTransferResult(placeable, success, message)
     local dialog = TransferFromStorageDialog.INSTANCE
     if dialog == nil or dialog.placeable ~= placeable then return end
     dialog.pending = false
-    dialog.messageText:setText(message or "")
+    dialog.messageText:setText(TaigaLocalization.resolveMessage(message))
     -- На клиенте ObjectStorage обновляется через штатный dirtyFlag с
     -- задержкой. Не показываем старые количества как окончательные.
     dialog.refreshTimer = success and 1400 or 100

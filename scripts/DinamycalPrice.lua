@@ -248,13 +248,13 @@ function DinamycalPriceTaxEvent:run(connection)
         return
     end
     if g_currentMission:getFarmId() == self.farmId then
-        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, self.message)
+        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, TaigaLocalization.resolveMessage(self.message))
     end
 end
 
 function DinamycalPrice:notifyFarmTax(farmId, message)
     if g_currentMission:getFarmId() == farmId then
-        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, message)
+        g_currentMission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_INFO, TaigaLocalization.resolveMessage(message))
     end
     if g_server ~= nil then
         g_server:broadcastEvent(DinamycalPriceTaxEvent.new(farmId, message), false)
@@ -465,13 +465,13 @@ function DinamycalPrice:calculateTax()
 
                 local message
                 if fullYears < 3 then
-                    message = string.format("Налог с продаж: 0 (льготный период, оборот %.0f)", daily)
+                    message = TaigaLocalization.message("taiga_sales_tax_grace_period_turnover_f_eac72", daily)
                 elseif amount == 0 then
-                    message = string.format("Налог с продаж: 0 (оборот %.0f, необлагаемый предел %.0f)",
+                    message = TaigaLocalization.message("taiga_sales_tax_turnover_f_tax_free_74add",
                         daily, limits[1] * difficultyMultiplier)
                 else
-                    message = string.format("Налог с продаж: %s (оборот %.0f, ставка %.0f%%)",
-                        g_i18n:formatMoney(amount, 0, true, true), daily, rate * 100)
+                    message = TaigaLocalization.message("taiga_sales_tax_s_turnover_f_rate_68a31",
+                        "money:" .. tostring(amount), daily, rate * 100)
                 end
 
                 self.taxSalesBaseline[farmId] = total
@@ -536,13 +536,13 @@ function DinamycalPrice:calculateTax()
 
             local message
             if fullYears < 3 then
-                message = string.format("Налог с продаж: 0 (льготный период, оборот %.0f)", daily)
+                message = TaigaLocalization.message("taiga_sales_tax_grace_period_turnover_f_eac72", daily)
             elseif amount == 0 then
-                message = string.format("Налог с продаж: 0 (оборот %.0f, необлагаемый предел %.0f)",
+                message = TaigaLocalization.message("taiga_sales_tax_turnover_f_tax_free_74add",
                     daily, limits[1] * difficultyMultiplier)
             else
-                message = string.format("Налог с продаж: %s (оборот %.0f, ставка %.0f%%)",
-                    g_i18n:formatMoney(amount, 0, true, true), daily, rate * 100)
+                message = TaigaLocalization.message("taiga_sales_tax_s_turnover_f_rate_68a31",
+                    "money:" .. tostring(amount), daily, rate * 100)
             end
             self:notifyFarmTax(farmId, message)
         end

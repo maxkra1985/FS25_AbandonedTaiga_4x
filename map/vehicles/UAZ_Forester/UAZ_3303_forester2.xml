@@ -5,6 +5,7 @@
 		<name>
 			<en>The UAZ-3303 is a four-wheel drive, all-terrain vehicle produced by the Ulyanovsk Automobile Plant from 1965 to 1985. A modification for transporting logs.</en>
 			<ru>УАЗ-3303 – полноприводной автомобиль повышенной проходимости, который серийно выпускался Ульяновским автомобильным заводом с 1965-го по 1985-й год. Модификация для перевозки брёвен.</ru>
+            <de>Der UAZ-3303 ist ein allradgetriebenes Geländefahrzeug, das von 1965 bis 1985 im Automobilwerk Uljanowsk gebaut wurde. Ausführung für den Stammtransport.</de>
 		</name>
 		<specs>
 			<power>72</power>
@@ -392,7 +393,7 @@
 		</tensionBeltsConfigurations>
 	</tensionBelts>
 	
-	<baseColorConfigurations price="500" useDefaultColors="true" title="Шасси">
+	<baseColorConfigurations price="500" useDefaultColors="true" title="$l10n_taiga_chassis_b71e6">
 		<baseColorConfiguration name="AEBI_White"		color="0.5 0.5 0.5"/>
 		<baseColorConfiguration name="AEBI_Green"		color="0.075 0.083 0.032"/>
 		<baseColorConfiguration name="FARMTECH_YELLOW1"	color="0.242 0.203 0.07"/>

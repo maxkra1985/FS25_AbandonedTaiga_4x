@@ -3,7 +3,7 @@
 	<annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
 
 	<storeData>
-		<name>Клубничное варенье</name>
+		<name>$l10n_taiga_strawberry_jam_a3218</name>
 		<image>map/placeables/FarmWithBeds/pallets/StrawberryJam/hudStrawberryJam.dds" </image>
 		<price>500</price>
 		<showInStore>false</showInStore>

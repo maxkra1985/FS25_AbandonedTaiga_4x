@@ -12,15 +12,15 @@ ContractRatingDialog.ROWS_PER_PAGE = 8
 ContractRatingDialog.INSTANCE = nil
 ContractRatingDialog.baseDirectory = nil
 ContractRatingDialog.TYPE_TITLES = {
-    deadwoodMission = "Очистка сухостоя",
-    treeTransportMission = "Перевозка древесины",
-    destructibleRockMission = "Разбивание камней",
-    taigaSupplyMission = "Поставка продукции",
-    taigaLoggingMission = "Лесозаготовка",
-    taigaPlantingMission = "Посадка леса",
-    taigaQuestClearingMission = "Расчистка участка",
-    taigaQuestConstructionMission = "Строительство",
-    taigaQuestLandscapingMission = "Благоустройство"
+    deadwoodMission = TaigaLocalization.get("taiga_deadwood_removal_e143d"),
+    treeTransportMission = TaigaLocalization.get("taiga_timber_transport_d1f97"),
+    destructibleRockMission = TaigaLocalization.get("taiga_rock_breaking_e7274"),
+    taigaSupplyMission = TaigaLocalization.get("taiga_product_delivery_90867"),
+    taigaLoggingMission = TaigaLocalization.get("taiga_logging_dc735"),
+    taigaPlantingMission = TaigaLocalization.get("taiga_tree_planting_e6572"),
+    taigaQuestClearingMission = TaigaLocalization.get("taiga_plot_clearing_45045"),
+    taigaQuestConstructionMission = TaigaLocalization.get("taiga_construction_ba4c6"),
+    taigaQuestLandscapingMission = TaigaLocalization.get("taiga_landscaping_11289")
 }
 
 -- Создаёт контроллер независимого диалога.
@@ -76,7 +76,7 @@ function ContractRatingDialog:getRows(ledger, farmId)
                 rows[#rows + 1] = {
                     text = string.format("%d. %s   %+g   (%g → %g)",
                         i, title, entry.delta, entry.before, entry.after),
-                    detail = string.format("Операция: %s   Попытка: %s",
+                    detail = string.format(TaigaLocalization.get("taiga_transaction_s_attempt_s_d744c"),
                         entry.id, entry.attemptId)
                 }
             end
@@ -87,7 +87,7 @@ function ContractRatingDialog:getRows(ledger, farmId)
             local allowed = ledger:getRating(farmId) >= required
             rows[#rows + 1] = {
                 text = string.format("%s: %d   [%s]",
-                    title, required, allowed and "ДОСТУПНО" or "ЗАКРЫТО"),
+                    title, required, allowed and TaigaLocalization.get("taiga_available_5af5f") or TaigaLocalization.get("taiga_locked_938b4")),
                 sortKey = required * 1000 .. typeName
             }
         end
@@ -105,9 +105,9 @@ end
 function ContractRatingDialog:refresh()
     local ledger, farmId = self:getCurrentLedger()
     if ledger == nil then
-        self.ratingText:setText("Рейтинг: недоступен")
-        self.farmText:setText("Выберите ферму, чтобы увидеть её рейтинг.")
-        self.headerText:setText("Нет доступных данных")
+        self.ratingText:setText(TaigaLocalization.get("taiga_rating_unavailable_e8d4f"))
+        self.farmText:setText(TaigaLocalization.get("taiga_select_a_farm_to_view_its_456f7"))
+        self.headerText:setText(TaigaLocalization.get("taiga_no_data_available_11e48"))
         self.summaryText:setText("")
         for index = 1, ContractRatingDialog.ROWS_PER_PAGE do
             self["entryText" .. index]:setText("")
@@ -121,13 +121,13 @@ function ContractRatingDialog:refresh()
     self.farmId = farmId
     local rating = ledger:getRating(farmId)
     local farm = g_farmManager:getFarmById(farmId)
-    self.ratingText:setText(string.format("РЕЙТИНГ: %g", rating))
-    self.farmText:setText(string.format("Ферма: %s (ID %d)",
+    self.ratingText:setText(string.format(TaigaLocalization.get("taiga_rating_g_c018e"), rating))
+    self.farmText:setText(string.format(TaigaLocalization.get("taiga_farm_s_id_d_89f86"),
         farm.name or tostring(farmId), farmId))
     self.filterOption:setVisible(self.section == 1)
     self.headerText:setText(self.section == 1
-        and "ЗАВЕРШЁННЫЕ КОНТРАКТЫ, ИЗМЕНИВШИЕ РЕЙТИНГ"
-        or "ПОРОГИ ДОСТУПА К КОНТРАКТАМ")
+        and TaigaLocalization.get("taiga_completed_contracts_that_changed_the_rating_65116")
+        or TaigaLocalization.get("taiga_contract_access_thresholds_f0d9c"))
 
     local rows = self:getRows(ledger, farmId)
     local pages = math.max(1,
@@ -148,10 +148,10 @@ function ContractRatingDialog:refresh()
 
     if self.section == 1 then
         self.summaryText:setText(string.format(
-            "Записей: %d. Показаны только рейтинговые результаты. Полная история попыток пока не ведётся.",
+            TaigaLocalization.get("taiga_entries_d_only_results_affecting_the_fc989"),
             #rows))
     else
-        self.summaryText:setText("Проверка допуска к будущим рецептам будет выполняться сервером по рейтингу фермы.")
+        self.summaryText:setText(TaigaLocalization.get("taiga_the_server_checks_recipe_access_against_75dc0"))
     end
 end
 
@@ -161,9 +161,9 @@ function ContractRatingDialog:onOpen()
     self.section = 1
     self.filter = 1
     self.page = 1
-    self.sectionOption:setTexts({"История рейтинга", "Пороги контрактов"})
+    self.sectionOption:setTexts({TaigaLocalization.get("taiga_rating_history_69eac"), TaigaLocalization.get("taiga_contract_thresholds_de00f")})
     self.sectionOption:setState(1)
-    self.filterOption:setTexts({"Все результаты", "Начисления", "Штрафы"})
+    self.filterOption:setTexts({TaigaLocalization.get("taiga_all_results_ccd29"), TaigaLocalization.get("taiga_gains_e04c9"), TaigaLocalization.get("taiga_penalties_c8a77")})
     self.filterOption:setState(1)
     if g_currentMission ~= nil and not g_currentMission:getIsServer() then
         ContractRatingSyncRequestEvent.sendEvent()
@@ -225,7 +225,7 @@ function ContractRatingDialog.appendContractsButton(frame)
     if frame.taigaRatingButton == nil then
         frame.taigaRatingButton = {
             inputAction = InputAction.MENU_EXTRA_1,
-            text = "Рейтинг и история",
+            text = TaigaLocalization.get("taiga_rating_and_history_a776a"),
             callback = ContractRatingDialog.show
         }
     end

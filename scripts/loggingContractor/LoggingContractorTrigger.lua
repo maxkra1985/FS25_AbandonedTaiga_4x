@@ -67,7 +67,7 @@ end
 function LoggingContractorTriggerActivatable.new(trigger)
     local self = setmetatable({}, LoggingContractorTriggerActivatable_mt)
     self.trigger = trigger
-    self.activateText = "Подрядчики на лесоповал"
+    self.activateText = TaigaLocalization.get("taiga_logging_contractors_73581")
 
     return self
 end

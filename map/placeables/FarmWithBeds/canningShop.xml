@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="productionPointWithStorage" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Консервация овощей и ягод</name>
+		<name>$l10n_taiga_vegetable_and_berry_preserving_10197</name>
 		<image>map/placeables/ConstructibleBuildings.dds</image>
 		<functions>
-			<function>Домик на хуторе с местом для консервации овощей и ягод.</function>
-			<function>Также есть склад для хранения поддонов.</function>
+			<function>$l10n_taiga_farmstead_house_with_a_vegetable_and_b6ca2</function>
+			<function>$l10n_taiga_includes_pallet_storage_0b07f</function>
 		</functions>
 		<price>50000</price>
 		<canBeSold>true</canBeSold>
@@ -80,7 +80,7 @@
 
 	<productionPoint>
 		<productions sharedThroughputCapacity="true">
-			<production id="barrel_cabbage" name="Квашенная капуста" cyclesPerHour="4" costsPerActiveHour="8">
+			<production id="barrel_cabbage" name="$l10n_taiga_sauerkraut_cf5bc" cyclesPerHour="4" costsPerActiveHour="8">
 				<inputs>
 					<input fillType="WHITECABBAGE" amount="100"/>
 					<input fillType="salt" amount="20"/>
@@ -90,7 +90,7 @@
 					<output fillType="barrel_cabbage" amount="100"/>
 				</outputs>
 			</production>
-			<production id="barrel_cucumbers" name="Бочковые огурцы" cyclesPerHour="4" costsPerActiveHour="8">
+			<production id="barrel_cucumbers" name="$l10n_taiga_barrel_pickled_cucumbers_bb6ae" cyclesPerHour="4" costsPerActiveHour="8">
 				<inputs>
 					<input fillType="CUCUMBER" amount="100"/>
 					<input fillType="salt" amount="20"/>
@@ -100,7 +100,7 @@
 					<output fillType="barrel_cucumbers" amount="100"/>
 				</outputs>
 			</production>
-			<production id="barrel_tomatoes" name="Бочковые помидоры" cyclesPerHour="4" costsPerActiveHour="8">
+			<production id="barrel_tomatoes" name="$l10n_taiga_barrel_pickled_tomatoes_c7a7d" cyclesPerHour="4" costsPerActiveHour="8">
 				<inputs>
 					<input fillType="TOMATO" amount="100"/>
 					<input fillType="salt" amount="20"/>
@@ -110,7 +110,7 @@
 					<output fillType="barrel_tomatoes" amount="100"/>
 				</outputs>
 			</production>
-			<production id="jar_strawberryJam" name="клубничное варенье" cyclesPerHour="4" costsPerActiveHour="8">
+			<production id="jar_strawberryJam" name="$l10n_taiga_strawberry_jam_a3218" cyclesPerHour="4" costsPerActiveHour="8">
 				<inputs>
 					<input fillType="STRAWBERRY" amount="100"/>
 					<input fillType="SUGAR" amount="15"/>
@@ -170,12 +170,12 @@
 		<playerTrigger node="storagePlayerTrigger" />
 		<objectTrigger node="objectTrigger" />
 		<transferFromStorage playerTrigger="transferFromStorageTrigger">
-			<destination fillType="SUGAR" target="productionStorage" actionText="В производство"/>
-			<destination fillType="salt" target="productionStorage" actionText="В производство"/>
-			<destination fillType="TOMATO" target="productionStorage" actionText="В производство"/>
-			<destination fillType="CUCUMBER" target="productionStorage" actionText="В производство"/>
-			<destination fillType="WHITECABBAGE" target="productionStorage" actionText="В производство"/>
-			<destination fillType="STRAWBERRY" target="productionStorage" actionText="В производство"/>
+			<destination fillType="SUGAR" target="productionStorage" actionText="$l10n_taiga_to_production_2f124"/>
+			<destination fillType="salt" target="productionStorage" actionText="$l10n_taiga_to_production_2f124"/>
+			<destination fillType="TOMATO" target="productionStorage" actionText="$l10n_taiga_to_production_2f124"/>
+			<destination fillType="CUCUMBER" target="productionStorage" actionText="$l10n_taiga_to_production_2f124"/>
+			<destination fillType="WHITECABBAGE" target="productionStorage" actionText="$l10n_taiga_to_production_2f124"/>
+			<destination fillType="STRAWBERRY" target="productionStorage" actionText="$l10n_taiga_to_production_2f124"/>
 		</transferFromStorage>
 		<spawnAreas>
 			<spawnArea startNode="spawnAreaStart01" endNode="spawnAreaEnd01"/>

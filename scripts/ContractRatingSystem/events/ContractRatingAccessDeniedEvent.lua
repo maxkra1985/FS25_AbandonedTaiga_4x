@@ -31,7 +31,7 @@ function ContractRatingAccessDeniedEvent:run(connection)
     end
     InfoDialog.show(
         string.format(
-            "Недостаточно рейтинга для принятия контракта. Требуется: %d; текущий: %d.",
+            TaigaLocalization.get("taiga_rating_too_low_to_accept_this_f8bbc"),
             self.required, self.current
         ),
         nil, nil, DialogElement.TYPE_WARNING

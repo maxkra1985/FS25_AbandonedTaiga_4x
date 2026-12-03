@@ -180,12 +180,12 @@
 		<playerTrigger node="storagePlayerTrigger" />
 		<objectTrigger node="objectTrigger" />
 		<transferFromStorage playerTrigger="transferFromStorageTrigger">
-			<destination fillType="DRYGRASS_WINDROW" target="husbandryFood" actionText="В кормушку"/>
-			<destination fillType="GRASS_WINDROW" target="husbandryFood" actionText="В кормушку"/>
-			<destination fillType="SILAGE" target="husbandryFood" actionText="В кормушку"/>
+			<destination fillType="DRYGRASS_WINDROW" target="husbandryFood" actionText="$l10n_taiga_to_feeding_trough_cc330"/>
+			<destination fillType="GRASS_WINDROW" target="husbandryFood" actionText="$l10n_taiga_to_feeding_trough_cc330"/>
+			<destination fillType="SILAGE" target="husbandryFood" actionText="$l10n_taiga_to_feeding_trough_cc330"/>
 			<!-- Моносмесь в тюках хранится как FORAGE и передаётся в кормушку. -->
-			<destination fillType="FORAGE" target="husbandryFood" actionText="В кормушку"/>
-			<destination fillType="STRAW" target="husbandryStraw" actionText="На подстилку"/>
+			<destination fillType="FORAGE" target="husbandryFood" actionText="$l10n_taiga_to_feeding_trough_cc330"/>
+			<destination fillType="STRAW" target="husbandryStraw" actionText="$l10n_taiga_for_bedding_f9efd"/>
 		</transferFromStorage>
 		<spawnAreas>
 			<spawnArea startNode="spawnAreaStart01" endNode="spawnAreaEnd01"/>
@@ -327,7 +327,7 @@
 	<constructible>
 		<stateMachine>
 			<states>
-				<state name="DESTROY_01" StateName="Начало разбора старых построек" class="ConstructibleStateBuilding" >
+				<state name="DESTROY_01" StateName="$l10n_taiga_starting_to_dismantle_old_buildings_962a6" class="ConstructibleStateBuilding" >
 					<toggleMesh node="Cattleshed"				active="false"	updatePhysics="true" />
 					<toggleMesh node="phase01_1"				active="false"	updatePhysics="true" />
 					<toggleMesh node="phase01_2"				active="false"	updatePhysics="true" />
@@ -395,7 +395,7 @@
 						<active template="constructibleActive"/>
 					</sounds>
 				</state>
-				<state name="DESTROY_02" StateName="Разбор старого навеса" class="ConstructibleStateBuilding" >
+				<state name="DESTROY_02" StateName="$l10n_taiga_dismantling_the_old_shelter_ff1d0" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_01_trash_01"		active="true"	updatePhysics="true"/>
 					<toggleMesh node="destroy_01_trash_02"		active="true"	updatePhysics="true"/>
 					<toggleMesh node="destroy_02_trash_01"		active="true"	updatePhysics="true"/>
@@ -404,7 +404,7 @@
 						<active template="constructibleActive"/>
 					</sounds>
 				</state>
-				<state name="DESTROY_03" StateName="Разбор старого здания коровника" class="ConstructibleStateBuilding" >
+				<state name="DESTROY_03" StateName="$l10n_taiga_dismantling_the_old_cow_barn_bb479" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_01"				active="false"	updatePhysics="true"/>
 					<toggleMesh node="destroy_02_trash_02"		active="true"	updatePhysics="true"/>
 					<toggleMesh node="destroy_02_trash_03"		active="true"	updatePhysics="true"/>
@@ -414,7 +414,7 @@
 						<active template="constructibleActive"/>
 					</sounds>
 				</state>
-				<state name="DESTROY_04" StateName="Вывоз мусора, очистка стройплощадки" class="ConstructibleStateBuilding" >
+				<state name="DESTROY_04" StateName="$l10n_taiga_removing_debris_and_clearing_the_site_54a2d" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_02"				active="false"	updatePhysics="true"/>
 					<toggleMesh node="destroy_02_trash_04"		active="true"	updatePhysics="true"/>
 					<toggleMesh node="destroy_02_truck"			active="true"	updatePhysics="true"/>
@@ -423,7 +423,7 @@
 						<active template="constructibleActive"/>
 					</sounds>
 				</state>
-				<state name="DESTROY_05" StateName="Подготовка материалов, разметка стройплощадки" class="ConstructibleStateBuilding" >
+				<state name="DESTROY_05" StateName="$l10n_taiga_preparing_materials_and_marking_out_the_33e72" class="ConstructibleStateBuilding" >
 					<toggleMesh node="Destroyable"				active="false"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"				amount = "50"	usagePerHour="125"/>
 					<input fillType="BUILDING_METAL"		 				amount = "50"	usagePerHour="125"/>
@@ -431,7 +431,7 @@
 						<active template="constructibleActive"/>
 					</sounds>
 				</state>
-				<state name="SETUP" StateName="Возведение каркаса здания" class="ConstructibleStateBuilding" >
+				<state name="SETUP" StateName="$l10n_taiga_building_the_frame_2c84c" class="ConstructibleStateBuilding" >
 					<toggleMesh node="concretMixer_01"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="concretMixer_02"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="concretMixer_03"			active="true"	updatePhysics="true"/>
@@ -448,7 +448,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_1" StateName="Бетонирование ограждений и оснований кормушек, бетонирование основания пристройки" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_1" StateName="$l10n_taiga_concreting_barriers_feeding_trough_bases_and_1ba17" class="ConstructibleStateBuilding" >
 					<toggleMesh node="boardsStacks"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase01_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase01_2"	active="true"	updatePhysics="true" />
@@ -461,7 +461,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_2" StateName="Возведение каркаса второй пристройки" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_2" StateName="$l10n_taiga_building_the_second_extension_frame_58c6e" class="ConstructibleStateBuilding" >
 					<toggleMesh node="cementBags"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase02_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase02_2"	active="true"	updatePhysics="true" />
@@ -473,7 +473,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_3" StateName="Возведение каркаса первой пристройки, установка стойл в коровнике" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_3" StateName="$l10n_taiga_building_the_first_extension_frame_and_301aa" class="ConstructibleStateBuilding" >
 					<toggleMesh node="phase03_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase03_2"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase03_3"	active="true"	updatePhysics="true" />
@@ -485,7 +485,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_4" StateName="Возведение стен пристроек" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_4" StateName="$l10n_taiga_building_extension_walls_9dfff" class="ConstructibleStateBuilding" >
 					<toggleMesh node="phase04_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase04_2"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase04_3"	active="true"	updatePhysics="true" />
@@ -502,7 +502,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_5" StateName="Возведение фронтонов пристроек" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_5" StateName="$l10n_taiga_building_extension_gables_3db8e" class="ConstructibleStateBuilding" >
 					<toggleMesh node="cementBricks"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase05_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase05_2"	active="true"	updatePhysics="true" />
@@ -520,7 +520,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_6" StateName="Обшивка стен коровника и первой пристройки" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_6" StateName="$l10n_taiga_cladding_the_cow_barn_and_first_0a83e" class="ConstructibleStateBuilding" >
 					<toggleMesh node="phase06_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase06_2"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase06_3"	active="true"	updatePhysics="true" />
@@ -535,7 +535,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_7" StateName="Возведение стен пристроек" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_7" StateName="$l10n_taiga_building_extension_walls_9dfff" class="ConstructibleStateBuilding" >
 					<toggleMesh node="phase07_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase07_2"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase07_3"	active="true"	updatePhysics="true" />
@@ -549,7 +549,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_8" StateName="Монтаж кровли, часть первая" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_8" StateName="$l10n_taiga_installing_roofing_part_cb19b" class="ConstructibleStateBuilding" >
 					<toggleMesh node="phase08_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase08_2"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase08_3"	active="true"	updatePhysics="true" />
@@ -563,7 +563,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_9" StateName="Монтаж кровли второй пристройки и ёмкостей для хранения молока" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_9" StateName="$l10n_taiga_installing_the_second_extension_roof_and_0d966" class="ConstructibleStateBuilding" >
 					<toggleMesh node="phase09_1"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase09_2"	active="true"	updatePhysics="true" />
 					<toggleMesh node="phase09_3"	active="true"	updatePhysics="true" />
@@ -577,7 +577,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_10" StateName="Монтаж электрики, остекленения крыши, ворот коровника" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_10" StateName="$l10n_taiga_installing_electrical_systems_roof_glazing_and_f5dc3" class="ConstructibleStateBuilding" >
 					<toggleMesh node="phase10_1" active="true"/>
 					<input fillType="INSTRUMENT"	amount = "50"	usagePerHour="50"/>
 					<sounds>

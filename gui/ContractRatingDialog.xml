@@ -8,7 +8,7 @@
         <ThreePartBitmap profile="fs25_dialogBgTopSmall"/>
         <ThreePartBitmap profile="fs25_dialogBgBottom"/>
         <GuiElement profile="taigaRatingContent">
-            <Text profile="taigaRatingTitle" text="РЕЙТИНГ И ИСТОРИЯ"/>
+            <Text profile="taigaRatingTitle" text="$l10n_taiga_rating_and_history_d7ff9"/>
             <Text profile="taigaRatingValue" id="ratingText"/>
             <Text profile="taigaRatingFarm" id="farmText"/>
             <MultiTextOption profile="taigaRatingOption" id="sectionOption" onClick="onClickSection" focusInit="onOpen"/>

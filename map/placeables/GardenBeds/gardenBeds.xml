@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="greenhouseSeasonal" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Грядки</name>
+		<name>$l10n_taiga_garden_beds_e63a2</name>
 		<functions>
 			<function>$l10n_function_productionPoint</function>
 		</functions>
@@ -100,7 +100,7 @@
 
 	<productionPoint>
 		<productions>
-			<production id="strawberry" name="Клубника" cyclesPerHour="128" costsPerActiveHour="0.1" minTemperature="5" optimalTemperatureMin="22" optimalTemperatureMax="28" maxTemperature="40" temperatureImpact="1.00" fertilizerFillType="FERTILIZER" fertilizerPerCycle="1" fertilizerFactor="1.8" growthHeatRequirement="70">
+			<production id="strawberry" name="$l10n_taiga_strawberries_f07b3" cyclesPerHour="128" costsPerActiveHour="0.1" minTemperature="5" optimalTemperatureMin="22" optimalTemperatureMax="28" maxTemperature="40" temperatureImpact="1.00" fertilizerFillType="FERTILIZER" fertilizerPerCycle="1" fertilizerFactor="1.8" growthHeatRequirement="70">
 				<inputs>
 					<input fillType="SEEDS" amount="1" allowbuying="true"/>
 					<input fillType="WATER" amount="5" allowbuying="false"/>
@@ -109,7 +109,7 @@
 					<output fillType="STRAWBERRY" amount="8"/>
 				</outputs>
 			</production>
-			<production id="cucumber" name="Огурцы" cyclesPerHour="64" costsPerActiveHour="0.1" minTemperature="10" optimalTemperatureMin="20" optimalTemperatureMax="27" maxTemperature="45" temperatureImpact="1.00" fertilizerFillType="FERTILIZER" fertilizerPerCycle="1" fertilizerFactor="1.8" growthHeatRequirement="65">
+			<production id="cucumber" name="$l10n_taiga_cucumbers_51509" cyclesPerHour="64" costsPerActiveHour="0.1" minTemperature="10" optimalTemperatureMin="20" optimalTemperatureMax="27" maxTemperature="45" temperatureImpact="1.00" fertilizerFillType="FERTILIZER" fertilizerPerCycle="1" fertilizerFactor="1.8" growthHeatRequirement="65">
 				<inputs>
 					<input fillType="SEEDS" amount="1" allowbuying="true"/>
 					<input fillType="WATER" amount="5" allowbuying="false"/>
@@ -118,7 +118,7 @@
 					<output fillType="CUCUMBER" amount="15"/>
 				</outputs>
 			</production>
-			<production id="tomato" name="Помидоры" cyclesPerHour="64" costsPerActiveHour="0.1" minTemperature="10" optimalTemperatureMin="18" optimalTemperatureMax="28" maxTemperature="40" temperatureImpact="0.60" fertilizerFillType="FERTILIZER" fertilizerPerCycle="1" fertilizerFactor="1.8" growthHeatRequirement="60">
+			<production id="tomato" name="$l10n_taiga_tomatoes_81f61" cyclesPerHour="64" costsPerActiveHour="0.1" minTemperature="10" optimalTemperatureMin="18" optimalTemperatureMax="28" maxTemperature="40" temperatureImpact="0.60" fertilizerFillType="FERTILIZER" fertilizerPerCycle="1" fertilizerFactor="1.8" growthHeatRequirement="60">
 				<inputs>
 					<input fillType="SEEDS" amount="1" allowbuying="true"/>
 					<input fillType="WATER" amount="5" allowbuying="false"/>
@@ -127,7 +127,7 @@
 					<output fillType="TOMATO" amount="10"/>
 				</outputs>
 			</production>
-			<production id="whitecabbage" name="Капуста" cyclesPerHour="32" costsPerActiveHour="0.1" minTemperature="5" optimalTemperatureMin="10" optimalTemperatureMax="20" maxTemperature="50" temperatureImpact="0.35" fertilizerFillType="FERTILIZER" fertilizerPerCycle="1" fertilizerFactor="1.8" growthHeatRequirement="50">
+			<production id="whitecabbage" name="$l10n_taiga_cabbage_7e170" cyclesPerHour="32" costsPerActiveHour="0.1" minTemperature="5" optimalTemperatureMin="10" optimalTemperatureMax="20" maxTemperature="50" temperatureImpact="0.35" fertilizerFillType="FERTILIZER" fertilizerPerCycle="1" fertilizerFactor="1.8" growthHeatRequirement="50">
 				<inputs>
 					<input fillType="SEEDS" amount="1" allowbuying="true"/>
 					<input fillType="WATER" amount="5" allowbuying="false"/>

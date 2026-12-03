@@ -3,7 +3,7 @@
 TaigaRadio = {}
 local TaigaRadio_mt = Class(TaigaRadio)
 TaigaRadio.CONFIG_FILENAME = "sounds/taigaRadio/tracks.xml"
-TaigaRadio.STATION_NAME = "Радио Заброшенная тайга"
+TaigaRadio.STATION_NAME = TaigaLocalization.get("taiga_abandoned_taiga_radio_b7ad3")
 
 -- Загружает каталог композиций. Длительность задаётся явно, потому что API
 -- streamed sample не предоставляет надёжного признака окончания MP3-трека.
@@ -58,7 +58,7 @@ function TaigaRadio.new(baseDirectory)
         end
 
         table.insert(self.tracks, {
-            title = title,
+            title = g_i18n:convertText(title, TaigaLocalization.MOD_NAME),
             filename = fullPath,
             speakerFilename = speakerFile,
             durationMs = durationMs

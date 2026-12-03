@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="toolShed" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Старая постройка с навесом</name>
+		<name>$l10n_taiga_old_building_with_shelter_ffc7b</name>
 		<functions>
-			<function>небольшое здание с навесом</function>
+			<function>$l10n_taiga_small_building_with_shelter_88891</function>
 		</functions>
 		<image>map/placeables/BarracaoMadeiraVelho/Casa.dds</image>
 		<price>0</price>

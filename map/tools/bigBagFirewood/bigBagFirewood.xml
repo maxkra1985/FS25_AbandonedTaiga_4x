@@ -3,7 +3,7 @@
 	<annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
 
 	<storeData>
-		<name>Мешок дров</name>
+		<name>$l10n_taiga_bag_of_firewood_96012</name>
 		<specs>
 			<weight ignore="true"/>
 		</specs>

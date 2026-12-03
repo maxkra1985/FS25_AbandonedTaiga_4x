@@ -153,7 +153,7 @@ local function addCompositeOwnerInfo(productionPoint, infoTable)
 end
 
 local function addCompositeProductionInfo(productionPoint, infoTable)
-    addHudSection(infoTable, "Производство")
+    addHudSection(infoTable, TaigaLocalization.get("taiga_cl_infoProduction"))
 
     local activeProductions = productionPoint.activeProductions or {}
     if #activeProductions > 0 then
@@ -178,7 +178,7 @@ local function addCompositeProductionInfo(productionPoint, infoTable)
 end
 
 local function addCompositeProductionStorageInfo(productionPoint, infoTable)
-    addHudSection(infoTable, "Производственное хранилище")
+    addHudSection(infoTable, TaigaLocalization.get("taiga_cl_infoProductionStorage"))
 
     local displayed = false
     local seenFillTypes = {}
@@ -350,7 +350,7 @@ local function getCompositeObjectStorageTitle(placeable, abstractObject)
         end
     end
 
-    return "Объект"
+    return TaigaLocalization.get("taiga_cl_infoObject")
 end
 
 local function addCompositeObjectStorageInfo(placeable, infoTable)
@@ -362,7 +362,7 @@ local function addCompositeObjectStorageInfo(placeable, infoTable)
     addHudSection(
         infoTable,
         string.format(
-            "Складское хранилище (%d / %d)",
+            TaigaLocalization.get("taiga_warehouse_storage_d_d_94791"),
             spec.numStoredObjects or 0,
             spec.capacity or 0
         )
@@ -422,7 +422,7 @@ local function addCompositeObjectStorageInfo(placeable, infoTable)
         end
 
         table.insert(infoTable, {
-            title = spec.texts ~= nil and spec.texts.otherElements or "Прочее",
+            title = spec.texts ~= nil and spec.texts.otherElements or TaigaLocalization.get("taiga_other_2ade3"),
             text = tostring(sumOthers)
         })
     end

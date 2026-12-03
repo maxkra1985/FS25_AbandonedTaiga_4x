@@ -547,7 +547,7 @@ end
 
 -- Подписывает основное действие в зависимости от состояния проигрывателя.
 function TaigaRadioMapReceiverActivatable:updateText()
-    self.activateText = self.receiver.enabled and "Выключить радиоприёмник" or "Включить радиоприёмник"
+    self.activateText = self.receiver.enabled and TaigaLocalization.get("taiga_switch_receiver_off_dc16a") or TaigaLocalization.get("taiga_switch_receiver_on_d7b1c")
     -- Основное действие Activatable может не выводиться отдельной строкой
     -- при зарегистрированных пользовательских действиях. Обновляем свою кнопку.
     if self.toggleEventId ~= nil then
@@ -598,16 +598,16 @@ function TaigaRadioMapReceiverActivatable:registerCustomInput(inputContext)
     self.volumeDownEventId = volumeDownId
 
     if nextId ~= nil then
-        g_inputBinding:setActionEventText(nextId, "Следующая песня")
+        g_inputBinding:setActionEventText(nextId, TaigaLocalization.get("taiga_next_track_1f015"))
     end
     if previousId ~= nil then
-        g_inputBinding:setActionEventText(previousId, "Предыдущая песня")
+        g_inputBinding:setActionEventText(previousId, TaigaLocalization.get("taiga_previous_track_189d2"))
     end
     if volumeUpId ~= nil then
-        g_inputBinding:setActionEventText(volumeUpId, "Громче")
+        g_inputBinding:setActionEventText(volumeUpId, TaigaLocalization.get("taiga_volume_up_7ddc3"))
     end
     if volumeDownId ~= nil then
-        g_inputBinding:setActionEventText(volumeDownId, "Тише")
+        g_inputBinding:setActionEventText(volumeDownId, TaigaLocalization.get("taiga_volume_down_a0354"))
     end
 end
 

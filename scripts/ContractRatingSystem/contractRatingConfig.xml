@@ -40,12 +40,12 @@
              Организации выбираются только для совпадающего типа точки и товара.
              Названия можно менять без изменения Lua. -->
         <customers>
-            <customer name="Липинский животноводческий комплекс" station="elevator" fillTypes="SORGHUM WHEAT BARLEY MAIZE SOYBEAN"/>
-            <customer name="Северный комбикормовый завод" station="elevator" fillTypes="WHEAT BARLEY MAIZE CANOLA SOYBEAN SORGHUM"/>
-            <customer name="Приозёрская теплоэнергетическая компания" station="elevator" fillTypes="WOODCHIPS"/>
-            <customer name="Сибирский деревообрабатывающий комбинат" station="wood" fillTypes="WOOD"/>
-            <customer name="Таёжная строительная компания" station="pallets" fillTypes="BOARDS PLANKS"/>
-            <customer name="Региональная торговая сеть" station="pallets" fillTypes="FLOUR HONEY"/>
+            <customer name="$l10n_taiga_lipinsky_livestock_complex_56c85" station="elevator" fillTypes="SORGHUM WHEAT BARLEY MAIZE SOYBEAN"/>
+            <customer name="$l10n_taiga_northern_feed_mill_320d6" station="elevator" fillTypes="WHEAT BARLEY MAIZE CANOLA SOYBEAN SORGHUM"/>
+            <customer name="$l10n_taiga_priozersk_heat_and_power_company_c9390" station="elevator" fillTypes="WOODCHIPS"/>
+            <customer name="$l10n_taiga_siberian_timber_processing_plant_4788b" station="wood" fillTypes="WOOD"/>
+            <customer name="$l10n_taiga_taiga_construction_company_7e5a1" station="pallets" fillTypes="BOARDS PLANKS"/>
+            <customer name="$l10n_taiga_regional_retail_chain_6ca3c" station="pallets" fillTypes="FLOUR HONEY"/>
         </customers>
         <seasonalProducts>
             <product station="wood" fillType="WOOD" months="1 2 3 4 5 6 7 8 9 10 11 12"/>

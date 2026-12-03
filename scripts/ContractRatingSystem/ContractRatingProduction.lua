@@ -46,7 +46,7 @@ function ContractRatingProduction.showLocalDenial(point, productionId, required,
     local title = production ~= nil and production.name or productionId
     if InfoDialog ~= nil then
         InfoDialog.show(string.format(
-            "Недостаточно рейтинга для рецепта «%s». Требуется: %d, текущий: %g.",
+            TaigaLocalization.get("taiga_rating_too_low_for_recipe_s_cc96d"),
             tostring(title), required, current or 0),
             nil, nil, DialogElement.TYPE_WARNING)
     end
@@ -190,7 +190,7 @@ function ContractRatingProduction.notifyFarm(farmId, title, required, current)
     if mission == nil then return end
     if mission:getIsClient() and mission:getFarmId() == farmId then
         mission:addIngameNotification(FSBaseMission.INGAME_NOTIFICATION_CRITICAL,
-            string.format("Рецепт «%s» отключён: рейтинг %g ниже требуемого %d.",
+            string.format(TaigaLocalization.get("taiga_recipe_s_disabled_rating_g_is_bd195"),
                 tostring(title), current, required))
     end
     if not mission:getIsServer() or g_server == nil then return end

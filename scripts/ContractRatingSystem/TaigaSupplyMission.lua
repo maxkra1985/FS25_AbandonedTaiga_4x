@@ -30,8 +30,8 @@ end
 -- Создаёт экземпляр без выдачи награды и без доступного товара.
 function TaigaSupplyMission.new(isServer, isClient)
     local self = AbstractMission.new(
-        isServer, isClient, "Поставка продукции",
-        "Доставьте указанную продукцию в назначенную точку приёма.",
+        isServer, isClient, TaigaLocalization.get("taiga_product_delivery_90867"),
+        TaigaLocalization.get("taiga_deliver_the_specified_products_to_the_1b968"),
         TaigaSupplyMission_mt
     )
     self.stationKind = nil
@@ -79,14 +79,14 @@ end
 
 -- Названия точек и типов сроков для штатного меню контрактов.
 TaigaSupplyMission.STATION_NAMES = {
-    elevator = "Элеватор Степаныча",
-    wood = "Лесник Михалыч",
-    pallets = "Скупка продукции у Дмитрича"
+    elevator = TaigaLocalization.get("taiga_stepanych_s_grain_elevator_bc690"),
+    wood = TaigaLocalization.get("taiga_forester_mikhalych_0a900"),
+    pallets = TaigaLocalization.get("taiga_dmitrich_s_buying_station_87f90")
 }
 TaigaSupplyMission.CATEGORY_NAMES = {
-    short = "Краткосрочный (1/12 месяца)",
-    medium = "Среднесрочный (1 месяц)",
-    long = "Долгосрочный (3 месяца)"
+    short = TaigaLocalization.get("taiga_short_term_month_b30da"),
+    medium = TaigaLocalization.get("taiga_medium_term_month_4dda4"),
+    long = TaigaLocalization.get("taiga_long_term_months_e2982")
 }
 
 -- Подставляет существующего персонажа карты для выбранного предприятия.
@@ -94,9 +94,9 @@ function TaigaSupplyMission:getNPC()
     -- BetterContracts обращается к npc.index: нужен настоящий NPC из
     -- g_npcManager, а не таблица только с именем и изображением.
     local names = {
-        elevator = "Степаныч",
-        wood = "Михалыч",
-        pallets = "Дмитрич"
+        elevator = TaigaLocalization.get("taiga_stepanych_3d389"),
+        wood = TaigaLocalization.get("taiga_mikhalych_7b1e4"),
+        pallets = TaigaLocalization.get("taiga_dmitrich_aec47")
     }
     local name = names[self.stationKind]
     if name == nil or g_npcManager == nil
@@ -162,39 +162,39 @@ end
 -- Возвращает читаемое название товара, используя зарегистрированный fillType.
 function TaigaSupplyMission:getProductName()
     if self.fillTypeName == "WOOD" then
-        return "Древесина"
+        return TaigaLocalization.get("taiga_timber_06ffd")
     end
     local fillType = self.fillTypeName ~= nil
         and g_fillTypeManager:getFillTypeByName(self.fillTypeName) or nil
     if fillType ~= nil then
         return fillType.title or fillType.name
     end
-    return self.fillTypeName or "Не указано"
+    return self.fillTypeName or TaigaLocalization.get("taiga_not_specified_5696d")
 end
 
 -- Формирует заголовок контракта после загрузки и для сетевых клиентов.
 function TaigaSupplyMission:getTitle()
-    return "Поставка: " .. self:getProductName()
+    return TaigaLocalization.get("taiga_delivery_f16ad") .. self:getProductName()
 end
 
 -- Указывает реальную точку, а не пустую стандартную локацию.
 function TaigaSupplyMission:getLocation()
-    return TaigaSupplyMission.STATION_NAMES[self.stationKind] or "Неизвестная точка"
+    return TaigaSupplyMission.STATION_NAMES[self.stationKind] or TaigaLocalization.get("taiga_unknown_location_41d8e")
 end
 
 -- Описывает товар, объём, пункт назначения и сроки выполнения.
 function TaigaSupplyMission:getDescription()
     local mediator = ({
-        elevator = "Степаныч",
-        wood = "Михалыч",
-        pallets = "Дмитрич"
-    })[self.stationKind] or "местный посредник"
+        elevator = TaigaLocalization.get("taiga_stepanych_3d389"),
+        wood = TaigaLocalization.get("taiga_mikhalych_7b1e4"),
+        pallets = TaigaLocalization.get("taiga_dmitrich_aec47")
+    })[self.stationKind] or TaigaLocalization.get("taiga_local_intermediary_cd447")
     if self.customerName ~= nil and self.customerName ~= "" then
-        return string.format("«%s» закупает %s. Приём и отправку организует %s.",
-            self.customerName, string.lower(self:getProductName()), mediator)
+        return string.format(TaigaLocalization.get("taiga_s_is_buying_s_receipt_and_b31a8"),
+            TaigaLocalization.resolve(self.customerName), self:getProductName(), mediator)
     end
-    return string.format("Внешняя организация закупает %s через посредника %s.",
-        string.lower(self:getProductName()), mediator)
+    return string.format(TaigaLocalization.get("taiga_an_external_organization_is_buying_s_72ba6"),
+        self:getProductName(), mediator)
 end
 
 -- Возвращает разбивку итоговой суммы. Старые сохранения не содержат полей. 
@@ -216,21 +216,21 @@ end
 function TaigaSupplyMission:getDetails()
     local base, premium = self:getPaymentBreakdown()
     local details = {
-        {title = "Пункт приёма", value = self:getLocation()},
-        {title = "Срок", value = self:getDurationHours() ~= nil
-            and string.format("%g игровых ч.", self:getDurationHours()) or "Не указан"},
-        {title = "Требуется", value = string.format("%.0f л", self.requiredLiters or 0)},
-        {title = "Поставлено", value = string.format("%.0f л", self.deliveredLiters or 0)}
+        {title = TaigaLocalization.get("taiga_receiving_point_0b424"), value = self:getLocation()},
+        {title = TaigaLocalization.get("taiga_duration_71e1e"), value = self:getDurationHours() ~= nil
+            and string.format(TaigaLocalization.get("taiga_g_in_game_hours_321b2"), self:getDurationHours()) or TaigaLocalization.get("taiga_not_specified_3b3c4")},
+        {title = TaigaLocalization.get("taiga_required_16840"), value = string.format(TaigaLocalization.get("taiga_f_l_dcf61"), self.requiredLiters or 0)},
+        {title = TaigaLocalization.get("taiga_delivered_40a35"), value = string.format(TaigaLocalization.get("taiga_f_l_dcf61"), self.deliveredLiters or 0)}
     }
     -- Общая выплата уже показана отдельным крупным блоком штатного меню.
     -- Заказчик указан в описании, а товар в заголовке, поэтому не дублируем их.
     if base ~= nil then
         details[#details + 1] = {
-            title = "Стоимость продукции",
+            title = TaigaLocalization.get("taiga_product_value_49d63"),
             value = g_i18n:formatMoney(base, 0, true, true)
         }
         details[#details + 1] = {
-            title = "Премия за доставку",
+            title = TaigaLocalization.get("taiga_delivery_bonus_941db"),
             value = g_i18n:formatMoney(premium, 0, true, true)
         }
     end
@@ -239,7 +239,7 @@ end
 
 -- Отображает текущую поставку рядом с индикатором прогресса.
 function TaigaSupplyMission:getExtraProgressText()
-    return string.format("%.0f / %.0f л",
+    return string.format(TaigaLocalization.get("taiga_f_f_l_9e1aa"),
         self.deliveredLiters or 0, self.requiredLiters or 0)
 end
 

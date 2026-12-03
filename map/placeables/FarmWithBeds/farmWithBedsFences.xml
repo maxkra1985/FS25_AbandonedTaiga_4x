@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="simplePlaceable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Забор хутора</name>
+		<name>$l10n_taiga_farmstead_fence_07246</name>
 		<functions>
-			<function>Забор хутора</function>
+			<function>$l10n_taiga_farmstead_fence_07246</function>
 		</functions>
 		<image>$data/placeables/brandless/decoration/benches/store_bench01.dds</image>
 		<price>0</price>

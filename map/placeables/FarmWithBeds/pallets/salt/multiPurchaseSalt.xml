@@ -4,6 +4,7 @@
 		<name>
 			<en>salt Pallet</en>
 			<ru>Поддон соли</ru>
+			<de>Salzpalette</de>
 		</name>
 		<specs><weight ignore="true"/></specs>
 		<image>map/placeables/FarmWithBeds/pallets/salt/hud_Palet_Soli.dds</image>

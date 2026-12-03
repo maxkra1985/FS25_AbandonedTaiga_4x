@@ -19,7 +19,7 @@
 		<text name="fillType_plywood"		text="OSB плиты"/>
 
 		<text name="tool_axe"				text="Топор"/>
-		<text name="typeDesc_axe"			text="Ручной инструмент для рубки малых и средних деревиев, диаметр ствола которых не превышает 80 см."/>
+		<text name="typeDesc_axe"			text="Ручной инструмент для рубки малых и средних деревьев с диаметром ствола до 80 см."/>
 
 		<text name="fillType_building_metal"			text="Железо"/>
 		<text name="typeDesc_building_metal"			text="Железо для строительных нужд (арматура, балки, трубы)"/>
@@ -76,7 +76,7 @@
 		<text name="hps_warningPalletEmpty" text="Поддон пуст!"/>
 		<text name="hps_warningFailed" text="Ошибка, причина неизвестна!"/>
 		<text name="hps_warningTreeTypeOrVariation" text="Тип или разновидность дерева не соответствует перевозимым предметам."/> <!-- Online Translated (New: FS25) -->
-		<text name="hps_removeFromStorageDialog" text="Выберите тип саженца для удаления."/> <!-- Online Translated (New: FS25) -->
+		<text name="hps_removeFromStorageDialog" text="Выберите тип и разновидность саженцев для извлечения."/> <!-- Online Translated (New: FS25) -->
 		<text name="hps_resetcounter" text="Сбросить счетчик"/> <!-- Online Translated (New: FS25) -->
 		<text name="hps_freeModeOn" text="Свободный режим включен"/> <!-- Online Translated (New: FS25) -->
 		<text name="hps_addToStorage" text="Добавить на склад"/>
@@ -84,8 +84,8 @@
 		<text name="hps_addToPallet" text="Добавить на поддон"/>
 		<text name="hps_removeFromPallet" text="Удалить с поддона"/>
 		<text name="hps_messageDuplicateEquipment" text="Вы уже носите этот тип принадлежностей."/>
-		<text name="shopItem_handPlantSaplings01" text="Ящик для саженцев ручных растений"/> <!-- Online Translated (New: FS25) -->
-		<text name="shopItem_handPlantSaplings02" text="Сарай для саженцев ручных растений"/> <!-- Online Translated (New: FS25) -->
+		<text name="shopItem_handPlantSaplings01" text="Ящик для ручной посадки саженцев"/> <!-- Online Translated (New: FS25) -->
+		<text name="shopItem_handPlantSaplings02" text="Сарай для ручной посадки саженцев"/> <!-- Online Translated (New: FS25) -->
 		<text name="shopItem_handPlantSaplingsShovel" text="Лопата и Рюкзак"/> <!-- Shovel & Backpack -->
 		<text name="function_handPlantSaplings01" text="Складское помещение с 1 лопатой и местом для хранения дополнительных саженцев деревьев."/> <!-- Online Translated (New: FS25) -->
 		<text name="function_handPlantSaplings02" text="Складское помещение с 2 лопатами и местом для хранения дополнительных саженцев деревьев."/> <!-- Online Translated (New: FS25) -->
@@ -102,6 +102,341 @@
 		<!-- Ёлки -->
 		<text name="treeType_spruce1n" text="Ель" />
 		<text name="treeType_spruce2n" text="Ёлка" />
+
+		<!-- Map UI, building descriptions and construction stages -->
+		<text name="collectibleMuseum" text="Вы нашли музейный экспонат!"/>
+		<text name="collectibleMuseumAll" text="Все музейные экспонаты найдены!"/>
+		<text name="collectibleMuseumIntro" text="Найдите все музейные экспонаты."/>
+		<text name="collectibleRaspberry" text="Вы нашли малину!"/>
+		<text name="collectibleRaspberryAll" text="Вы собрали всю малину!"/>
+		<text name="collectibleRaspberryIntro" text="Ищите малину по всей карте."/>
+		<text name="function_car_fieldservice" text="Перевозка брёвен по бездорожью."/>
+		<text name="pallet_cucumbersBoxPallet" text="Поддон огурцов"/>
+		<text name="shopItem_canisterFuel" text="Канистра"/>
+		<text name="taiga_abandoned_taiga_radio_b7ad3" text="Радио Заброшенная тайга"/>
+		<text name="taiga_all_results_ccd29" text="Все результаты"/>
+		<text name="taiga_an_external_organization_is_buying_s_72ba6" text="Внешняя организация закупает %s через посредника %s."/>
+		<text name="taiga_an_internal_error_prevented_the_contractor_0f8d1" text="Не удалось заключить договор подряда из-за внутренней ошибки."/>
+		<text name="taiga_arranging_furniture_90720" text="Расстановка мебели"/>
+		<text name="taiga_asphalt_roads_65c04" text="Асфальтовые дороги"/>
+		<text name="taiga_available_5af5f" text="ДОСТУПНО"/>
+		<text name="taiga_back_e9a27" text="НАЗАД"/>
+		<text name="taiga_bag_of_firewood_96012" text="Мешок дров"/>
+		<text name="taiga_bale_531f9" text="Тюк"/>
+		<text name="taiga_barrel_pickled_cucumbers_bb6ae" text="Бочковые огурцы"/>
+		<text name="taiga_barrel_pickled_tomatoes_c7a7d" text="Бочковые помидоры"/>
+		<text name="taiga_battle_ready_uaz_574b5" text="Боевой УАЗ"/>
+		<text name="taiga_building_entrance_gates_5fdfb" text="Строительство въездных ворот"/>
+		<text name="taiga_building_extension_gables_3db8e" text="Возведение фронтонов пристроек"/>
+		<text name="taiga_building_extension_walls_9dfff" text="Возведение стен пристроек"/>
+		<text name="taiga_building_section_fc137" text="Строительство девятой секции"/>
+		<text name="taiga_building_the_first_extension_frame_and_301aa" text="Возведение каркаса первой пристройки, установка стойл в коровнике"/>
+		<text name="taiga_building_the_frame_2c84c" text="Возведение каркаса здания"/>
+		<text name="taiga_building_the_second_extension_frame_58c6e" text="Возведение каркаса второй пристройки"/>
+		<text name="taiga_building_walls_c34c1" text="Возведение стен"/>
+		<text name="taiga_buy_various_goods_here_c779a" text="Место покупки различных товаров"/>
+		<text name="taiga_by_the_campfire_3d657" text="У костра"/>
+		<text name="taiga_cabbage_7e170" text="Капуста"/>
+		<text name="taiga_charged_to_the_farm_s_0dd66" text="Списано со счёта фермы: %s"/>
+		<text name="taiga_chassis_b71e6" text="Шасси"/>
+		<text name="taiga_cladding_the_cow_barn_and_first_0a83e" text="Обшивка стен коровника и первой пристройки"/>
+		<text name="taiga_clearing_and_preparing_the_construction_site_011be" text="Расчистка и подготовка стройплощадки"/>
+		<text name="taiga_completed_contracts_that_changed_the_rating_65116" text="ЗАВЕРШЁННЫЕ КОНТРАКТЫ, ИЗМЕНИВШИЕ РЕЙТИНГ"/>
+		<text name="taiga_completing_fence_restoration_cc066" text="Завершение реконструкции забора"/>
+		<text name="taiga_concreting_barriers_feeding_trough_bases_and_1ba17" text="Бетонирование ограждений и оснований кормушек, бетонирование основания пристройки"/>
+		<text name="taiga_construction_ba4c6" text="Строительство"/>
+		<text name="taiga_construction_requires_tools_and_building_materials_b9b87" text="Для возведения требуются инструменты и строительные материалы."/>
+		<text name="taiga_construction_requires_tools_and_logs_96820" text="Для возведения требуются инструменты и брёвна."/>
+		<text name="taiga_contract_access_thresholds_f0d9c" text="ПОРОГИ ДОСТУПА К КОНТРАКТАМ"/>
+		<text name="taiga_contract_thresholds_de00f" text="Пороги контрактов"/>
+		<text name="taiga_contractor_hired_0f607" text="Договор подряда заключён.&#10;&#10;"/>
+		<text name="taiga_could_not_identify_the_player_s_b88f2" text="Не удалось определить ферму игрока."/>
+		<text name="taiga_could_not_obtain_information_about_the_80357" text="Не удалось получить данные выбранного участка."/>
+		<text name="taiga_could_not_obtain_the_selected_plot_2da0a" text="Не удалось получить границы выбранного участка."/>
+		<text name="taiga_could_not_send_the_contractor_request_4a44b" text="Не удалось отправить запрос на заключение договора серверу."/>
+		<text name="taiga_cucumbers_51509" text="Огурцы"/>
+		<text name="taiga_cutting_window_and_door_openings_19e73" text="Прорезание окон и дверей"/>
+		<text name="taiga_d_m_7d440" text="%d м"/>
+		<text name="taiga_deadwood_removal_e143d" text="Очистка сухостоя"/>
+		<text name="taiga_deliver_the_specified_products_to_the_1b968" text="Доставьте указанную продукцию в назначенную точку приёма."/>
+		<text name="taiga_delivered_40a35" text="Поставлено"/>
+		<text name="taiga_delivery_bonus_941db" text="Премия за доставку"/>
+		<text name="taiga_delivery_f16ad" text="Поставка: "/>
+		<text name="taiga_dismantling_old_buildings_7f621" text="Разбор старых построек"/>
+		<text name="taiga_dismantling_old_machinery_af00d" text="Деконструкция старых механизмов"/>
+		<text name="taiga_dismantling_section_and_buildings_building_section_6e569" text="Разбор шестой секции и построек, строительство пятой секции"/>
+		<text name="taiga_dismantling_section_and_the_building_building_5c0bf" text="Разбор второй секции, снос постройки, строительство первой секции"/>
+		<text name="taiga_dismantling_section_and_the_building_building_e64e3" text="Разбор седьмой секции и постройки, строительство шестой секции"/>
+		<text name="taiga_dismantling_section_and_the_water_tower_8d08d" text="Разбор восьмой секции и водонапорной башни, строительство седьмой секции"/>
+		<text name="taiga_dismantling_section_building_section_0da0e" text="Разбор пятой секции, строительство четвёртой секции"/>
+		<text name="taiga_dismantling_section_building_section_2a6c5" text="Разбор четвёртой секции, строительство третьей секции"/>
+		<text name="taiga_dismantling_section_building_section_4b58f" text="Разбор третьей секции, строительство второй секции"/>
+		<text name="taiga_dismantling_the_entrance_23929" text="Разбор въезда"/>
+		<text name="taiga_dismantling_the_first_old_fence_section_0331d" text="Разбор первой секции старого забора"/>
+		<text name="taiga_dismantling_the_old_building_a7046" text="Разбор старой постройки"/>
+		<text name="taiga_dismantling_the_old_cow_barn_bb479" text="Разбор старого здания коровника"/>
+		<text name="taiga_dismantling_the_old_shelter_ff1d0" text="Разбор старого навеса"/>
+		<text name="taiga_dmitrich_aec47" text="Дмитрич"/>
+		<text name="taiga_dmitrich_s_buying_station_87f90" text="Скупка продукции у Дмитрича"/>
+		<text name="taiga_duration_71e1e" text="Срок"/>
+		<text name="taiga_entries_d_only_results_affecting_the_fc989" text="Записей: %d. Показаны только рейтинговые результаты. Полная история попыток пока не ведётся."/>
+		<text name="taiga_estimated_number_of_machines_cd9bc" text="Расчётное количество техники: 0"/>
+		<text name="taiga_estimated_number_of_machines_d_ad655" text="Расчётное количество техники: %d"/>
+		<text name="taiga_estimated_time_h_c0071" text="Расчётное время: 0,0 ч"/>
+		<text name="taiga_estimated_time_s_h_52710" text="Расчётное время: %s ч&#10;"/>
+		<text name="taiga_estimated_time_s_h_a23ae" text="Расчётное время: %s ч"/>
+		<text name="taiga_f_f_l_9e1aa" text="%.0f / %.0f л"/>
+		<text name="taiga_f_l_dcf61" text="%.0f л"/>
+		<text name="taiga_farm_s_id_d_89f86" text="Ферма: %s (ID %d)"/>
+		<text name="taiga_farmstead_fence_07246" text="Забор хутора"/>
+		<text name="taiga_farmstead_house_with_a_vegetable_and_b6ca2" text="Домик на хуторе с местом для консервации овощей и ягод."/>
+		<text name="taiga_fence_restoration_requires_tools_and_planks_c434d" text="Для реконструкции ограждения требуются инструменты и доски"/>
+		<text name="taiga_fert_62094" text=" [Удобр.]"/>
+		<text name="taiga_finishing_old_fence_removal_building_section_bc808" text="Завершение разбора старого забора, строительство восьмой секции"/>
+		<text name="taiga_for_bedding_f9efd" text="На подстилку"/>
+		<text name="taiga_forester_mikhalych_0a900" text="Лесник Михалыч"/>
+		<text name="taiga_g_in_game_hours_321b2" text="%g игровых ч."/>
+		<text name="taiga_gains_e04c9" text="Начисления"/>
+		<text name="taiga_garden_bed_a99c0" text="Грядка"/>
+		<text name="taiga_garden_beds_e63a2" text="Грядки"/>
+		<text name="taiga_garden_swing_93b35" text="Садовые качели"/>
+		<text name="taiga_garden_swing_for_relaxing_87a62" text="Садовые качели для отдыха"/>
+		<text name="taiga_gravel_roads_e188d" text="Гравийные дороги"/>
+		<text name="taiga_groundwater_f26c7" text="Подземные воды"/>
+		<text name="taiga_hire_contractor_387b2" text="ЗАКЛЮЧИТЬ ДОГОВОР ПОДРЯДА"/>
+		<text name="taiga_i_am_the_taiga_2216b" text="Я - тайга"/>
+		<text name="taiga_imported_old_roads_ac092" text="Старые дороги (импорт)"/>
+		<text name="taiga_includes_pallet_storage_0b07f" text="Также есть склад для хранения поддонов."/>
+		<text name="taiga_installing_base_supports_e57ef" text="Установка опор основания"/>
+		<text name="taiga_installing_battens_part_c1807" text="Монтаж обрешётки, часть 1"/>
+		<text name="taiga_installing_battens_part_d6277" text="Монтаж обрешётки, часть 2"/>
+		<text name="taiga_installing_doors_and_tidying_up_af5c9" text="Установка дверей и наведение порядка"/>
+		<text name="taiga_installing_electrical_systems_roof_glazing_and_f5dc3" text="Монтаж электрики, остекленения крыши, ворот коровника"/>
+		<text name="taiga_installing_entrance_gates_2c78f" text="Установка въездных ворот"/>
+		<text name="taiga_installing_gables_and_roof_229e2" text="Установка фронтонов и крыши"/>
+		<text name="taiga_installing_lighting_and_fitting_out_production_08b7b" text="Монтаж освещения, обустройство производства"/>
+		<text name="taiga_installing_main_support_posts_section_02859" text="Установка основных опорных стоек, секция №3"/>
+		<text name="taiga_installing_main_support_posts_section_2ed89" text="Установка основных опорных стоек, секция №2"/>
+		<text name="taiga_installing_main_support_posts_section_383d5" text="Установка основных опорных стоек, секция №1"/>
+		<text name="taiga_installing_roof_decking_671e5" text="Черновое перекрытие крыши"/>
+		<text name="taiga_installing_roofing_334b6" text="Монтаж кровли"/>
+		<text name="taiga_installing_roofing_part_5958e" text="Монтаж кровли, часть 1"/>
+		<text name="taiga_installing_roofing_part_cb19b" text="Монтаж кровли, часть первая"/>
+		<text name="taiga_installing_roofing_part_d66cd" text="Монтаж кровли, часть 2"/>
+		<text name="taiga_installing_roofing_part_e4f23" text="Монтаж кровли, часть 3"/>
+		<text name="taiga_installing_sawing_equipment_d1256" text="Монтаж оборудования для распиловки"/>
+		<text name="taiga_installing_shelter_roof_battens_220b8" text="Монтаж обрешётки навеса"/>
+		<text name="taiga_installing_shelter_support_posts_section_6021e" text="Установка опорных стоек навеса, секция №2"/>
+		<text name="taiga_installing_shelter_support_posts_section_753bc" text="Установка опорных стоек навеса, секция №1"/>
+		<text name="taiga_installing_the_base_017a0" text="Монтаж основания"/>
+		<text name="taiga_installing_the_drying_chamber_17da5" text="Монтаж сушильной камеры"/>
+		<text name="taiga_installing_the_first_doors_98779" text="Установка первых дверей"/>
+		<text name="taiga_installing_the_log_unloading_crane_d5929" text="Монтаж крана для разгрузки брёвен"/>
+		<text name="taiga_installing_the_remaining_doors_f8fa4" text="Установка вторых дверей"/>
+		<text name="taiga_installing_the_second_extension_roof_and_0d966" text="Монтаж кровли второй пристройки и ёмкостей для хранения молока"/>
+		<text name="taiga_installing_timber_storage_racks_55517" text="Монтаж стоек для хранения древесины"/>
+		<text name="taiga_installing_wood_chipping_equipment_36405" text="Монтаж щеподробильного оборудования"/>
+		<text name="taiga_invalid_log_length_selected_965a4" text="Выбрана недопустимая длина брёвен."/>
+		<text name="taiga_invalid_number_of_machines_selected_d2c97" text="Выбрано недопустимое количество техники."/>
+		<text name="taiga_iron_ural_fcd25" text="Железный урал"/>
+		<text name="taiga_landscaping_11289" text="Благоустройство"/>
+		<text name="taiga_laying_log_course_0e1e2" text="Укладка 5 венца сруба"/>
+		<text name="taiga_laying_log_course_2ce36" text="Укладка 6 венца сруба"/>
+		<text name="taiga_laying_log_course_6a472" text="Укладка 7 венца сруба"/>
+		<text name="taiga_laying_log_course_6c05d" text="Укладка 1 венца сруба"/>
+		<text name="taiga_laying_log_course_6cf30" text="Укладка 2 венца сруба"/>
+		<text name="taiga_laying_log_course_6d1ea" text="Укладка 4 венца сруба"/>
+		<text name="taiga_laying_log_course_78c74" text="Укладка 11 венца сруба"/>
+		<text name="taiga_laying_log_course_7d91a" text="Укладка 9 венца сруба"/>
+		<text name="taiga_laying_log_course_89551" text="Укладка 10 венца сруба"/>
+		<text name="taiga_laying_log_course_c3b23" text="Укладка 12 венца сруба"/>
+		<text name="taiga_laying_log_course_e06bf" text="Укладка 3 венца сруба"/>
+		<text name="taiga_laying_log_course_e3eab" text="Укладка 8 венца сруба"/>
+		<text name="taiga_laying_roof_beams_e7e12" text="Укладка балок перекрытия крыши"/>
+		<text name="taiga_laying_the_floor_999b0" text="Набивка пола"/>
+		<text name="taiga_laying_wooden_shingles_4825d" text="Укладка дранки"/>
+		<text name="taiga_life_will_return_here_c5f85" text="Здесь будет жизнь"/>
+		<text name="taiga_lipinsky_livestock_complex_56c85" text="Липинский животноводческий комплекс"/>
+		<text name="taiga_local_intermediary_cd447" text="местный посредник"/>
+		<text name="taiga_locked_938b4" text="ЗАКРЫТО"/>
+		<text name="taiga_log_house_3b803" text="Бревенчатый дом"/>
+		<text name="taiga_log_house_under_renovation_3d5fe" text="Реконструируемый бревенчатый жилой дом"/>
+		<text name="taiga_log_length_d_m_f19e3" text="Длина брёвен: %d м&#10;"/>
+		<text name="taiga_log_length_fc8eb" text="Длина брёвен"/>
+		<text name="taiga_logging_contractors_578aa" text="ПОДРЯДЧИКИ НА ЛЕСОПОВАЛ"/>
+		<text name="taiga_logging_contractors_73581" text="Подрядчики на лесоповал"/>
+		<text name="taiga_logging_dc735" text="Лесозаготовка"/>
+		<text name="taiga_long_term_months_e2982" text="Долгосрочный (3 месяца)"/>
+		<text name="taiga_machine_operation_d_billable_h_s_855a0" text="Работа техники (%d оплач. ч): %s"/>
+		<text name="taiga_machine_operation_s_587a4" text="Работа техники: %s"/>
+		<text name="taiga_machine_rental_s_30ae6" text="Аренда техники: %s"/>
+		<text name="taiga_machines_d_0d16d" text="Техника: %d&#10;"/>
+		<text name="taiga_marked_standing_trees_09358" text="Помеченных стоящих деревьев"/>
+		<text name="taiga_marked_trees_only_d7185" text="Только помеченные деревья"/>
+		<text name="taiga_marked_trees_only_s_ad4ef" text="Только помеченные деревья: %s&#10;"/>
+		<text name="taiga_medium_term_month_4dda4" text="Среднесрочный (1 месяц)"/>
+		<text name="taiga_mikhalych_7b1e4" text="Михалыч"/>
+		<text name="taiga_next_5da81" text="ДАЛЕЕ"/>
+		<text name="taiga_next_track_1f015" text="Следующая песня"/>
+		<text name="taiga_night_in_the_taiga_19a48" text="Ночная тайга"/>
+		<text name="taiga_no_connection_to_the_server_2b408" text="Нет соединения с сервером."/>
+		<text name="taiga_no_data_available_11e48" text="Нет доступных данных"/>
+		<text name="taiga_no_f82a8" text="Нет"/>
+		<text name="taiga_no_owned_plots_37008" text="Нет принадлежащих участков"/>
+		<text name="taiga_no_permission_to_manage_production_e562b" text="Недостаточно прав для управления производством: "/>
+		<text name="taiga_no_remove_foliage_only_leaving_large_5e5c8" text="Нет: удаление только листвы, без обрезки крупных веток. Да: удаление листвы и обрезка крупных веток."/>
+		<text name="taiga_northern_feed_mill_320d6" text="Северный комбикормовый завод"/>
+		<text name="taiga_not_enough_space_478bd" text="Не помещается."/>
+		<text name="taiga_not_enough_space_9dca5" text="Не помещается"/>
+		<text name="taiga_not_specified_3b3c4" text="Не указан"/>
+		<text name="taiga_not_specified_5696d" text="Не указано"/>
+		<text name="taiga_number_of_machines_cc2ee" text="Количество техники"/>
+		<text name="taiga_old_building_with_shelter_ffc7b" text="Старая постройка с навесом"/>
+		<text name="taiga_old_sawmill_fence_fdeae" text="Ограждение старой лесопилки"/>
+		<text name="taiga_old_tool_shed_1c21e" text="Старый сарай с инструментом"/>
+		<text name="taiga_old_well_8d6a5" text="Старый колодец"/>
+		<text name="taiga_one_item_transferred_f_l_e1de2" text="Передан один объект: %.0f л"/>
+		<text name="taiga_one_item_transferred_ffae8" text="Передан один объект: "/>
+		<text name="taiga_only_plots_owned_by_your_farm_51e92" text="Показаны только участки, находящиеся во владении вашей фермы."/>
+		<text name="taiga_other_2ade3" text="Прочее"/>
+		<text name="taiga_page_d_d_f17db" text="Страница %d / %d"/>
+		<text name="taiga_pallet_3abb0" text="Поддон"/>
+		<text name="taiga_penalties_c8a77" text="Штрафы"/>
+		<text name="taiga_please_wait_until_gravel_and_asphalt_0e1e9" text="Дождитесь окончания сканирования гравия и асфальта на карте"/>
+		<text name="taiga_plot_clearing_45045" text="Расчистка участка"/>
+		<text name="taiga_plot_d_ade4a" text="Участок %d"/>
+		<text name="taiga_plot_d_ee0fe" text="Участок: %d&#10;"/>
+		<text name="taiga_plot_d_logging_contractor_progress_d_6863c" text="Участок %d — Подрядчик по заготовке леса: прогресс %d%% (%d / %d)"/>
+		<text name="taiga_positioning_equipment_b4545" text="Расстановка оборудования"/>
+		<text name="taiga_preparing_building_materials_c4f97" text="Подготовка стройматериалов"/>
+		<text name="taiga_preparing_materials_and_marking_out_the_33e72" text="Подготовка материалов, разметка стройплощадки"/>
+		<text name="taiga_preparing_planks_6b9b2" text="Подготовка досок"/>
+		<text name="taiga_previous_track_189d2" text="Предыдущая песня"/>
+		<text name="taiga_priozersk_heat_and_power_company_c9390" text="Приозёрская теплоэнергетическая компания"/>
+		<text name="taiga_produces_planks_long_planks_and_wooden_01c97" text="Позволяет производить доски, длинные доски, стеновые панели из дерева."/>
+		<text name="taiga_produces_various_types_of_wooden_planks_8ab8f" text="Позволяет производить различные доски из дерева."/>
+		<text name="taiga_product_delivery_90867" text="Поставка продукции"/>
+		<text name="taiga_product_value_49d63" text="Стоимость продукции"/>
+		<text name="taiga_production_recipe_9232c" text="Производственный рецепт"/>
+		<text name="taiga_production_waste_is_processed_into_firewood_9ae43" text="Отходы производства перерабатываются в дрова и опилки."/>
+		<text name="taiga_provides_access_to_groundwater_4dc25" text="Даёт доступ к подземным водам"/>
+		<text name="taiga_rating_and_history_a776a" text="Рейтинг и история"/>
+		<text name="taiga_rating_and_history_d7ff9" text="РЕЙТИНГ И ИСТОРИЯ"/>
+		<text name="taiga_rating_g_c018e" text="РЕЙТИНГ: %g"/>
+		<text name="taiga_rating_history_69eac" text="История рейтинга"/>
+		<text name="taiga_rating_too_low_for_recipe_s_cc96d" text="Недостаточно рейтинга для рецепта «%s». Требуется: %d, текущий: %g."/>
+		<text name="taiga_rating_too_low_to_accept_this_f8bbc" text="Недостаточно рейтинга для принятия контракта. Требуется: %d; текущий: %d."/>
+		<text name="taiga_rating_too_low_to_enable_this_1e971" text="Недостаточно рейтинга для включения рецепта. "/>
+		<text name="taiga_rating_unavailable_e8d4f" text="Рейтинг: недоступен"/>
+		<text name="taiga_receiving_point_0b424" text="Пункт приёма"/>
+		<text name="taiga_recipe_automatically_disabled_f5f37" text="Рецепт автоматически отключён. "/>
+		<text name="taiga_recipe_s_disabled_rating_g_is_bd195" text="Рецепт «%s» отключён: рейтинг %g ниже требуемого %d."/>
+		<text name="taiga_regional_retail_chain_6ca3c" text="Региональная торговая сеть"/>
+		<text name="taiga_reinforcing_support_posts_7fd22" text="Укрепление опорных стоек"/>
+		<text name="taiga_remove_large_branches_8db29" text="Обрезать крупные ветви"/>
+		<text name="taiga_remove_large_branches_s_4192d" text="Обрезать крупные ветви: %s&#10;"/>
+		<text name="taiga_removing_debris_and_clearing_the_site_54a2d" text="Вывоз мусора, очистка стройплощадки"/>
+		<text name="taiga_removing_detachable_parts_fec9e" text="Деконструкция съёмных элементов"/>
+		<text name="taiga_required_16840" text="Требуется"/>
+		<text name="taiga_restoring_the_far_corner_dadaf" text="Реконструкция дальнего угла"/>
+		<text name="taiga_restoring_the_far_side_6c374" text="Реконструкция дальней стороны"/>
+		<text name="taiga_restoring_the_left_corner_3b3fd" text="Реконструкция левого угла"/>
+		<text name="taiga_restoring_the_left_side_fb313" text="Реконструкция левой стороны"/>
+		<text name="taiga_restoring_the_right_corner_56dc5" text="Реконструкция правого угла"/>
+		<text name="taiga_restoring_the_right_side_6bd83" text="Реконструкция правой стороны"/>
+		<text name="taiga_restoring_the_straight_section_e9c6b" text="Реконструкция прямого участка"/>
+		<text name="taiga_roads_19864" text="ДОРОГИ"/>
+		<text name="taiga_rock_breaking_e7274" text="Разбивание камней"/>
+		<text name="taiga_s_d_of_d_63d36" text="%s: %d из %d"/>
+		<text name="taiga_s_is_buying_s_receipt_and_b31a8" text="«%s» закупает %s. Приём и отправку организует %s."/>
+		<text name="taiga_s_is_full_distribution_is_unavailable_03093" text="%s заполнена, распределение невозможно! Продукция выгружена в поддонах!"/>
+		<text name="taiga_s_required_rating_d_current_g_320d1" text="%s: требуется рейтинг %d, текущий %g."/>
+		<text name="taiga_s_s_f_l_d_items_8bac2" text="%s: %s, %.0f л  (%d шт.)"/>
+		<text name="taiga_sales_tax_grace_period_turnover_f_eac72" text="Налог с продаж: 0 (льготный период, оборот %.0f)"/>
+		<text name="taiga_sales_tax_s_turnover_f_rate_68a31" text="Налог с продаж: %s (оборот %.0f, ставка %.0f%%)"/>
+		<text name="taiga_sales_tax_turnover_f_tax_free_74add" text="Налог с продаж: 0 (оборот %.0f, необлагаемый предел %.0f)"/>
+		<text name="taiga_salt_1370b" text="Соль"/>
+		<text name="taiga_sauerkraut_cf5bc" text="Квашеная капуста"/>
+		<text name="taiga_sawing_logs_2387c" text="Распил брёвен"/>
+		<text name="taiga_sawmill_under_restoration_22867" text="Реставрируемая лесопилка"/>
+		<text name="taiga_scanning_d_e0a8d" text="Сканирование: %d%%"/>
+		<text name="taiga_select_a_farm_to_view_its_456f7" text="Выберите ферму, чтобы увидеть её рейтинг."/>
+		<text name="taiga_select_a_plot_and_configure_the_d1df5" text="Выберите участок и настройте параметры подрядчика."/>
+		<text name="taiga_select_at_least_one_tree_species_ef3a7" text="Выберите хотя бы одну породу деревьев."/>
+		<text name="taiga_select_material_to_transfer_27ef9" text="Выберите материал для передачи."/>
+		<text name="taiga_sell_timber_here_408a0" text="Здесь можно продать дерево"/>
+		<text name="taiga_selling_point_for_bulk_goods_transported_7b547" text="Место продажи сыпучих грузов для транспортировки по железной дороге"/>
+		<text name="taiga_semyonych_51e14" text="Семёныч"/>
+		<text name="taiga_semyonych_s_warehouse_5d6e2" text="Склад Семёныча"/>
+		<text name="taiga_short_term_month_b30da" text="Краткосрочный (1/12 месяца)"/>
+		<text name="taiga_siberian_timber_processing_plant_4788b" text="Сибирский деревообрабатывающий комбинат"/>
+		<text name="taiga_simple_wooden_shelter_for_machinery_ca47d" text="Сделанный на скорую руку деревянный навес для техники"/>
+		<text name="taiga_sit_on_swing_5609c" text="сесть на качели"/>
+		<text name="taiga_small_building_with_shelter_88891" text="небольшое здание с навесом"/>
+		<text name="taiga_small_sawmill_under_construction_1aa87" text="Небольшая возводимая лесопилка"/>
+		<text name="taiga_standing_trees_93d65" text="Стоящих деревьев"/>
+		<text name="taiga_starting_to_dismantle_old_buildings_962a6" text="Начало разбора старых построек"/>
+		<text name="taiga_stepanych_3d389" text="Степаныч"/>
+		<text name="taiga_stepanych_s_grain_elevator_bc690" text="Элеватор Степаныча"/>
+		<text name="taiga_strawberries_f07b3" text="Клубника"/>
+		<text name="taiga_strawberry_jam_a3218" text="Клубничное варенье"/>
+		<text name="taiga_swing_e7ec6" text="Качели"/>
+		<text name="taiga_switch_radio_off_33d6b" text="Выключить радио"/>
+		<text name="taiga_switch_radio_on_3506d" text="Включить радио"/>
+		<text name="taiga_switch_receiver_off_dc16a" text="Выключить радиоприёмник"/>
+		<text name="taiga_switch_receiver_on_d7b1c" text="Включить радиоприёмник"/>
+		<text name="taiga_taiga_construction_company_7e5a1" text="Таёжная строительная компания"/>
+		<text name="taiga_taiga_road_9b534" text="Таёжная дорога"/>
+		<text name="taiga_the_axe_can_fell_trees_like_2f440" text="Топор позволяет рубить деревья, как и бензопила, но он менее эффективен."/>
+		<text name="taiga_the_bale_or_pallet_is_no_4c0dc" text="Тюк или поддон уже отсутствует на складе."/>
+		<text name="taiga_the_contractor_cuts_trunks_to_the_87ab0" text="Подрядчик будет раскряжёвывать стволы на выбранную длину. Короткий остаток сохраняется отдельным бревном."/>
+		<text name="taiga_the_current_farm_owns_no_plots_6c6dc" text="У текущей фермы нет принадлежащих ей участков."/>
+		<text name="taiga_the_destination_did_not_accept_the_1685b" text="Получатель не принял полный объём. Передача отменена."/>
+		<text name="taiga_the_farm_has_insufficient_funds_to_1d5cc" text="На счету фермы недостаточно средств для заключения договора."/>
+		<text name="taiga_the_land_or_tree_systems_are_5851e" text="Системы участков или деревьев ещё не готовы."/>
+		<text name="taiga_the_number_of_machines_affects_the_bf111" text="Количество техники влияет на итоговую сумму договора и скорость выполнения работ."/>
+		<text name="taiga_the_selected_plot_is_no_longer_6aa97" text="Выбранный участок больше не принадлежит вашей ферме."/>
+		<text name="taiga_the_selected_plot_is_no_longer_b3ef6" text="Выбранный участок больше не принадлежит текущей ферме."/>
+		<text name="taiga_the_selected_plot_no_longer_exists_43a04" text="Выбранный участок больше не существует."/>
+		<text name="taiga_the_server_checks_recipe_access_against_75dc0" text="Проверка допуска к будущим рецептам будет выполняться сервером по рейтингу фермы."/>
+		<text name="taiga_the_server_rejected_the_selected_log_bb27d" text="Сервер отклонил выбранную длину брёвен."/>
+		<text name="taiga_the_server_rejected_the_selected_number_ee797" text="Сервер отклонил выбранное количество техники."/>
+		<text name="taiga_the_server_rejected_the_selected_tree_fdc74" text="Сервер отклонил выбранные породы деревьев."/>
+		<text name="taiga_the_transfer_object_is_unavailable_eddb8" text="Объект передачи недоступен."/>
+		<text name="taiga_the_warehouse_is_busy_with_another_338e8" text="Склад занят другой операцией."/>
+		<text name="taiga_there_are_no_marked_standing_trees_a8045" text="На выбранном участке нет стоящих деревьев, помеченных маркером."/>
+		<text name="taiga_there_are_no_standing_trees_left_a6d5e" text="На выбранном участке больше нет стоящих деревьев."/>
+		<text name="taiga_there_are_no_suitable_bales_or_b7bb8" text="На складе нет подходящих тюков или поддонов."/>
+		<text name="taiga_this_material_cannot_be_transferred_87b19" text="Материал не разрешён для передачи."/>
+		<text name="taiga_timber_06ffd" text="Древесина"/>
+		<text name="taiga_timber_transport_d1f97" text="Перевозка древесины"/>
+		<text name="taiga_to_feeding_trough_cc330" text="В кормушку"/>
+		<text name="taiga_to_production_2f124" text="В производство"/>
+		<text name="taiga_tomatoes_81f61" text="Помидоры"/>
+		<text name="taiga_total_s_1ec39" text="Итого: %s"/>
+		<text name="taiga_transaction_s_attempt_s_d744c" text="Операция: %s   Попытка: %s"/>
+		<text name="taiga_transfer_82468" text="Передать"/>
+		<text name="taiga_transfer_from_storage_54af2" text="ПЕРЕДАЧА СО СКЛАДА"/>
+		<text name="taiga_transfer_is_not_available_yet_6b960" text="Передача пока недоступна."/>
+		<text name="taiga_transfer_materials_from_storage_744ea" text="Передать материалы со склада"/>
+		<text name="taiga_transferring_8a0c3" text="Передача..."/>
+		<text name="taiga_tree_planting_e6572" text="Посадка леса"/>
+		<text name="taiga_trees_scheduled_for_felling_d_bc3d3" text="Запланировано к спилу: %d&#10;"/>
+		<text name="taiga_unknown_location_41d8e" text="Неизвестная точка"/>
+		<text name="taiga_vegetable_and_berry_preserving_10197" text="Консервация овощей и ягод"/>
+		<text name="taiga_volume_down_a0354" text="Тише"/>
+		<text name="taiga_volume_up_7ddc3" text="Громче"/>
+		<text name="taiga_warehouse_storage_d_d_94791" text="Складское хранилище (%d / %d)"/>
+		<text name="taiga_when_enabled_the_contractor_rescans_the_726af" text="При включении подрядчик пересчитает участок и будет работать только с деревьями, отмеченными штатным маркером."/>
+		<text name="taiga_where_the_taiga_once_rustled_e6211" text="Там, где шумела тайга"/>
+		<text name="taiga_wooden_shelter_288c8" text="Деревянный навес"/>
+		<text name="taiga_workers_d_billable_h_s_a8d52" text="Рабочие (%d оплач. ч): %s"/>
+		<text name="taiga_workers_s_9b0c2" text="Рабочие: %s"/>
+		<text name="taiga_working_hours_time_acceleration_during_work_aaaf4" text="Рабочее время: 08:00–21:00. Игровое ускорение во время работ ограничено x15."/>
+		<text name="taiga_yes_8d2fa" text="Да"/>
+		<text name="taiga_you_do_not_have_permission_to_1abde" text="Недостаточно прав для передачи."/>
+		<text name="taiga_you_do_not_have_permission_to_4e62d" text="Недостаточно прав для заключения договоров от имени фермы."/>
+		<text name="taiga_your_farm_already_has_an_active_7eed8" text="На этом участке уже выполняется договор подрядчика вашей фермы."/>
 	</texts>
 	<!-- ===================================================================================== -->
 	<elements>

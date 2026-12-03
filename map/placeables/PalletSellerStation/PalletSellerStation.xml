@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="sellingStation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Скупка продукции у Дмитрича</name>
+		<name>$l10n_taiga_dmitrich_s_buying_station_87f90</name>
 		<image>map/placeables/PalletSellerStation/store_PalletSellerStation.dds</image>
 		<price>0</price>
 		<canBeSold>false</canBeSold>

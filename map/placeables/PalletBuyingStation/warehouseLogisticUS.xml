@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="warehouse" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Склад Семёныча</name>
+		<name>$l10n_taiga_semyonych_s_warehouse_5d6e2</name>
 		<functions>
-			<function>Место покупки различных товаров</function>
+			<function>$l10n_taiga_buy_various_goods_here_c779a</function>
 		</functions>
 		<image>$data/store/store_empty.png</image>
 		<price>0</price>

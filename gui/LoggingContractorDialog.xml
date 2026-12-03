@@ -9,8 +9,8 @@
         <ThreePartBitmap profile="fs25_dialogBgBottom"/>
 
         <GuiElement profile="loggingContractorContent">
-            <Text profile="loggingContractorTitle" text="ПОДРЯДЧИКИ НА ЛЕСОПОВАЛ"/>
-            <Text profile="loggingContractorDescription" text="Выберите участок и настройте параметры подрядчика."/>
+            <Text profile="loggingContractorTitle" text="$l10n_taiga_logging_contractors_578aa"/>
+            <Text profile="loggingContractorDescription" text="$l10n_taiga_select_a_plot_and_configure_the_d1df5"/>
 
             <MultiTextOption profile="loggingContractorFarmlandOption"
                              id="farmlandOption"
@@ -18,7 +18,7 @@
                              focusInit="onOpen">
                 <Text profile="loggingContractorTooltip"
                       name="ignore"
-                      text="Показаны только участки, находящиеся во владении вашей фермы."/>
+                      text="$l10n_taiga_only_plots_owned_by_your_farm_51e92"/>
             </MultiTextOption>
 
             <Text profile="loggingContractorTreeCount" id="treeCountText"/>
@@ -45,45 +45,45 @@
             <MultiTextOption profile="loggingContractorSpeciesPage" id="speciesPageOption" position="0px -415px" onClick="onClickSpeciesPage"/>
 
             <!-- Отбор деревьев и обрезка крупных ветвей располагаются в одной строке. -->
-            <Text profile="loggingContractorHalfSettingLabel" text="Только помеченные деревья" position="-150px -445px"/>
+            <Text profile="loggingContractorHalfSettingLabel" text="$l10n_taiga_marked_trees_only_d7185" position="-150px -445px"/>
             <MultiTextOption profile="loggingContractorHalfSettingOption"
                              id="onlyMarkedOption"
                              position="-150px -475px"
                              onClick="onClickOnlyMarkedTrees">
                 <Text profile="loggingContractorTooltip"
                       name="ignore"
-                      text="При включении подрядчик пересчитает участок и будет работать только с деревьями, отмеченными штатным маркером."/>
+                      text="$l10n_taiga_when_enabled_the_contractor_rescans_the_726af"/>
             </MultiTextOption>
 
-            <Text profile="loggingContractorHalfSettingLabel" text="Обрезать крупные ветви" position="150px -445px"/>
+            <Text profile="loggingContractorHalfSettingLabel" text="$l10n_taiga_remove_large_branches_8db29" position="150px -445px"/>
             <MultiTextOption profile="loggingContractorHalfSettingOption"
                              id="pruneLargeBranchesOption"
                              position="150px -475px"
                              onClick="onClickPruneLargeBranches">
                 <Text profile="loggingContractorTooltip"
                       name="ignore"
-                      text="Нет: удаление только листвы, без обрезки крупных веток. Да: удаление листвы и обрезка крупных веток."/>
+                      text="$l10n_taiga_no_remove_foliage_only_leaving_large_5e5c8"/>
             </MultiTextOption>
 
-            <Text profile="loggingContractorSettingLabel" text="Количество техники" position="0px -535px"/>
+            <Text profile="loggingContractorSettingLabel" text="$l10n_taiga_number_of_machines_cc2ee" position="0px -535px"/>
             <MultiTextOption profile="loggingContractorSettingOption"
                              id="equipmentOption"
                              position="0px -565px"
                              onClick="onClickEquipment">
                 <Text profile="loggingContractorTooltip"
                       name="ignore"
-                      text="Количество техники влияет на итоговую сумму договора и скорость выполнения работ."/>
+                      text="$l10n_taiga_the_number_of_machines_affects_the_bf111"/>
             </MultiTextOption>
             <Text profile="loggingContractorEquipmentHint" id="equipmentHintText"/>
 
-            <Text profile="loggingContractorSettingLabel" text="Длина брёвен" position="0px -645px"/>
+            <Text profile="loggingContractorSettingLabel" text="$l10n_taiga_log_length_fc8eb" position="0px -645px"/>
             <MultiTextOption profile="loggingContractorSettingOption"
                              id="logLengthOption"
                              position="0px -675px"
                              onClick="onClickLogLength">
                 <Text profile="loggingContractorTooltip"
                       name="ignore"
-                      text="Подрядчик будет раскряжёвывать стволы на выбранную длину. Короткий остаток сохраняется отдельным бревном."/>
+                      text="$l10n_taiga_the_contractor_cuts_trunks_to_the_87ab0"/>
             </MultiTextOption>
 
             <Text profile="loggingContractorEstimate" id="estimateTimeText" position="0px -740px"/>
@@ -92,7 +92,7 @@
             <Text profile="loggingContractorCostLine" id="workerCostText" position="0px -840px"/>
             <Text profile="loggingContractorTotalCost" id="totalCostText" position="0px -880px"/>
             <Text profile="loggingContractorInfoLine"
-                  text="Рабочее время: 08:00–21:00. Игровое ускорение во время работ ограничено x15."
+                  text="$l10n_taiga_working_hours_time_acceleration_during_work_aaaf4"
                   position="0px -925px"/>
         </GuiElement>
 
@@ -101,7 +101,7 @@
             <Bitmap profile="fs25_dialogButtonBoxSeparator"/>
             <Button profile="buttonActivate"
                     id="startContractButton"
-                    text="ЗАКЛЮЧИТЬ ДОГОВОР ПОДРЯДА"
+                    text="$l10n_taiga_hire_contractor_387b2"
                     onClick="onClickStartContract"/>
         </BoxLayout>
     </GuiElement>

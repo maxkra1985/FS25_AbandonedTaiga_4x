@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="constructible" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Ограждение старой лесопилки</name>
+		<name>$l10n_taiga_old_sawmill_fence_fdeae</name>
 		<functions>
-			<function>Для реконструкции ограждения требуются инструменты и доски</function>
+			<function>$l10n_taiga_fence_restoration_requires_tools_and_planks_c434d</function>
 		</functions>
 		<image>map/placeables/ConstructibleBuildings.dds</image>
 		<price>0</price>
@@ -111,7 +111,7 @@
 	<constructible>
 		<stateMachine>
 			<states>
-				<state name="SETUP" StateName="Разбор въезда" class="ConstructibleStateBuilding" >
+				<state name="SETUP" StateName="$l10n_taiga_dismantling_the_entrance_23929" class="ConstructibleStateBuilding" >
 					<toggleMesh node="build_01"		active="false" updatePhysics="true"/>
 					<toggleMesh node="build_02"		active="false" updatePhysics="true"/>
 					<toggleMesh node="build_03"		active="false" updatePhysics="true"/>
@@ -128,7 +128,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_1" StateName="Реконструкция левой стороны" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_1" StateName="$l10n_taiga_restoring_the_left_side_fb313" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_01"	active="false"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>
 					<input fillType="BOARDS"		amount="999"	usagePerHour="500"/>
@@ -137,7 +137,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_2" StateName="Реконструкция левого угла" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_2" StateName="$l10n_taiga_restoring_the_left_corner_3b3fd" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_02"	active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_01"		active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>
@@ -147,7 +147,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_3" StateName="Реконструкция дальней стороны" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_3" StateName="$l10n_taiga_restoring_the_far_side_6c374" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_03"	active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_02"		active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>
@@ -157,7 +157,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_4" StateName="Реконструкция дальнего угла" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_4" StateName="$l10n_taiga_restoring_the_far_corner_dadaf" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_04"	active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_03"		active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>
@@ -167,7 +167,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_5" StateName="Реконструкция правой стороны" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_5" StateName="$l10n_taiga_restoring_the_right_side_6bd83" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_05"	active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_04"		active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>
@@ -177,7 +177,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_6" StateName="Реконструкция правого угла" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_6" StateName="$l10n_taiga_restoring_the_right_corner_56dc5" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_06"	active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_05"		active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>
@@ -187,7 +187,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_7" StateName="Реконструкция прямого участка" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_7" StateName="$l10n_taiga_restoring_the_straight_section_e9c6b" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_07"	active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_06"		active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>
@@ -207,7 +207,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_9" StateName="Завершение реконструкции забора" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_9" StateName="$l10n_taiga_completing_fence_restoration_cc066" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_09"	active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_08"		active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>
@@ -217,7 +217,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_10" StateName="Установка въездных ворот" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_10" StateName="$l10n_taiga_installing_entrance_gates_2c78f" class="ConstructibleStateBuilding" >
 					<toggleMesh node="oldFence"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_09"		active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"	amount="40"		usagePerHour="20"/>

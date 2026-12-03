@@ -2218,7 +2218,7 @@ function LoggingContractor:draw()
                 y,
                 textSize,
                 string.format(
-                    "Участок %d — Подрядчик по заготовке леса: прогресс %d%% (%d / %d)",
+                    TaigaLocalization.get("taiga_plot_d_logging_contractor_progress_d_6863c"),
                     job.farmlandId,
                     progress,
                     completedTrees,

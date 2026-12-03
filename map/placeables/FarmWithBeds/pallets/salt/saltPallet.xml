@@ -6,6 +6,7 @@
 		<name>
 			<en>salt Pallet</en>
 			<ru>Поддон соли</ru>
+			<de>Salzpalette</de>
 		</name>
 		<image>map/placeables/FarmWithBeds/pallets/salt/hud_Palet_Soli.dds</image>
 		<price>500</price>

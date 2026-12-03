@@ -1,7 +1,7 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
 <npc>
 	<class>NPC</class>
-	<title>Степаныч</title>
+	<title>$l10n_taiga_stepanych_3d389</title>
 	<imageFilename>map/npc/helper.png</imageFilename>
 	<filename>map/npc/npcBase.i3d</filename>
 	<sounds>

@@ -33,7 +33,7 @@
 		<!-- бренд и категории -->
 		<text name="ConstructibleBuildings"			text="Lasst es uns selbst bauen"/>
 		<text name="constructiblesProductionPoint"	text="Produktionsanlagen im Bau"/>
-		<text name="constructiblesHusbandry"		text="Die im Bau befindlichen Gehege"/>
+		<text name="constructiblesHusbandry"		text="Tiergehege zum Selbstbau"/>
 		<text name="constructiblesStorage"			text="Lagerhallen, Lagereinrichtungen"/>
 		<text name="constructiblesTools"			text="Werkzeuge"/>
 
@@ -71,7 +71,7 @@ Besuchen Sie den Giants modHub-Downloadlink unten, um die neueste offizielle Ver
 		<text name="hps_warningPalletEmpty" text="Palette ist leer!"/>
 		<text name="hps_warningFailed" text="Unbekannter Fehler!"/>
 		<text name="hps_warningTreeTypeOrVariation" text="Baumart oder -variante stimmt nicht mit den mitgeführten Artikeln überein."/>
-		<text name="hps_removeFromStorageDialog" text="Wählen Sie den zu entfernenden Setzlingstyp aus."/>
+		<text name="hps_removeFromStorageDialog" text="Wähle die zu entnehmende Baumart und Setzlingsvariante."/>
 		<text name="hps_resetcounter" text="Zähler zurücksetzen"/>
 		<text name="hps_freeModeOn" text="Freier Modus aktiviert"/>
 		<text name="hps_addToStorage" text="Zum Speicher hinzufügen"/>
@@ -79,8 +79,8 @@ Besuchen Sie den Giants modHub-Downloadlink unten, um die neueste offizielle Ver
 		<text name="hps_addToPallet" text="Zur Palette hinzufügen"/>
 		<text name="hps_removeFromPallet" text="Von der Palette nehmen"/>
 		<text name="hps_messageDuplicateEquipment" text="Sie tragen diese Art von Ausrüstung bereits."/>
-		<text name="shopItem_handPlantSaplings01" text="Handpflanz-Setzlingsbox"/>
-		<text name="shopItem_handPlantSaplings02" text="Handpflanzen-Setzlingsschuppen"/>
+		<text name="shopItem_handPlantSaplings01" text="Setzlingskiste für die Handpflanzung"/>
+		<text name="shopItem_handPlantSaplings02" text="Setzlingsschuppen für die Handpflanzung"/>
 		<text name="shopItem_handPlantSaplingsShovel" text="Schaufel &amp; Rucksack"/> <!-- Shovel & Backpack -->
 		<text name="function_handPlantSaplings01" text="Ein Lagergebäude mit 1 Schaufel und Platz zur Lagerung einiger zusätzlicher Baumsetzlinge."/>
 		<text name="function_handPlantSaplings02" text="Ein Lagergebäude mit 2 Schaufeln und Platz zur Lagerung einiger zusätzlicher Baumsetzlinge."/>
@@ -97,5 +97,345 @@ Die folgende Anzahl von Setzlingen wird ebenfalls verkauft:"/>
 		<!-- Ёлки -->
 		<text name="treeType_spruce1n" text="Fichte" />
 		<text name="treeType_spruce2n" text="Fichte" />
+
+		<!-- Map UI, building descriptions and construction stages -->
+		<text name="collectibleMuseum" text="Du hast ein Museumsexponat gefunden!"/>
+		<text name="collectibleMuseumAll" text="Alle Museumsexponate wurden gefunden!"/>
+		<text name="collectibleMuseumIntro" text="Finde alle Museumsexponate."/>
+		<text name="collectibleRaspberry" text="Du hast ein Himbeer-Sammelobjekt gefunden!"/>
+		<text name="collectibleRaspberryAll" text="Du hast alle Himbeer-Sammelobjekte gefunden!"/>
+		<text name="collectibleRaspberryIntro" text="Suche auf der Karte nach Himbeer-Sammelobjekten."/>
+		<text name="function_car_fieldservice" text="Baumstämme im Gelände transportieren."/>
+		<text name="input_TAIGA_RADIO_NEXT" text="Nächster Titel am Radioempfänger"/>
+		<text name="input_TAIGA_RADIO_PREVIOUS" text="Vorheriger Titel am Radioempfänger"/>
+		<text name="input_TAIGA_RADIO_TOGGLE" text="Radioempfänger ein-/ausschalten"/>
+		<text name="input_TAIGA_RADIO_VOLUME_DOWN" text="Radioempfänger leiser"/>
+		<text name="input_TAIGA_RADIO_VOLUME_UP" text="Radioempfänger lauter"/>
+		<text name="pallet_cucumbersBoxPallet" text="Gurkenpalette"/>
+		<text name="shopItem_canisterFuel" text="Kraftstoffkanister"/>
+		<text name="taiga_abandoned_taiga_radio_b7ad3" text="Radio Verlassene Taiga"/>
+		<text name="taiga_all_results_ccd29" text="Alle Ergebnisse"/>
+		<text name="taiga_an_external_organization_is_buying_s_72ba6" text="Ein externes Unternehmen kauft %s über den Vermittler %s."/>
+		<text name="taiga_an_internal_error_prevented_the_contractor_0f8d1" text="Der Auftrag konnte wegen eines internen Fehlers nicht erteilt werden."/>
+		<text name="taiga_arranging_furniture_90720" text="Möbel aufstellen"/>
+		<text name="taiga_asphalt_roads_65c04" text="Asphaltstraßen"/>
+		<text name="taiga_available_5af5f" text="VERFÜGBAR"/>
+		<text name="taiga_back_e9a27" text="ZURÜCK"/>
+		<text name="taiga_bag_of_firewood_96012" text="Brennholzsack"/>
+		<text name="taiga_bale_531f9" text="Ballen"/>
+		<text name="taiga_barrel_pickled_cucumbers_bb6ae" text="Fassgurken"/>
+		<text name="taiga_barrel_pickled_tomatoes_c7a7d" text="Fasstomaten"/>
+		<text name="taiga_battle_ready_uaz_574b5" text="Kampfbereiter UAZ"/>
+		<text name="taiga_building_entrance_gates_5fdfb" text="Einfahrtstore bauen"/>
+		<text name="taiga_building_extension_gables_3db8e" text="Giebel der Anbauten errichten"/>
+		<text name="taiga_building_extension_walls_9dfff" text="Wände der Anbauten errichten"/>
+		<text name="taiga_building_section_fc137" text="Abschnitt 9 errichten"/>
+		<text name="taiga_building_the_first_extension_frame_and_301aa" text="Rahmen des ersten Anbaus errichten und Stallplätze im Kuhstall einrichten"/>
+		<text name="taiga_building_the_frame_2c84c" text="Gebäuderahmen errichten"/>
+		<text name="taiga_building_the_second_extension_frame_58c6e" text="Rahmen des zweiten Anbaus errichten"/>
+		<text name="taiga_building_walls_c34c1" text="Wände errichten"/>
+		<text name="taiga_buy_various_goods_here_c779a" text="Hier können verschiedene Waren gekauft werden."/>
+		<text name="taiga_by_the_campfire_3d657" text="Am Lagerfeuer"/>
+		<text name="taiga_cabbage_7e170" text="Kohl"/>
+		<text name="taiga_charged_to_the_farm_s_0dd66" text="Vom Hofkonto abgebucht: %s"/>
+		<text name="taiga_chassis_b71e6" text="Fahrgestell"/>
+		<text name="taiga_cladding_the_cow_barn_and_first_0a83e" text="Wände des Kuhstalls und ersten Anbaus verkleiden"/>
+		<text name="taiga_clearing_and_preparing_the_construction_site_011be" text="Baustelle räumen und vorbereiten"/>
+		<text name="taiga_completed_contracts_that_changed_the_rating_65116" text="ABGESCHLOSSENE AUFTRÄGE MIT BEWERTUNGSÄNDERUNG"/>
+		<text name="taiga_completing_fence_restoration_cc066" text="Zaunsanierung abschließen"/>
+		<text name="taiga_concreting_barriers_feeding_trough_bases_and_1ba17" text="Abtrennungen, Futtertrogsockel und Fundament des Anbaus betonieren"/>
+		<text name="taiga_construction_ba4c6" text="Bauarbeiten"/>
+		<text name="taiga_construction_requires_tools_and_building_materials_b9b87" text="Für den Bau werden Werkzeuge und Baumaterialien benötigt."/>
+		<text name="taiga_construction_requires_tools_and_logs_96820" text="Für den Bau werden Werkzeuge und Baumstämme benötigt."/>
+		<text name="taiga_contract_access_thresholds_f0d9c" text="BEWERTUNGSSCHWELLEN FÜR AUFTRÄGE"/>
+		<text name="taiga_contract_thresholds_de00f" text="Auftragsschwellen"/>
+		<text name="taiga_contractor_hired_0f607" text="Auftrag erteilt.&#10;&#10;"/>
+		<text name="taiga_could_not_identify_the_player_s_b88f2" text="Der Hof des Spielers konnte nicht ermittelt werden."/>
+		<text name="taiga_could_not_obtain_information_about_the_80357" text="Die Daten des gewählten Grundstücks konnten nicht abgerufen werden."/>
+		<text name="taiga_could_not_obtain_the_selected_plot_2da0a" text="Die Grenzen des gewählten Grundstücks konnten nicht ermittelt werden."/>
+		<text name="taiga_could_not_send_the_contractor_request_4a44b" text="Die Auftragsanfrage konnte nicht an den Server gesendet werden."/>
+		<text name="taiga_cucumbers_51509" text="Gurken"/>
+		<text name="taiga_cutting_window_and_door_openings_19e73" text="Fenster- und Türöffnungen ausschneiden"/>
+		<text name="taiga_d_m_7d440" text="%d m"/>
+		<text name="taiga_deadwood_removal_e143d" text="Totholzentfernung"/>
+		<text name="taiga_deliver_the_specified_products_to_the_1b968" text="Liefere die angegebenen Waren zur zugewiesenen Annahmestelle."/>
+		<text name="taiga_delivered_40a35" text="Geliefert"/>
+		<text name="taiga_delivery_bonus_941db" text="Lieferprämie"/>
+		<text name="taiga_delivery_f16ad" text="Lieferung: "/>
+		<text name="taiga_dismantling_old_buildings_7f621" text="Alte Gebäude abbauen"/>
+		<text name="taiga_dismantling_old_machinery_af00d" text="Alte Maschinen demontieren"/>
+		<text name="taiga_dismantling_section_and_buildings_building_section_6e569" text="Abschnitt 6 und Gebäude abbauen; Abschnitt 5 errichten"/>
+		<text name="taiga_dismantling_section_and_the_building_building_5c0bf" text="Abschnitt 2 und Gebäude abbauen; Abschnitt 1 errichten"/>
+		<text name="taiga_dismantling_section_and_the_building_building_e64e3" text="Abschnitt 7 und Gebäude abbauen; Abschnitt 6 errichten"/>
+		<text name="taiga_dismantling_section_and_the_water_tower_8d08d" text="Abschnitt 8 und Wasserturm abbauen; Abschnitt 7 errichten"/>
+		<text name="taiga_dismantling_section_building_section_0da0e" text="Abschnitt 5 abbauen; Abschnitt 4 errichten"/>
+		<text name="taiga_dismantling_section_building_section_2a6c5" text="Abschnitt 4 abbauen; Abschnitt 3 errichten"/>
+		<text name="taiga_dismantling_section_building_section_4b58f" text="Abschnitt 3 abbauen; Abschnitt 2 errichten"/>
+		<text name="taiga_dismantling_the_entrance_23929" text="Einfahrt abbauen"/>
+		<text name="taiga_dismantling_the_first_old_fence_section_0331d" text="Ersten Abschnitt des alten Zauns abbauen"/>
+		<text name="taiga_dismantling_the_old_building_a7046" text="Altes Gebäude abbauen"/>
+		<text name="taiga_dismantling_the_old_cow_barn_bb479" text="Alten Kuhstall abbauen"/>
+		<text name="taiga_dismantling_the_old_shelter_ff1d0" text="Alten Unterstand abbauen"/>
+		<text name="taiga_dmitrich_aec47" text="Dmitritsch"/>
+		<text name="taiga_dmitrich_s_buying_station_87f90" text="Dmitritschs Annahmestelle"/>
+		<text name="taiga_duration_71e1e" text="Laufzeit"/>
+		<text name="taiga_entries_d_only_results_affecting_the_fc989" text="Einträge: %d. Angezeigt werden nur Ergebnisse mit Bewertungsänderung. Ein vollständiger Verlauf aller Versuche wird noch nicht erfasst."/>
+		<text name="taiga_estimated_number_of_machines_cd9bc" text="Geschätzte Maschinenanzahl: 0"/>
+		<text name="taiga_estimated_number_of_machines_d_ad655" text="Geschätzte Maschinenanzahl: %d"/>
+		<text name="taiga_estimated_time_h_c0071" text="Geschätzte Zeit: 0,0 Std."/>
+		<text name="taiga_estimated_time_s_h_52710" text="Geschätzte Zeit: %s Std.&#10;"/>
+		<text name="taiga_estimated_time_s_h_a23ae" text="Geschätzte Zeit: %s Std."/>
+		<text name="taiga_f_f_l_9e1aa" text="%.0f / %.0f l"/>
+		<text name="taiga_f_l_dcf61" text="%.0f l"/>
+		<text name="taiga_farm_s_id_d_89f86" text="Hof: %s (ID %d)"/>
+		<text name="taiga_farmstead_fence_07246" text="Hofzaun"/>
+		<text name="taiga_farmstead_house_with_a_vegetable_and_b6ca2" text="Hofhaus mit einem Bereich zum Einmachen von Gemüse und Beeren."/>
+		<text name="taiga_fence_restoration_requires_tools_and_planks_c434d" text="Für die Zaunsanierung werden Werkzeuge und Bretter benötigt."/>
+		<text name="taiga_fert_62094" text=" [Gedüngt]"/>
+		<text name="taiga_finishing_old_fence_removal_building_section_bc808" text="Abbau des alten Zauns abschließen; Abschnitt 8 errichten"/>
+		<text name="taiga_for_bedding_f9efd" text="Als Einstreu"/>
+		<text name="taiga_forester_mikhalych_0a900" text="Förster Michalytsch"/>
+		<text name="taiga_g_in_game_hours_321b2" text="%g Spielstunden"/>
+		<text name="taiga_gains_e04c9" text="Gutschriften"/>
+		<text name="taiga_garden_bed_a99c0" text="Gemüsebeet"/>
+		<text name="taiga_garden_beds_e63a2" text="Gemüsebeete"/>
+		<text name="taiga_garden_swing_93b35" text="Gartenschaukel"/>
+		<text name="taiga_garden_swing_for_relaxing_87a62" text="Gartenschaukel zum Entspannen"/>
+		<text name="taiga_gravel_roads_e188d" text="Schotterstraßen"/>
+		<text name="taiga_groundwater_f26c7" text="Grundwasser"/>
+		<text name="taiga_hire_contractor_387b2" text="AUFTRAG ERTEILEN"/>
+		<text name="taiga_i_am_the_taiga_2216b" text="Ich bin die Taiga"/>
+		<text name="taiga_imported_old_roads_ac092" text="Importierte alte Straßen"/>
+		<text name="taiga_includes_pallet_storage_0b07f" text="Mit Palettenlager."/>
+		<text name="taiga_installing_base_supports_e57ef" text="Fundamentstützen aufstellen"/>
+		<text name="taiga_installing_battens_part_c1807" text="Lattung montieren, Teil 1"/>
+		<text name="taiga_installing_battens_part_d6277" text="Lattung montieren, Teil 2"/>
+		<text name="taiga_installing_doors_and_tidying_up_af5c9" text="Türen montieren und aufräumen"/>
+		<text name="taiga_installing_electrical_systems_roof_glazing_and_f5dc3" text="Elektrik, Dachverglasung und Kuhstalltore installieren"/>
+		<text name="taiga_installing_entrance_gates_2c78f" text="Einfahrtstore montieren"/>
+		<text name="taiga_installing_gables_and_roof_229e2" text="Giebel und Dach montieren"/>
+		<text name="taiga_installing_lighting_and_fitting_out_production_08b7b" text="Beleuchtung installieren und Produktion ausstatten"/>
+		<text name="taiga_installing_main_support_posts_section_02859" text="Hauptstützpfosten aufstellen, Abschnitt 3"/>
+		<text name="taiga_installing_main_support_posts_section_2ed89" text="Hauptstützpfosten aufstellen, Abschnitt 2"/>
+		<text name="taiga_installing_main_support_posts_section_383d5" text="Hauptstützpfosten aufstellen, Abschnitt 1"/>
+		<text name="taiga_installing_roof_decking_671e5" text="Dachschalung montieren"/>
+		<text name="taiga_installing_roofing_334b6" text="Dach eindecken"/>
+		<text name="taiga_installing_roofing_part_5958e" text="Dach eindecken, Teil 1"/>
+		<text name="taiga_installing_roofing_part_cb19b" text="Dach eindecken, Teil 1"/>
+		<text name="taiga_installing_roofing_part_d66cd" text="Dach eindecken, Teil 2"/>
+		<text name="taiga_installing_roofing_part_e4f23" text="Dach eindecken, Teil 3"/>
+		<text name="taiga_installing_sawing_equipment_d1256" text="Sägeanlagen installieren"/>
+		<text name="taiga_installing_shelter_roof_battens_220b8" text="Dachlattung des Unterstands montieren"/>
+		<text name="taiga_installing_shelter_support_posts_section_6021e" text="Stützpfosten des Unterstands aufstellen, Abschnitt 2"/>
+		<text name="taiga_installing_shelter_support_posts_section_753bc" text="Stützpfosten des Unterstands aufstellen, Abschnitt 1"/>
+		<text name="taiga_installing_the_base_017a0" text="Unterbau montieren"/>
+		<text name="taiga_installing_the_drying_chamber_17da5" text="Trockenkammer montieren"/>
+		<text name="taiga_installing_the_first_doors_98779" text="Erste Türen montieren"/>
+		<text name="taiga_installing_the_log_unloading_crane_d5929" text="Kran zum Entladen von Baumstämmen montieren"/>
+		<text name="taiga_installing_the_remaining_doors_f8fa4" text="Weitere Türen montieren"/>
+		<text name="taiga_installing_the_second_extension_roof_and_0d966" text="Dach des zweiten Anbaus und Milchtanks montieren"/>
+		<text name="taiga_installing_timber_storage_racks_55517" text="Holzlagergestelle montieren"/>
+		<text name="taiga_installing_wood_chipping_equipment_36405" text="Hackschnitzelanlage installieren"/>
+		<text name="taiga_invalid_log_length_selected_965a4" text="Ungültige Stammlänge gewählt."/>
+		<text name="taiga_invalid_number_of_machines_selected_d2c97" text="Ungültige Anzahl von Maschinen gewählt."/>
+		<text name="taiga_iron_ural_fcd25" text="Eiserner Ural"/>
+		<text name="taiga_landscaping_11289" text="Landschaftsgestaltung"/>
+		<text name="taiga_laying_log_course_0e1e2" text="Blockbohlenlage 5 verlegen"/>
+		<text name="taiga_laying_log_course_2ce36" text="Blockbohlenlage 6 verlegen"/>
+		<text name="taiga_laying_log_course_6a472" text="Blockbohlenlage 7 verlegen"/>
+		<text name="taiga_laying_log_course_6c05d" text="Blockbohlenlage 1 verlegen"/>
+		<text name="taiga_laying_log_course_6cf30" text="Blockbohlenlage 2 verlegen"/>
+		<text name="taiga_laying_log_course_6d1ea" text="Blockbohlenlage 4 verlegen"/>
+		<text name="taiga_laying_log_course_78c74" text="Blockbohlenlage 11 verlegen"/>
+		<text name="taiga_laying_log_course_7d91a" text="Blockbohlenlage 9 verlegen"/>
+		<text name="taiga_laying_log_course_89551" text="Blockbohlenlage 10 verlegen"/>
+		<text name="taiga_laying_log_course_c3b23" text="Blockbohlenlage 12 verlegen"/>
+		<text name="taiga_laying_log_course_e06bf" text="Blockbohlenlage 3 verlegen"/>
+		<text name="taiga_laying_log_course_e3eab" text="Blockbohlenlage 8 verlegen"/>
+		<text name="taiga_laying_roof_beams_e7e12" text="Dachbalken verlegen"/>
+		<text name="taiga_laying_the_floor_999b0" text="Fußboden verlegen"/>
+		<text name="taiga_laying_wooden_shingles_4825d" text="Holzschindeln verlegen"/>
+		<text name="taiga_life_will_return_here_c5f85" text="Hier kehrt das Leben zurück"/>
+		<text name="taiga_lipinsky_livestock_complex_56c85" text="Viehzuchtbetrieb Lipinski"/>
+		<text name="taiga_local_intermediary_cd447" text="örtlicher Vermittler"/>
+		<text name="taiga_locked_938b4" text="GESPERRT"/>
+		<text name="taiga_log_house_3b803" text="Blockhaus"/>
+		<text name="taiga_log_house_under_renovation_3d5fe" text="Blockhaus zur Sanierung"/>
+		<text name="taiga_log_length_d_m_f19e3" text="Stammlänge: %d m&#10;"/>
+		<text name="taiga_log_length_fc8eb" text="Stammlänge"/>
+		<text name="taiga_logging_contractors_578aa" text="FORSTUNTERNEHMEN"/>
+		<text name="taiga_logging_contractors_73581" text="Forstunternehmen"/>
+		<text name="taiga_logging_dc735" text="Holzernte"/>
+		<text name="taiga_long_term_months_e2982" text="Langfristig (3 Monate)"/>
+		<text name="taiga_machine_operation_d_billable_h_s_855a0" text="Maschinenbetrieb (%d berechnete Std.): %s"/>
+		<text name="taiga_machine_operation_s_587a4" text="Maschinenbetrieb: %s"/>
+		<text name="taiga_machine_rental_s_30ae6" text="Maschinenmiete: %s"/>
+		<text name="taiga_machines_d_0d16d" text="Maschinen: %d&#10;"/>
+		<text name="taiga_marked_standing_trees_09358" text="Markierte stehende Bäume"/>
+		<text name="taiga_marked_trees_only_d7185" text="Nur markierte Bäume"/>
+		<text name="taiga_marked_trees_only_s_ad4ef" text="Nur markierte Bäume: %s&#10;"/>
+		<text name="taiga_medium_term_month_4dda4" text="Mittelfristig (1 Monat)"/>
+		<text name="taiga_mikhalych_7b1e4" text="Michalytsch"/>
+		<text name="taiga_next_5da81" text="WEITER"/>
+		<text name="taiga_next_track_1f015" text="Nächster Titel"/>
+		<text name="taiga_night_in_the_taiga_19a48" text="Nächtliche Taiga"/>
+		<text name="taiga_no_connection_to_the_server_2b408" text="Keine Verbindung zum Server."/>
+		<text name="taiga_no_data_available_11e48" text="Keine Daten verfügbar"/>
+		<text name="taiga_no_f82a8" text="Nein"/>
+		<text name="taiga_no_owned_plots_37008" text="Keine eigenen Grundstücke"/>
+		<text name="taiga_no_permission_to_manage_production_e562b" text="Keine Berechtigung zur Produktionsverwaltung: "/>
+		<text name="taiga_no_remove_foliage_only_leaving_large_5e5c8" text="Nein: Nur Laub entfernen, große Äste bleiben erhalten. Ja: Laub und große Äste entfernen."/>
+		<text name="taiga_northern_feed_mill_320d6" text="Futtermischwerk Nord"/>
+		<text name="taiga_not_enough_space_478bd" text="Nicht genug Platz."/>
+		<text name="taiga_not_enough_space_9dca5" text="Nicht genug Platz"/>
+		<text name="taiga_not_specified_3b3c4" text="Nicht angegeben"/>
+		<text name="taiga_not_specified_5696d" text="Nicht angegeben"/>
+		<text name="taiga_number_of_machines_cc2ee" text="Anzahl der Maschinen"/>
+		<text name="taiga_old_building_with_shelter_ffc7b" text="Altes Gebäude mit Unterstand"/>
+		<text name="taiga_old_sawmill_fence_fdeae" text="Zaun des alten Sägewerks"/>
+		<text name="taiga_old_tool_shed_1c21e" text="Alter Werkzeugschuppen"/>
+		<text name="taiga_old_well_8d6a5" text="Alter Brunnen"/>
+		<text name="taiga_one_item_transferred_f_l_e1de2" text="Ein Objekt übergeben: %.0f l"/>
+		<text name="taiga_one_item_transferred_ffae8" text="Ein Objekt übergeben: "/>
+		<text name="taiga_only_plots_owned_by_your_farm_51e92" text="Es werden nur Grundstücke deines Hofs angezeigt."/>
+		<text name="taiga_other_2ade3" text="Sonstiges"/>
+		<text name="taiga_page_d_d_f17db" text="Seite %d / %d"/>
+		<text name="taiga_pallet_3abb0" text="Palette"/>
+		<text name="taiga_penalties_c8a77" text="Abzüge"/>
+		<text name="taiga_please_wait_until_gravel_and_asphalt_0e1e9" text="Bitte warten, bis die Erfassung von Schotter und Asphalt auf der Karte abgeschlossen ist."/>
+		<text name="taiga_plot_clearing_45045" text="Grundstück räumen"/>
+		<text name="taiga_plot_d_ade4a" text="Grundstück %d"/>
+		<text name="taiga_plot_d_ee0fe" text="Grundstück: %d&#10;"/>
+		<text name="taiga_plot_d_logging_contractor_progress_d_6863c" text="Grundstück %d — Forstunternehmen: Fortschritt %d%% (%d / %d)"/>
+		<text name="taiga_positioning_equipment_b4545" text="Anlagen aufstellen"/>
+		<text name="taiga_preparing_building_materials_c4f97" text="Baumaterialien vorbereiten"/>
+		<text name="taiga_preparing_materials_and_marking_out_the_33e72" text="Materialien vorbereiten und Baustelle abstecken"/>
+		<text name="taiga_preparing_planks_6b9b2" text="Bretter vorbereiten"/>
+		<text name="taiga_previous_track_189d2" text="Vorheriger Titel"/>
+		<text name="taiga_priozersk_heat_and_power_company_c9390" text="Wärme- und Energieversorger Priozersk"/>
+		<text name="taiga_produces_planks_long_planks_and_wooden_01c97" text="Produziert Bretter, lange Bretter und Holzwandpaneele."/>
+		<text name="taiga_produces_various_types_of_wooden_planks_8ab8f" text="Produziert verschiedene Arten von Holzbrettern."/>
+		<text name="taiga_product_delivery_90867" text="Warenlieferung"/>
+		<text name="taiga_product_value_49d63" text="Warenwert"/>
+		<text name="taiga_production_recipe_9232c" text="Produktionsrezept"/>
+		<text name="taiga_production_waste_is_processed_into_firewood_9ae43" text="Produktionsreste werden zu Brennholz und Hackschnitzeln verarbeitet."/>
+		<text name="taiga_provides_access_to_groundwater_4dc25" text="Ermöglicht den Zugang zu Grundwasser."/>
+		<text name="taiga_rating_and_history_a776a" text="Bewertung und Verlauf"/>
+		<text name="taiga_rating_and_history_d7ff9" text="BEWERTUNG UND VERLAUF"/>
+		<text name="taiga_rating_g_c018e" text="BEWERTUNG: %g"/>
+		<text name="taiga_rating_history_69eac" text="Bewertungsverlauf"/>
+		<text name="taiga_rating_too_low_for_recipe_s_cc96d" text="Bewertung für Rezept „%s“ zu niedrig. Erforderlich: %d; aktuell: %g."/>
+		<text name="taiga_rating_too_low_to_accept_this_f8bbc" text="Bewertung zum Annehmen dieses Auftrags zu niedrig. Erforderlich: %d; aktuell: %d."/>
+		<text name="taiga_rating_too_low_to_enable_this_1e971" text="Bewertung zum Aktivieren dieses Rezepts zu niedrig. "/>
+		<text name="taiga_rating_unavailable_e8d4f" text="Bewertung: nicht verfügbar"/>
+		<text name="taiga_receiving_point_0b424" text="Annahmestelle"/>
+		<text name="taiga_recipe_automatically_disabled_f5f37" text="Rezept automatisch deaktiviert. "/>
+		<text name="taiga_recipe_s_disabled_rating_g_is_bd195" text="Rezept „%s“ deaktiviert: Bewertung %g liegt unter dem erforderlichen Wert %d."/>
+		<text name="taiga_regional_retail_chain_6ca3c" text="Regionale Handelskette"/>
+		<text name="taiga_reinforcing_support_posts_7fd22" text="Stützpfosten verstärken"/>
+		<text name="taiga_remove_large_branches_8db29" text="Große Äste entfernen"/>
+		<text name="taiga_remove_large_branches_s_4192d" text="Große Äste entfernen: %s&#10;"/>
+		<text name="taiga_removing_debris_and_clearing_the_site_54a2d" text="Schutt abfahren und Baustelle räumen"/>
+		<text name="taiga_removing_detachable_parts_fec9e" text="Abnehmbare Teile demontieren"/>
+		<text name="taiga_required_16840" text="Benötigt"/>
+		<text name="taiga_restoring_the_far_corner_dadaf" text="Sanierung der hinteren Ecke"/>
+		<text name="taiga_restoring_the_far_side_6c374" text="Sanierung der hinteren Seite"/>
+		<text name="taiga_restoring_the_left_corner_3b3fd" text="Sanierung der linken Ecke"/>
+		<text name="taiga_restoring_the_left_side_fb313" text="Sanierung der linken Seite"/>
+		<text name="taiga_restoring_the_right_corner_56dc5" text="Sanierung der rechten Ecke"/>
+		<text name="taiga_restoring_the_right_side_6bd83" text="Sanierung der rechten Seite"/>
+		<text name="taiga_restoring_the_straight_section_e9c6b" text="Sanierung des geraden Abschnitts"/>
+		<text name="taiga_roads_19864" text="STRASSEN"/>
+		<text name="taiga_rock_breaking_e7274" text="Felsen zerkleinern"/>
+		<text name="taiga_s_d_of_d_63d36" text="%s: %d von %d"/>
+		<text name="taiga_s_is_buying_s_receipt_and_b31a8" text="%s kauft %s. Annahme und Versand organisiert %s."/>
+		<text name="taiga_s_is_full_distribution_is_unavailable_03093" text="%s ist voll; Verteilung ist nicht möglich. Die Produkte wurden auf Paletten ausgegeben."/>
+		<text name="taiga_s_required_rating_d_current_g_320d1" text="%s: erforderliche Bewertung %d, aktuell %g."/>
+		<text name="taiga_s_s_f_l_d_items_8bac2" text="%s: %s, %.0f l  (%d Stück)"/>
+		<text name="taiga_sales_tax_grace_period_turnover_f_eac72" text="Umsatzsteuer: 0 (Schonfrist, Umsatz %.0f)"/>
+		<text name="taiga_sales_tax_s_turnover_f_rate_68a31" text="Umsatzsteuer: %s (Umsatz %.0f, Steuersatz %.0f%%)"/>
+		<text name="taiga_sales_tax_turnover_f_tax_free_74add" text="Umsatzsteuer: 0 (Umsatz %.0f, Freibetrag %.0f)"/>
+		<text name="taiga_salt_1370b" text="Salz"/>
+		<text name="taiga_sauerkraut_cf5bc" text="Sauerkraut"/>
+		<text name="taiga_sawing_logs_2387c" text="Baumstämme sägen"/>
+		<text name="taiga_sawmill_under_restoration_22867" text="Sägewerk zur Restaurierung"/>
+		<text name="taiga_scanning_d_e0a8d" text="Erfassung: %d%%"/>
+		<text name="taiga_select_a_farm_to_view_its_456f7" text="Wähle einen Hof, um seine Bewertung anzuzeigen."/>
+		<text name="taiga_select_a_plot_and_configure_the_d1df5" text="Wähle ein Grundstück und lege die Auftragseinstellungen fest."/>
+		<text name="taiga_select_at_least_one_tree_species_ef3a7" text="Wähle mindestens eine Baumart."/>
+		<text name="taiga_select_material_to_transfer_27ef9" text="Wähle das zu übergebende Material."/>
+		<text name="taiga_sell_timber_here_408a0" text="Hier kann Holz verkauft werden."/>
+		<text name="taiga_selling_point_for_bulk_goods_transported_7b547" text="Verkaufsstelle für Schüttgut zum Bahntransport."/>
+		<text name="taiga_semyonych_51e14" text="Semjonytsch"/>
+		<text name="taiga_semyonych_s_warehouse_5d6e2" text="Semjonytschs Lager"/>
+		<text name="taiga_short_term_month_b30da" text="Kurzfristig (1/12 Monat)"/>
+		<text name="taiga_siberian_timber_processing_plant_4788b" text="Sibirisches Holzverarbeitungswerk"/>
+		<text name="taiga_simple_wooden_shelter_for_machinery_ca47d" text="Einfacher Holzunterstand für Maschinen."/>
+		<text name="taiga_sit_on_swing_5609c" text="Auf die Schaukel setzen"/>
+		<text name="taiga_small_building_with_shelter_88891" text="Kleines Gebäude mit Unterstand"/>
+		<text name="taiga_small_sawmill_under_construction_1aa87" text="Kleines Sägewerk zum Selbstbau"/>
+		<text name="taiga_standing_trees_93d65" text="Stehende Bäume"/>
+		<text name="taiga_starting_to_dismantle_old_buildings_962a6" text="Abbau der alten Gebäude beginnen"/>
+		<text name="taiga_stepanych_3d389" text="Stepanytsch"/>
+		<text name="taiga_stepanych_s_grain_elevator_bc690" text="Stepanytschs Getreidesilo"/>
+		<text name="taiga_strawberries_f07b3" text="Erdbeeren"/>
+		<text name="taiga_strawberry_jam_a3218" text="Erdbeermarmelade"/>
+		<text name="taiga_swing_e7ec6" text="Schaukel"/>
+		<text name="taiga_switch_radio_off_33d6b" text="Radio ausschalten"/>
+		<text name="taiga_switch_radio_on_3506d" text="Radio einschalten"/>
+		<text name="taiga_switch_receiver_off_dc16a" text="Radioempfänger ausschalten"/>
+		<text name="taiga_switch_receiver_on_d7b1c" text="Radioempfänger einschalten"/>
+		<text name="taiga_taiga_construction_company_7e5a1" text="Taiga-Bauunternehmen"/>
+		<text name="taiga_taiga_road_9b534" text="Taigastraße"/>
+		<text name="taiga_the_axe_can_fell_trees_like_2f440" text="Die Axt kann wie eine Kettensäge Bäume fällen, ist jedoch weniger effizient."/>
+		<text name="taiga_the_bale_or_pallet_is_no_4c0dc" text="Der Ballen oder die Palette befindet sich nicht mehr im Lager."/>
+		<text name="taiga_the_contractor_cuts_trunks_to_the_87ab0" text="Das Unternehmen schneidet Stämme auf die gewählte Länge. Kurze Reststücke bleiben als separate Stämme erhalten."/>
+		<text name="taiga_the_current_farm_owns_no_plots_6c6dc" text="Der aktuelle Hof besitzt keine Grundstücke."/>
+		<text name="taiga_the_destination_did_not_accept_the_1685b" text="Der Empfänger hat nicht die gesamte Menge angenommen. Übergabe abgebrochen."/>
+		<text name="taiga_the_farm_has_insufficient_funds_to_1d5cc" text="Der Hof hat nicht genug Geld, um den Auftrag zu erteilen."/>
+		<text name="taiga_the_land_or_tree_systems_are_5851e" text="Die Grundstücks- oder Baumsysteme sind noch nicht bereit."/>
+		<text name="taiga_the_number_of_machines_affects_the_bf111" text="Die Anzahl der Maschinen beeinflusst den Gesamtpreis und die Arbeitsgeschwindigkeit."/>
+		<text name="taiga_the_selected_plot_is_no_longer_6aa97" text="Das gewählte Grundstück gehört nicht mehr deinem Hof."/>
+		<text name="taiga_the_selected_plot_is_no_longer_b3ef6" text="Das gewählte Grundstück gehört nicht mehr dem aktuellen Hof."/>
+		<text name="taiga_the_selected_plot_no_longer_exists_43a04" text="Das gewählte Grundstück existiert nicht mehr."/>
+		<text name="taiga_the_server_checks_recipe_access_against_75dc0" text="Der Server prüft den Zugang zu Rezepten anhand der Hofbewertung."/>
+		<text name="taiga_the_server_rejected_the_selected_log_bb27d" text="Der Server hat die gewählte Stammlänge abgelehnt."/>
+		<text name="taiga_the_server_rejected_the_selected_number_ee797" text="Der Server hat die gewählte Maschinenanzahl abgelehnt."/>
+		<text name="taiga_the_server_rejected_the_selected_tree_fdc74" text="Der Server hat die gewählten Baumarten abgelehnt."/>
+		<text name="taiga_the_transfer_object_is_unavailable_eddb8" text="Das Übergabeobjekt ist nicht verfügbar."/>
+		<text name="taiga_the_warehouse_is_busy_with_another_338e8" text="Das Lager führt gerade einen anderen Vorgang aus."/>
+		<text name="taiga_there_are_no_marked_standing_trees_a8045" text="Auf dem gewählten Grundstück stehen keine markierten Bäume."/>
+		<text name="taiga_there_are_no_standing_trees_left_a6d5e" text="Auf dem gewählten Grundstück stehen keine Bäume mehr."/>
+		<text name="taiga_there_are_no_suitable_bales_or_b7bb8" text="Im Lager befinden sich keine geeigneten Ballen oder Paletten."/>
+		<text name="taiga_this_material_cannot_be_transferred_87b19" text="Dieses Material kann nicht übergeben werden."/>
+		<text name="taiga_timber_06ffd" text="Holz"/>
+		<text name="taiga_timber_transport_d1f97" text="Holztransport"/>
+		<text name="taiga_to_feeding_trough_cc330" text="Zum Futtertrog"/>
+		<text name="taiga_to_production_2f124" text="Zur Produktion"/>
+		<text name="taiga_tomatoes_81f61" text="Tomaten"/>
+		<text name="taiga_total_s_1ec39" text="Gesamt: %s"/>
+		<text name="taiga_transaction_s_attempt_s_d744c" text="Buchung: %s   Versuch: %s"/>
+		<text name="taiga_transfer_82468" text="Übergeben"/>
+		<text name="taiga_transfer_from_storage_54af2" text="AUS DEM LAGER ÜBERGEBEN"/>
+		<text name="taiga_transfer_is_not_available_yet_6b960" text="Die Übergabe ist noch nicht verfügbar."/>
+		<text name="taiga_transfer_materials_from_storage_744ea" text="Materialien aus dem Lager übergeben"/>
+		<text name="taiga_transferring_8a0c3" text="Übergabe läuft..."/>
+		<text name="taiga_tree_planting_e6572" text="Aufforstung"/>
+		<text name="taiga_trees_scheduled_for_felling_d_bc3d3" text="Zum Fällen vorgesehene Bäume: %d&#10;"/>
+		<text name="taiga_unknown_location_41d8e" text="Unbekannter Ort"/>
+		<text name="taiga_vegetable_and_berry_preserving_10197" text="Gemüse- und Beerenkonservierung"/>
+		<text name="taiga_volume_down_a0354" text="Leiser"/>
+		<text name="taiga_volume_up_7ddc3" text="Lauter"/>
+		<text name="taiga_warehouse_storage_d_d_94791" text="Warenlager (%d / %d)"/>
+		<text name="taiga_when_enabled_the_contractor_rescans_the_726af" text="Wenn aktiviert, wird das Grundstück neu erfasst. Bearbeitet werden nur Bäume, die mit dem Standard-Baummarkierer gekennzeichnet sind."/>
+		<text name="taiga_where_the_taiga_once_rustled_e6211" text="Wo einst die Taiga rauschte"/>
+		<text name="taiga_wooden_shelter_288c8" text="Holzunterstand"/>
+		<text name="taiga_workers_d_billable_h_s_a8d52" text="Arbeitskräfte (%d berechnete Std.): %s"/>
+		<text name="taiga_workers_s_9b0c2" text="Arbeitskräfte: %s"/>
+		<text name="taiga_working_hours_time_acceleration_during_work_aaaf4" text="Arbeitszeit: 08:00–21:00. Während der Arbeit ist die Zeitbeschleunigung auf x15 begrenzt."/>
+		<text name="taiga_yes_8d2fa" text="Ja"/>
+		<text name="taiga_you_do_not_have_permission_to_1abde" text="Du hast keine Berechtigung zur Materialübergabe."/>
+		<text name="taiga_you_do_not_have_permission_to_4e62d" text="Du hast keine Berechtigung, Aufträge für diesen Hof zu erteilen."/>
+		<text name="taiga_your_farm_already_has_an_active_7eed8" text="Auf diesem Grundstück läuft bereits ein Auftrag deines Hofs."/>
 	</texts>
 </l10n>

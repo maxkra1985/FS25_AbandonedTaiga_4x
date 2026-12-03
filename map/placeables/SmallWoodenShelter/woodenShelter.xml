@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="simplePlaceable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Деревянный навес</name>
+		<name>$l10n_taiga_wooden_shelter_288c8</name>
 		<functions>
-			<function>Сделанный на скорую руку деревянный навес для техники</function>
+			<function>$l10n_taiga_simple_wooden_shelter_for_machinery_ca47d</function>
 		</functions>
 		<image>map/placeables/SmallWoodenShelter/store_shelter.png</image>
 		<price>500</price>

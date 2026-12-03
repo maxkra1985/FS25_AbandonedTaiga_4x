@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <map xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../shared/xml/schema/fillTypes.xsd">
 	<fillTypeConverters>
 		<fillTypeConverter name="TEDDER">
@@ -2228,7 +2228,7 @@
 	            <image hud="$dataS/menu/hud/fillTypes/hud_fill_water.png" />
 	        </fillType>
 
-		<fillType name="GROUNDWATER" title="Подземные воды" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
+		<fillType name="GROUNDWATER" title="$l10n_taiga_groundwater_f26c7" showOnPriceTable="false" isBulkType="true" unitShort="$l10n_unit_literShort">
 			<physics massPerLiter="1.00" maxPhysicalSurfaceAngle="0" />
 			<economy pricePerLiter="0.1"/>
 			<image hud="$dataS/menu/hud/fillTypes/hud_fill_water.png" />
@@ -2587,7 +2587,7 @@
 			<image      hud     ="map/tools/Metal/hud_fill_metal.png" />
 			<pallet     filename="map/tools/Metal/metalPallet.xml" />
 		</fillType>
-		<fillType name="CUCUMBER" title="Огурцы" showOnPriceTable="true">
+		<fillType name="CUCUMBER" title="$l10n_taiga_cucumbers_51509" showOnPriceTable="true">
 			<physics massPerLiter="0.7" maxPhysicalSurfaceAngle="38"/>
 			<economy pricePerLiter="0.45">
 				<factors>
@@ -2609,7 +2609,7 @@
 			<pallet filename="map/placeables/GardenBeds/pallets/cucumbersBoxPallet/cucumbersBoxPallet.xml"/>
 		</fillType>
 	 
-		<fillType name="WHITECABBAGE" title="капуста" showOnPriceTable="true" unitShort="$l10n_unit_literShort">
+		<fillType name="WHITECABBAGE" title="$l10n_taiga_cabbage_7e170" showOnPriceTable="true" unitShort="$l10n_unit_literShort">
 			<physics massPerLiter="0.75" maxPhysicalSurfaceAngle="34"/>
 			<economy pricePerLiter="0.25">
 				<factors>
@@ -2631,7 +2631,7 @@
 			<pallet filename="map/placeables/GardenBeds/pallets/cabbageBox/cabbagePallet.xml"/>
 		</fillType>
 
-		<fillType name="salt" title="Соль" showOnPriceTable="true">
+		<fillType name="salt" title="$l10n_taiga_salt_1370b" showOnPriceTable="true">
 			<physics massPerLiter="0.80" maxPhysicalSurfaceAngle="38" />
 			<economy pricePerLiter="0.1667">
 				<factors>
@@ -2652,7 +2652,7 @@
 			<image      hud     ="map/placeables/FarmWithBeds/pallets/salt/Palet_Soli.dds" />
 			<pallet     filename="map/placeables/FarmWithBeds/pallets/salt/saltPallet.xml" />
 		</fillType>
-		<fillType name="barrel_cabbage" title="Квашенная капуста" showOnPriceTable="true">
+		<fillType name="barrel_cabbage" title="$l10n_taiga_sauerkraut_cf5bc" showOnPriceTable="true">
 			<physics massPerLiter="0.47" maxPhysicalSurfaceAngle="38" />
 			<economy pricePerLiter="0.6">
 				<factors>
@@ -2673,7 +2673,7 @@
 			<image      hud     ="map/placeables/FarmWithBeds/pallets/barrel_cabbage/barrel_cabbage.dds" />
 			<pallet     filename="map/placeables/FarmWithBeds/pallets/barrel_cabbage/BarrelCabbagepPallet.xml" />
 		</fillType>
-		<fillType name="barrel_cucumbers" title="Бочковые огурцы" showOnPriceTable="true">
+		<fillType name="barrel_cucumbers" title="$l10n_taiga_barrel_pickled_cucumbers_bb6ae" showOnPriceTable="true">
 			<physics massPerLiter="0.47" maxPhysicalSurfaceAngle="38" />
 			<economy pricePerLiter="0.9">
 				<factors>
@@ -2694,7 +2694,7 @@
 			<image      hud     ="map/placeables/FarmWithBeds/pallets/barrel_cucumbers/barrel_cucumbers.dds" />
 			<pallet     filename="map/placeables/FarmWithBeds/pallets/barrel_cucumbers/barrel cucumbersPallet.xml" />
 		</fillType>	
-		<fillType name="barrel_tomatoes" title="бочковые помидоры" showOnPriceTable="true">
+		<fillType name="barrel_tomatoes" title="$l10n_taiga_barrel_pickled_tomatoes_c7a7d" showOnPriceTable="true">
 			<physics massPerLiter="0.47" maxPhysicalSurfaceAngle="38" />
 			<economy pricePerLiter="1.00">
 				<factors>
@@ -2715,7 +2715,7 @@
 			<image      hud     ="map/placeables/FarmWithBeds/pallets/barrel_tomatoes/barrel_tomatoes.dds" />
 			<pallet     filename="map/placeables/FarmWithBeds/pallets/barrel_tomatoes/barrel_tomatoesPallet.xml" />
 		</fillType>
-		<fillType name="strawberryJam" title="клубничное варенье" showOnPriceTable="true">
+		<fillType name="strawberryJam" title="$l10n_taiga_strawberry_jam_a3218" showOnPriceTable="true">
 			<physics massPerLiter="0.47" maxPhysicalSurfaceAngle="38" />
 			<economy pricePerLiter="1.00">
 				<factors>

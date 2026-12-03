@@ -123,12 +123,12 @@ function PlaceableTransferFromStorage:getEntries()
             and amount > PlaceableTransferFromStorage.EPSILON then
             local desc = g_fillTypeManager:getFillTypeByIndex(fillType)
             local label = desc ~= nil and desc.title or tostring(fillType)
-            local kind = isBale and "Тюк" or "Поддон"
+            local kind = isBale and TaigaLocalization.get("taiga_bale_531f9") or TaigaLocalization.get("taiga_pallet_3abb0")
             table.insert(entries, {
                 isBale = isBale, fillType = fillType, amount = amount,
                 count = group.numObjects, target = route.target,
                 actionText = route.actionText,
-                title = string.format("%s: %s, %.0f л  (%d шт.)",
+                title = string.format(TaigaLocalization.get("taiga_s_s_f_l_d_items_8bac2"),
                     kind, label, amount, group.numObjects),
                 fits = self:transferFromStorageGetCapacity(fillType, route.target)
                     + PlaceableTransferFromStorage.EPSILON >= amount
@@ -149,25 +149,25 @@ end
 -- Предварительная проверка вместимости запрещает частичную передачу.
 function PlaceableTransferFromStorage:execute(connection, isBale, fillType, amount)
     if not self.isServer or not self:transferFromStorageIsAvailable() then
-        return false, "Передача пока недоступна."
+        return false, "$l10n_taiga_transfer_is_not_available_yet_6b960"
     end
 
     local userId = g_currentMission.userManager ~= nil
         and g_currentMission.userManager:getUserIdByConnection(connection) or nil
     local farm = userId ~= nil and g_farmManager:getFarmByUserId(userId) or nil
     if farm == nil or farm.farmId ~= self:getOwnerFarmId() then
-        return false, "Недостаточно прав для передачи."
+        return false, "$l10n_taiga_you_do_not_have_permission_to_1abde"
     end
 
     local spec = self.spec_objectStorage
     if spec.objectSpawn.isActive
         or (self.productionWarehouseSupply ~= nil and self.productionWarehouseSupply.busy) then
-        return false, "Склад занят другой операцией."
+        return false, "$l10n_taiga_the_warehouse_is_busy_with_another_338e8"
     end
 
     local route = self[PlaceableTransferFromStorage.SPEC_TABLE].routes[fillType]
     if route == nil or amount == nil or amount <= 0 then
-        return false, "Материал не разрешён для передачи."
+        return false, "$l10n_taiga_this_material_cannot_be_transferred_87b19"
     end
 
     -- Сервер самостоятельно находит объект; клиент не присылает индекс склада.
@@ -184,12 +184,12 @@ function PlaceableTransferFromStorage:execute(connection, isBale, fillType, amou
         end
     end
     if selected == nil then
-        return false, "Тюк или поддон уже отсутствует на складе."
+        return false, "$l10n_taiga_the_bale_or_pallet_is_no_4c0dc"
     end
 
     if self:transferFromStorageGetCapacity(fillType, route.target)
         + PlaceableTransferFromStorage.EPSILON < storedAmount then
-        return false, "Не помещается."
+        return false, "$l10n_taiga_not_enough_space_478bd"
     end
 
     -- Успешной считается только полная передача содержимого.
@@ -223,7 +223,7 @@ function PlaceableTransferFromStorage:execute(connection, isBale, fillType, amou
             "[TransferFromStorage] Transfer mismatch: %s requested %.2f accepted %.2f; rolled back",
             tostring(fillType), storedAmount, inserted
         )
-        return false, "Получатель не принял полный объём. Передача отменена."
+        return false, "$l10n_taiga_the_destination_did_not_accept_the_1685b"
     end
 
     if targetStorage ~= nil and targetStorage.isServer
@@ -243,7 +243,7 @@ function PlaceableTransferFromStorage:execute(connection, isBale, fillType, amou
         farm.farmId, isBale and "bale" or "pallet",
         tostring(fillType), storedAmount, route.target
     )
-    return true, "Передан один объект: " .. string.format("%.0f л", storedAmount)
+    return true, TaigaLocalization.message("taiga_one_item_transferred_f_l_e1de2", storedAmount)
 end
 
 -- Создаёт триггер и загружает маршруты материалов из XML объекта.
@@ -271,11 +271,11 @@ function PlaceableTransferFromStorage:onLoad(savegame)
     self.xmlFile:iterate(xmlKey .. ".destination", function(_, key)
         local name = self.xmlFile:getValue(key .. "#fillType")
         local target = self.xmlFile:getValue(key .. "#target")
-        local actionText = self.xmlFile:getValue(key .. "#actionText", "Передать")
+        local actionText = self.xmlFile:getValue(key .. "#actionText", TaigaLocalization.get("taiga_transfer_82468"))
         local fillType = name ~= nil and g_fillTypeManager:getFillTypeIndexByName(name) or nil
         if fillType ~= nil and (target == "productionStorage"
             or target == "husbandryFood" or target == "husbandryStraw") then
-            spec.routes[fillType] = {target = target, actionText = actionText}
+            spec.routes[fillType] = {target = target, actionText = g_i18n:convertText(actionText, self.customEnvironment)}
         else
             Logging.xmlWarning(self.xmlFile,
                 "TransferFromStorage: invalid destination fillType='%s' target='%s'",
@@ -321,7 +321,7 @@ local TransferFromStorageActivatable_mt = Class(TransferFromStorageActivatable)
 function TransferFromStorageActivatable.new(placeable)
     local self = setmetatable({}, TransferFromStorageActivatable_mt)
     self.placeable = placeable
-    self.activateText = "Передать материалы со склада"
+    self.activateText = TaigaLocalization.get("taiga_transfer_materials_from_storage_744ea")
     return self
 end
 

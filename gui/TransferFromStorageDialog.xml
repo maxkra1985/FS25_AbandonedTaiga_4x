@@ -7,46 +7,46 @@
         <ThreePartBitmap profile="fs25_dialogBgTopSmall"/>
         <ThreePartBitmap profile="fs25_dialogBgBottom"/>
         <GuiElement profile="transferContent">
-            <Text profile="transferTitle" text="ПЕРЕДАЧА СО СКЛАДА"/>
-            <Text profile="transferInfo" id="messageText" text="Выберите материал для передачи."/>
+            <Text profile="transferTitle" text="$l10n_taiga_transfer_from_storage_54af2"/>
+            <Text profile="transferInfo" id="messageText" text="$l10n_taiga_select_material_to_transfer_27ef9"/>
             <GuiElement profile="transferRow" position="0px -115px">
                 <Text profile="transferRowLabel" id="rowLabel1" text=""/>
-                <Button profile="transferRowButton" id="rowButton1" text="В производство" onClick="onClickTransfer1"/>
-                <Text profile="transferRowStatus" id="rowStatus1" text="Не помещается"/>
+                <Button profile="transferRowButton" id="rowButton1" text="$l10n_taiga_to_production_2f124" onClick="onClickTransfer1"/>
+                <Text profile="transferRowStatus" id="rowStatus1" text="$l10n_taiga_not_enough_space_9dca5"/>
             </GuiElement>
             <GuiElement profile="transferRow" position="0px -200px">
                 <Text profile="transferRowLabel" id="rowLabel2" text=""/>
-                <Button profile="transferRowButton" id="rowButton2" text="В производство" onClick="onClickTransfer2"/>
-                <Text profile="transferRowStatus" id="rowStatus2" text="Не помещается"/>
+                <Button profile="transferRowButton" id="rowButton2" text="$l10n_taiga_to_production_2f124" onClick="onClickTransfer2"/>
+                <Text profile="transferRowStatus" id="rowStatus2" text="$l10n_taiga_not_enough_space_9dca5"/>
             </GuiElement>
             <GuiElement profile="transferRow" position="0px -285px">
                 <Text profile="transferRowLabel" id="rowLabel3" text=""/>
-                <Button profile="transferRowButton" id="rowButton3" text="В производство" onClick="onClickTransfer3"/>
-                <Text profile="transferRowStatus" id="rowStatus3" text="Не помещается"/>
+                <Button profile="transferRowButton" id="rowButton3" text="$l10n_taiga_to_production_2f124" onClick="onClickTransfer3"/>
+                <Text profile="transferRowStatus" id="rowStatus3" text="$l10n_taiga_not_enough_space_9dca5"/>
             </GuiElement>
             <GuiElement profile="transferRow" position="0px -370px">
                 <Text profile="transferRowLabel" id="rowLabel4" text=""/>
-                <Button profile="transferRowButton" id="rowButton4" text="В производство" onClick="onClickTransfer4"/>
-                <Text profile="transferRowStatus" id="rowStatus4" text="Не помещается"/>
+                <Button profile="transferRowButton" id="rowButton4" text="$l10n_taiga_to_production_2f124" onClick="onClickTransfer4"/>
+                <Text profile="transferRowStatus" id="rowStatus4" text="$l10n_taiga_not_enough_space_9dca5"/>
             </GuiElement>
             <GuiElement profile="transferRow" position="0px -455px">
                 <Text profile="transferRowLabel" id="rowLabel5" text=""/>
-                <Button profile="transferRowButton" id="rowButton5" text="В производство" onClick="onClickTransfer5"/>
-                <Text profile="transferRowStatus" id="rowStatus5" text="Не помещается"/>
+                <Button profile="transferRowButton" id="rowButton5" text="$l10n_taiga_to_production_2f124" onClick="onClickTransfer5"/>
+                <Text profile="transferRowStatus" id="rowStatus5" text="$l10n_taiga_not_enough_space_9dca5"/>
             </GuiElement>
             <GuiElement profile="transferRow" position="0px -540px">
                 <Text profile="transferRowLabel" id="rowLabel6" text=""/>
-                <Button profile="transferRowButton" id="rowButton6" text="В производство" onClick="onClickTransfer6"/>
-                <Text profile="transferRowStatus" id="rowStatus6" text="Не помещается"/>
+                <Button profile="transferRowButton" id="rowButton6" text="$l10n_taiga_to_production_2f124" onClick="onClickTransfer6"/>
+                <Text profile="transferRowStatus" id="rowStatus6" text="$l10n_taiga_not_enough_space_9dca5"/>
             </GuiElement>
             <Text profile="transferPage" id="pageText"/>
         </GuiElement>
         <BoxLayout profile="fs25_dialogButtonBox" id="buttonsPC">
             <Button profile="buttonBack" text="$l10n_button_close" onClick="onClickBack"/>
             <Bitmap profile="fs25_dialogButtonBoxSeparator" id="prevSeparator"/>
-            <Button profile="transferPageButton" text="НАЗАД" id="prevButton" onClick="onClickPrev"/>
+            <Button profile="transferPageButton" text="$l10n_taiga_back_e9a27" id="prevButton" onClick="onClickPrev"/>
             <Bitmap profile="fs25_dialogButtonBoxSeparator" id="nextSeparator"/>
-            <Button profile="transferPageButton" text="ДАЛЕЕ" id="nextButton" onClick="onClickNext"/>
+            <Button profile="transferPageButton" text="$l10n_taiga_next_5da81" id="nextButton" onClick="onClickNext"/>
         </BoxLayout>
     </GuiElement>
     <GUIProfiles>

@@ -75,31 +75,31 @@ end
 -- Возвращает понятное сообщение для ошибки подготовки данных участка.
 function LoggingContractorDialog.getScanErrorText(errorCode)
     if errorCode == "farmlandNotOwned" then
-        return "Выбранный участок больше не принадлежит текущей ферме."
+        return TaigaLocalization.get("taiga_the_selected_plot_is_no_longer_b3ef6")
     elseif errorCode == "farmlandNotFound" then
-        return "Выбранный участок больше не существует."
+        return TaigaLocalization.get("taiga_the_selected_plot_no_longer_exists_43a04")
     elseif errorCode == "farmlandBoundsUnavailable" then
-        return "Не удалось получить границы выбранного участка."
+        return TaigaLocalization.get("taiga_could_not_obtain_the_selected_plot_2da0a")
     elseif errorCode == "managerUnavailable" then
-        return "Системы участков или деревьев ещё не готовы."
+        return TaigaLocalization.get("taiga_the_land_or_tree_systems_are_5851e")
     end
 
-    return "Не удалось получить данные выбранного участка."
+    return TaigaLocalization.get("taiga_could_not_obtain_information_about_the_80357")
 end
 
 
 -- Возвращает сообщение для ошибки подготовки локального draft договора.
 function LoggingContractorDialog.getContractDraftErrorText(errorCode)
     if errorCode == "noTrees" then
-        return "На выбранном участке больше нет стоящих деревьев."
+        return TaigaLocalization.get("taiga_there_are_no_standing_trees_left_a6d5e")
     elseif errorCode == "noMarkedTrees" then
-        return "На выбранном участке нет стоящих деревьев, помеченных маркером."
+        return TaigaLocalization.get("taiga_there_are_no_marked_standing_trees_a8045")
     elseif errorCode == "invalidEquipment" then
-        return "Выбрано недопустимое количество техники."
+        return TaigaLocalization.get("taiga_invalid_number_of_machines_selected_d2c97")
     elseif errorCode == "invalidLogLength" then
-        return "Выбрана недопустимая длина брёвен."
+        return TaigaLocalization.get("taiga_invalid_log_length_selected_965a4")
     elseif errorCode == "noSelectedSpecies" then
-        return "Выберите хотя бы одну породу деревьев."
+        return TaigaLocalization.get("taiga_select_at_least_one_tree_species_ef3a7")
     end
 
     return LoggingContractorDialog.getScanErrorText(errorCode)
@@ -109,30 +109,30 @@ end
 -- Возвращает понятное сообщение для отклонённого сервером запроса.
 function LoggingContractorDialog.getStartContractResultErrorText(state)
     if state == LoggingContractorResultEvent.STATE_NO_PERMISSION then
-        return "Недостаточно прав для заключения договоров от имени фермы."
+        return TaigaLocalization.get("taiga_you_do_not_have_permission_to_4e62d")
     elseif state == LoggingContractorResultEvent.STATE_FARM_NOT_FOUND then
-        return "Не удалось определить ферму игрока."
+        return TaigaLocalization.get("taiga_could_not_identify_the_player_s_b88f2")
     elseif state == LoggingContractorResultEvent.STATE_FARMLAND_NOT_FOUND then
-        return "Выбранный участок больше не существует."
+        return TaigaLocalization.get("taiga_the_selected_plot_no_longer_exists_43a04")
     elseif state == LoggingContractorResultEvent.STATE_FARMLAND_NOT_OWNED then
-        return "Выбранный участок больше не принадлежит вашей ферме."
+        return TaigaLocalization.get("taiga_the_selected_plot_is_no_longer_6aa97")
     elseif state == LoggingContractorResultEvent.STATE_NO_TREES then
-        return "На выбранном участке больше нет стоящих деревьев."
+        return TaigaLocalization.get("taiga_there_are_no_standing_trees_left_a6d5e")
     elseif state == LoggingContractorResultEvent.STATE_NO_MARKED_TREES then
-        return "На выбранном участке нет стоящих деревьев, помеченных маркером."
+        return TaigaLocalization.get("taiga_there_are_no_marked_standing_trees_a8045")
     elseif state == LoggingContractorResultEvent.STATE_INVALID_EQUIPMENT then
-        return "Сервер отклонил выбранное количество техники."
+        return TaigaLocalization.get("taiga_the_server_rejected_the_selected_number_ee797")
     elseif state == LoggingContractorResultEvent.STATE_INVALID_LOG_LENGTH then
-        return "Сервер отклонил выбранную длину брёвен."
+        return TaigaLocalization.get("taiga_the_server_rejected_the_selected_log_bb27d")
     elseif state == LoggingContractorResultEvent.STATE_NO_SELECTED_SPECIES then
-        return "Сервер отклонил выбранные породы деревьев."
+        return TaigaLocalization.get("taiga_the_server_rejected_the_selected_tree_fdc74")
     elseif state == LoggingContractorResultEvent.STATE_NOT_ENOUGH_MONEY then
-        return "На счету фермы недостаточно средств для заключения договора."
+        return TaigaLocalization.get("taiga_the_farm_has_insufficient_funds_to_1d5cc")
     elseif state == LoggingContractorResultEvent.STATE_ALREADY_ACTIVE then
-        return "На этом участке уже выполняется договор подрядчика вашей фермы."
+        return TaigaLocalization.get("taiga_your_farm_already_has_an_active_7eed8")
     end
 
-    return "Не удалось заключить договор подряда из-за внутренней ошибки."
+    return TaigaLocalization.get("taiga_an_internal_error_prevented_the_contractor_0f8d1")
 end
 
 
@@ -152,33 +152,33 @@ function LoggingContractorDialog:setData(contractor, farmlands)
     self.selectedSpecies = {}
     self.speciesPage = 1
 
-    self.onlyMarkedOption:setTexts({"Нет", "Да"})
+    self.onlyMarkedOption:setTexts({TaigaLocalization.get("taiga_no_f82a8"), TaigaLocalization.get("taiga_yes_8d2fa")})
     self.onlyMarkedOption:setState(1)
-    self.pruneLargeBranchesOption:setTexts({"Нет", "Да"})
+    self.pruneLargeBranchesOption:setTexts({TaigaLocalization.get("taiga_no_f82a8"), TaigaLocalization.get("taiga_yes_8d2fa")})
     self.pruneLargeBranchesOption:setState(2)
 
     local logLengthTexts = {}
     for _, length in ipairs(LoggingContractorDialog.LOG_LENGTHS) do
-        table.insert(logLengthTexts, string.format("%d м", length))
+        table.insert(logLengthTexts, string.format(TaigaLocalization.get("taiga_d_m_7d440"), length))
     end
     self.logLengthOption:setTexts(logLengthTexts)
     self.logLengthOption:setState(1)
     self.currentLogLength = LoggingContractorDialog.LOG_LENGTHS[1]
 
     if #self.farmlands == 0 then
-        self.farmlandOption:setTexts({"Нет принадлежащих участков"})
+        self.farmlandOption:setTexts({TaigaLocalization.get("taiga_no_owned_plots_37008")})
         self.farmlandOption:setState(1)
         self.farmlandOption:setDisabled(true)
-        self.treeCountText:setText("У текущей фермы нет принадлежащих ей участков.")
+        self.treeCountText:setText(TaigaLocalization.get("taiga_the_current_farm_owns_no_plots_6c6dc"))
         self:updateStatisticsText({species = {}, totalCount = 0})
-        self.equipmentHintText:setText("Расчётное количество техники: 0")
+        self.equipmentHintText:setText(TaigaLocalization.get("taiga_estimated_number_of_machines_cd9bc"))
         self:setEquipmentOptions(0, 0)
         return
     end
 
     local options = {}
     for _, farmland in ipairs(self.farmlands) do
-        table.insert(options, string.format("Участок %d", farmland.id))
+        table.insert(options, string.format(TaigaLocalization.get("taiga_plot_d_ade4a"), farmland.id))
     end
 
     self.farmlandOption:setDisabled(false)
@@ -214,9 +214,9 @@ end
 
 -- Отображает текущую страницу списка пород с независимыми переключателями.
 function LoggingContractorDialog:updateStatisticsText(scan)
-    local title = scan.onlyMarkedTrees and "Помеченных стоящих деревьев" or "Стоящих деревьев"
+    local title = scan.onlyMarkedTrees and TaigaLocalization.get("taiga_marked_standing_trees_09358") or TaigaLocalization.get("taiga_standing_trees_93d65")
     self.treeCountText:setText(string.format(
-        "%s: %d из %d", title, self:getSelectedTreeCount(scan), scan.totalCount
+        TaigaLocalization.get("taiga_s_d_of_d_63d36"), title, self:getSelectedTreeCount(scan), scan.totalCount
     ))
 
     local totalPages = math.max(
@@ -232,7 +232,7 @@ function LoggingContractorDialog:updateStatisticsText(scan)
         if species ~= nil then
             label:setText(string.format("%s: %d", species.title, species.count))
             label:setVisible(true)
-            option:setTexts({"Нет", "Да"})
+            option:setTexts({TaigaLocalization.get("taiga_no_f82a8"), TaigaLocalization.get("taiga_yes_8d2fa")})
             option:setState(self.selectedSpecies[species.name] == false and 1 or 2)
             option:setVisible(true)
         else
@@ -302,7 +302,7 @@ function LoggingContractorDialog:refreshCurrentFarmlandScan()
         self.currentEstimate = nil
         self.treeCountText:setText(LoggingContractorDialog.getScanErrorText(errorCode))
         self:updateStatisticsText({species = {}, totalCount = 0})
-        self.equipmentHintText:setText("Расчётное количество техники: 0")
+        self.equipmentHintText:setText(TaigaLocalization.get("taiga_estimated_number_of_machines_cd9bc"))
         self:setEquipmentOptions(0, 0)
         return
     end
@@ -312,7 +312,7 @@ function LoggingContractorDialog:refreshCurrentFarmlandScan()
 
     local selectedCount = self:getSelectedTreeCount(scan)
     local recommendedCount = self.contractor:getRecommendedEquipmentCount(selectedCount)
-    self.equipmentHintText:setText(string.format("Расчётное количество техники: %d", recommendedCount))
+    self.equipmentHintText:setText(string.format(TaigaLocalization.get("taiga_estimated_number_of_machines_d_ad655"), recommendedCount))
     self:setEquipmentOptions(selectedCount, recommendedCount)
 end
 
@@ -358,11 +358,11 @@ function LoggingContractorDialog:updateEstimate()
     local selectedCount = self:getSelectedTreeCount(self.currentScan)
     if selectedCount <= 0 or self.currentEquipmentCount <= 0 then
         self.currentEstimate = nil
-        self.estimateTimeText:setText("Расчётное время: 0,0 ч")
-        self.rentCostText:setText(string.format("Аренда техники: %s", zeroMoney))
-        self.equipmentWorkCostText:setText(string.format("Работа техники: %s", zeroMoney))
-        self.workerCostText:setText(string.format("Рабочие: %s", zeroMoney))
-        self.totalCostText:setText(string.format("Итого: %s", zeroMoney))
+        self.estimateTimeText:setText(TaigaLocalization.get("taiga_estimated_time_h_c0071"))
+        self.rentCostText:setText(string.format(TaigaLocalization.get("taiga_machine_rental_s_30ae6"), zeroMoney))
+        self.equipmentWorkCostText:setText(string.format(TaigaLocalization.get("taiga_machine_operation_s_587a4"), zeroMoney))
+        self.workerCostText:setText(string.format(TaigaLocalization.get("taiga_workers_s_9b0c2"), zeroMoney))
+        self.totalCostText:setText(string.format(TaigaLocalization.get("taiga_total_s_1ec39"), zeroMoney))
         self:updateStartContractButton()
         return
     end
@@ -373,25 +373,25 @@ function LoggingContractorDialog:updateEstimate()
     )
     self.currentEstimate = estimate
 
-    local workHoursText = string.format("%.1f", estimate.workHours):gsub("%.", ",")
+    local workHoursText = g_i18n:formatNumber(estimate.workHours, 1, true)
     local rentCostText = g_i18n:formatMoney(estimate.rentCost, 0, true, false)
     local equipmentWorkCostText = g_i18n:formatMoney(estimate.equipmentWorkCost, 0, true, false)
     local workerCostText = g_i18n:formatMoney(estimate.workerCost, 0, true, false)
     local totalCostText = g_i18n:formatMoney(estimate.totalCost, 0, true, false)
 
-    self.estimateTimeText:setText(string.format("Расчётное время: %s ч", workHoursText))
-    self.rentCostText:setText(string.format("Аренда техники: %s", rentCostText))
+    self.estimateTimeText:setText(string.format(TaigaLocalization.get("taiga_estimated_time_s_h_a23ae"), workHoursText))
+    self.rentCostText:setText(string.format(TaigaLocalization.get("taiga_machine_rental_s_30ae6"), rentCostText))
     self.equipmentWorkCostText:setText(string.format(
-        "Работа техники (%d оплач. ч): %s",
+        TaigaLocalization.get("taiga_machine_operation_d_billable_h_s_855a0"),
         estimate.billableHours,
         equipmentWorkCostText
     ))
     self.workerCostText:setText(string.format(
-        "Рабочие (%d оплач. ч): %s",
+        TaigaLocalization.get("taiga_workers_d_billable_h_s_a8d52"),
         estimate.billableHours,
         workerCostText
     ))
-    self.totalCostText:setText(string.format("Итого: %s", totalCostText))
+    self.totalCostText:setText(string.format(TaigaLocalization.get("taiga_total_s_1ec39"), totalCostText))
     self:updateStartContractButton()
 end
 
@@ -416,7 +416,7 @@ function LoggingContractorDialog:createContractDraft()
     if scan.totalCount <= 0 then
         self.currentScan = scan
         self:updateStatisticsText(scan)
-        self.equipmentHintText:setText("Расчётное количество техники: 0")
+        self.equipmentHintText:setText(TaigaLocalization.get("taiga_estimated_number_of_machines_cd9bc"))
         self:setEquipmentOptions(0, 0)
         return nil, self.onlyMarkedTrees and "noMarkedTrees" or "noTrees"
     end
@@ -454,7 +454,7 @@ function LoggingContractorDialog:createContractDraft()
     self:updateStatisticsText(scan)
 
     local recommendedCount = self.contractor:getRecommendedEquipmentCount(selectedCount)
-    self.equipmentHintText:setText(string.format("Расчётное количество техники: %d", recommendedCount))
+    self.equipmentHintText:setText(string.format(TaigaLocalization.get("taiga_estimated_number_of_machines_d_ad655"), recommendedCount))
 
     if self.maxEquipmentCount ~= selectedCount
         or self.currentEquipmentCount ~= equipmentCount then
@@ -508,7 +508,7 @@ function LoggingContractorDialog:onClickSpeciesRow(row, state)
     local selectedCount = self:getSelectedTreeCount(self.currentScan)
     local equipmentCount = math.min(self.currentEquipmentCount, selectedCount)
     self.equipmentHintText:setText(string.format(
-        "Расчётное количество техники: %d",
+        TaigaLocalization.get("taiga_estimated_number_of_machines_d_ad655"),
         self.contractor:getRecommendedEquipmentCount(selectedCount)
     ))
     self:setEquipmentOptions(selectedCount, equipmentCount)
@@ -657,7 +657,7 @@ function LoggingContractorDialog:onClickStartContract()
         self:updateStartContractButton()
 
         InfoDialog.show(
-            "Не удалось отправить запрос на заключение договора серверу.",
+            TaigaLocalization.get("taiga_could_not_send_the_contractor_request_4a44b"),
             nil,
             nil,
             DialogElement.TYPE_INFO
@@ -689,23 +689,23 @@ function LoggingContractorDialog.onStartContractResult(event)
         g_gui:closeDialogByName(LoggingContractorDialog.GUI_NAME)
     end
 
-    local workHoursText = string.format("%.1f", event.workHours):gsub("%.", ",")
+    local workHoursText = g_i18n:formatNumber(event.workHours, 1, true)
     local totalCostText = g_i18n:formatMoney(event.totalCost, 0, true, false)
     InfoDialog.show(
         string.format(
-            "Договор подряда заключён.\n\n"
-                .. "Участок: %d\n"
-                .. "Запланировано к спилу: %d\n"
-                .. "Только помеченные деревья: %s\n"
-                .. "Обрезать крупные ветви: %s\n"
-                .. "Техника: %d\n"
-                .. "Длина брёвен: %d м\n"
-                .. "Расчётное время: %s ч\n"
-                .. "Списано со счёта фермы: %s",
+            TaigaLocalization.get("taiga_contractor_hired_0f607")
+                .. TaigaLocalization.get("taiga_plot_d_ee0fe")
+                .. TaigaLocalization.get("taiga_trees_scheduled_for_felling_d_bc3d3")
+                .. TaigaLocalization.get("taiga_marked_trees_only_s_ad4ef")
+                .. TaigaLocalization.get("taiga_remove_large_branches_s_4192d")
+                .. TaigaLocalization.get("taiga_machines_d_0d16d")
+                .. TaigaLocalization.get("taiga_log_length_d_m_f19e3")
+                .. TaigaLocalization.get("taiga_estimated_time_s_h_52710")
+                .. TaigaLocalization.get("taiga_charged_to_the_farm_s_0dd66"),
             event.farmlandId,
             event.plannedTrees,
-            event.onlyMarkedTrees and "Да" or "Нет",
-            event.pruneLargeBranches and "Да" or "Нет",
+            event.onlyMarkedTrees and TaigaLocalization.get("taiga_yes_8d2fa") or TaigaLocalization.get("taiga_no_f82a8"),
+            event.pruneLargeBranches and TaigaLocalization.get("taiga_yes_8d2fa") or TaigaLocalization.get("taiga_no_f82a8"),
             event.equipmentCount,
             event.logLength,
             workHoursText,

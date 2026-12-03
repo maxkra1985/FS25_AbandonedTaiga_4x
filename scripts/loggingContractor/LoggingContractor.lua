@@ -104,7 +104,7 @@ function LoggingContractor:getTreeSpecies(treeTypeDesc, splitTypeIndex)
 
     local treeTypeName = string.upper(treeTypeDesc.name or "")
     if treeTypeName == "SPRUCE1" or treeTypeName == "SPRUCE2" or treeTypeName == "SPRUCE" then
-        return "SPRUCE", "Ель"
+        return "SPRUCE", TaigaLocalization.get("treeType_spruce1n")
     end
 
     if treeTypeName == "" then

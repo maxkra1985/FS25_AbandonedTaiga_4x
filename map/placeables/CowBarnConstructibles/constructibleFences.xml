@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="constructible" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Ограждение старой лесопилки</name>
+		<name>$l10n_taiga_old_sawmill_fence_fdeae</name>
 		<functions>
-			<function>Для реконструкции ограждения требуются инструменты и доски</function>
+			<function>$l10n_taiga_fence_restoration_requires_tools_and_planks_c434d</function>
 		</functions>
 		<image>map/placeables/ConstructibleBuildings.dds</image>
 		<price>0</price>
@@ -112,7 +112,7 @@
 	<constructible>
 		<stateMachine>
 			<states>
-				<state name="SETUP" StateName="Разбор первой секции старого забора" class="ConstructibleStateBuilding" >
+				<state name="SETUP" StateName="$l10n_taiga_dismantling_the_first_old_fence_section_0331d" class="ConstructibleStateBuilding" >
 					<toggleMesh node="build_01"			active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_02"			active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_03"			active="false"	updatePhysics="true"/>
@@ -139,7 +139,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_1" StateName="Разбор второй секции, снос постройки, строительство первой секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_1" StateName="$l10n_taiga_dismantling_section_and_the_building_building_5c0bf" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_01"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="instrument_01"	active="true"	updatePhysics="true"/>
 					<input fillType="INSTRUMENT"		amount="90"		usagePerHour="45"/>
@@ -149,7 +149,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_2" StateName="Разбор третьей секции, строительство второй секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_2" StateName="$l10n_taiga_dismantling_section_building_section_4b58f" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_02"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_01"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_01"	active="false"	updatePhysics="true"/>
@@ -161,7 +161,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_3" StateName="Разбор четвёртой секции, строительство третьей секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_3" StateName="$l10n_taiga_dismantling_section_building_section_2a6c5" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_03"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_02"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_02"	active="false"	updatePhysics="true"/>
@@ -173,7 +173,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_4" StateName="Разбор пятой секции, строительство четвёртой секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_4" StateName="$l10n_taiga_dismantling_section_building_section_0da0e" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_04"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_03"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_03"	active="false"	updatePhysics="true"/>
@@ -185,7 +185,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_5" StateName="Разбор шестой секции и построек, строительство пятой секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_5" StateName="$l10n_taiga_dismantling_section_and_buildings_building_section_6e569" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_05"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_04"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_04"	active="false"	updatePhysics="true"/>
@@ -197,7 +197,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_6" StateName="Разбор седьмой секции и постройки, строительство шестой секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_6" StateName="$l10n_taiga_dismantling_section_and_the_building_building_e64e3" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_06"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_05"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_05"	active="false"	updatePhysics="true"/>
@@ -209,7 +209,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_7" StateName="Разбор восьмой секции и водонапорной башни, строительство седьмой секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_7" StateName="$l10n_taiga_dismantling_section_and_the_water_tower_8d08d" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_07"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_06"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_06"	active="false"	updatePhysics="true"/>
@@ -221,7 +221,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_8" StateName="Завершение разбора старого забора, строительство восьмой секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_8" StateName="$l10n_taiga_finishing_old_fence_removal_building_section_bc808" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_08"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_07"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_07"	active="false"	updatePhysics="true"/>
@@ -233,7 +233,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_9" StateName="Строительство девятой секции" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_9" StateName="$l10n_taiga_building_section_fc137" class="ConstructibleStateBuilding" >
 					<toggleMesh node="destroy_09"		active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_08"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_08"	active="false"	updatePhysics="true"/>
@@ -245,7 +245,7 @@
 					</sounds>
 				</state>
 
-				<state name="BUILDING_10" StateName="Строительство въездных ворот" class="ConstructibleStateBuilding" >
+				<state name="BUILDING_10" StateName="$l10n_taiga_building_entrance_gates_5fdfb" class="ConstructibleStateBuilding" >
 					<toggleMesh node="oldFence"			active="false"	updatePhysics="true"/>
 					<toggleMesh node="build_09"			active="true"	updatePhysics="true"/>
 					<toggleMesh node="instrument_09"	active="false"	updatePhysics="true"/>

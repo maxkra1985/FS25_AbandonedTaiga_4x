@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="sellingStation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="$data/../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Элеватор Степаныча</name>
+		<name>$l10n_taiga_stepanych_s_grain_elevator_bc690</name>
 		<functions>
-			<function>Место продажи сыпучих грузов для транспортировки по железной дороге</function>
+			<function>$l10n_taiga_selling_point_for_bulk_goods_transported_7b547</function>
 		</functions>
 		<image>map/placeables/RailBulkSellPoint/RailBulkSellPoint.dds</image>
 		<price>0</price>

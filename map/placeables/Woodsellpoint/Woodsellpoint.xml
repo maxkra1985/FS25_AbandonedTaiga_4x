@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <placeable type="sellingStation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/placeable.xsd">
 	<storeData>
-		<name>Лесник Михалыч</name>
+		<name>$l10n_taiga_forester_mikhalych_0a900</name>
 		<functions>
-			<function>Здесь можно продать дерево</function>
+			<function>$l10n_taiga_sell_timber_here_408a0</function>
 		</functions>
 		<image>map/placeables/Woodsellpoint/sellpoint.png</image>
 		<price>0</price>

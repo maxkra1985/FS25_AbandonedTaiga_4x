@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <npc>
 	<class>NPC</class>
-	<title>Дмитрич</title>
+	<title>$l10n_taiga_dmitrich_aec47</title>
 	<imageFilename>map/npc/farmer.png</imageFilename>
 	<filename>map/npc/npcBase.i3d</filename>
 	<sounds>

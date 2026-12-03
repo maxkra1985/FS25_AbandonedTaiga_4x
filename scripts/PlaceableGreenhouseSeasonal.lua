@@ -1251,7 +1251,7 @@ end
 -- Returns the display name used in emergency notifications.
 local function getGreenhouseDisplayName(placeable)
     if placeable == nil then
-        return "Грядка"
+        return TaigaLocalization.get("taiga_garden_bed_a99c0")
     end
 
     if placeable.getName ~= nil then
@@ -1265,7 +1265,7 @@ local function getGreenhouseDisplayName(placeable)
         return placeable.name
     end
 
-    return "Грядка"
+    return TaigaLocalization.get("taiga_garden_bed_a99c0")
 end
 
 -- Start one pallet from an already prepared emergency job.
@@ -1430,7 +1430,7 @@ function PlaceableGreenhouseSeasonal.emergencyPalletSpawnCallback(
                 and g_currentMission.addIngameNotification ~= nil then
 
                 local message = string.format(
-                    "%s заполнена, распределение невозможно! Продукция выгружена в поддонах!",
+                    TaigaLocalization.get("taiga_s_is_full_distribution_is_unavailable_03093"),
                     getGreenhouseDisplayName(placeable)
                 )
 
@@ -1819,7 +1819,7 @@ function PlaceableGreenhouseSeasonal.productionPointUpdateInfo(
             local fertilizerMarker =
                 entry.hasFertilizerCatalyst
                 and entry.fertilizerActive
-                and " [Удобр.]"
+                and TaigaLocalization.get("taiga_fert_62094")
                 or ""
 
             local decoratedTitle =

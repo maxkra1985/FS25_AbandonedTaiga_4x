@@ -281,25 +281,15 @@ function DynamicRoadMap:getIsServer()
 end
 
 function DynamicRoadMap:getLocalizedText(id)
-	local ru = g_languageShort == "ru"
-
-	if id == "roads" then
-		return ru and "ДОРОГИ" or "ROADS"
-	elseif id == "asphalt" then
-		return ru and "Асфальтовые дороги" or "Asphalt roads"
-	elseif id == "gravel" then
-		return ru and "Гравийные дороги" or "Gravel roads"
-	elseif id == "imported" then
-		return ru and "Старые дороги (импорт)" or "Imported old roads"
-	elseif id == "scanWait" then
-		return ru
-			and "Дождитесь окончания сканирования гравия и асфальта на карте"
-			or "Please wait until gravel and asphalt scanning on the map is complete"
-	elseif id == "scanProgress" then
-		return ru and "Сканирование: %d%%" or "Scanning: %d%%"
-	end
-
-	return tostring(id)
+	local keys = {
+		roads = "taiga_roads_19864",
+		asphalt = "taiga_asphalt_roads_65c04",
+		gravel = "taiga_gravel_roads_e188d",
+		imported = "taiga_imported_old_roads_ac092",
+		scanWait = "taiga_please_wait_until_gravel_and_asphalt_0e1e9",
+		scanProgress = "taiga_scanning_d_e0a8d",
+	}
+	return keys[id] ~= nil and TaigaLocalization.get(keys[id]) or tostring(id)
 end
 
 function DynamicRoadMap:getSavegameDirectory()

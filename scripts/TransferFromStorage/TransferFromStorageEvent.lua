@@ -70,7 +70,7 @@ function TransferFromStorageEvent:run(connection)
         return
     end
 
-    local success, message = false, "Объект передачи недоступен."
+    local success, message = false, "$l10n_taiga_the_transfer_object_is_unavailable_eddb8"
     if self.placeable ~= nil and self.placeable.transferFromStorageExecute ~= nil then
         success, message = self.placeable:transferFromStorageExecute(
             connection, self.isBale, self.fillType, self.amount

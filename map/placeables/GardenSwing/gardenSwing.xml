@@ -1,9 +1,9 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <vehicle type="mapVehicleGoodie" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/vehicle.xsd">
 	<storeData>
-		<name>Качели</name>
+		<name>$l10n_taiga_swing_e7ec6</name>
 		<functions>
-			<function>Садовые качели для отдыха</function>
+			<function>$l10n_taiga_garden_swing_for_relaxing_87a62</function>
 		</functions>
 		<image>map/placeables/GardenSwing/gardenSwing.dds</image>
 		<price>0</price>
@@ -17,7 +17,7 @@
 	</storeData>
 
 	<base>
-		<typeDesc>Садовые качели</typeDesc>
+		<typeDesc>$l10n_taiga_garden_swing_93b35</typeDesc>
 		<filename>map/placeables/GardenSwing/gardenSwing.i3d</filename>
 		<size width="2" length="6" height="2"/>
 		<components>
@@ -28,7 +28,7 @@
 		<supportsRadio>false</supportsRadio>
 	</base>
 
-	<enterable isTabbable="false" enterText="сесть на качели">
+	<enterable isTabbable="false" enterText="$l10n_taiga_sit_on_swing_5609c">
 		<enterReferenceNode node="enterReferenceNode" interactionRadius="1.5" />
 		<exitPoint node="passengerSeat01ExitPoint"/>
 

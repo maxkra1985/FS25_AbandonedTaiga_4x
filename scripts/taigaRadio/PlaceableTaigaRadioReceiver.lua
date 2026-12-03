@@ -232,7 +232,7 @@ end
 -- Обновляет подпись действия на основании фактического состояния приёмника.
 function TaigaRadioReceiverActivatable:updateText()
     local spec = self.placeable[PlaceableTaigaRadioReceiver.SPEC_TABLE]
-    self.activateText = spec ~= nil and spec.enabled and "Выключить радио" or "Включить радио"
+    self.activateText = spec ~= nil and spec.enabled and TaigaLocalization.get("taiga_switch_radio_off_33d6b") or TaigaLocalization.get("taiga_switch_radio_on_3506d")
 end
 
 -- Предлагает взаимодействие только для приёмника с доступными композициями.
