@@ -63,6 +63,7 @@
 		<farmland id="60" priceScale="1" npcName="HELPER" />
 		<farmland id="61" priceScale="3" npcName="GRANDPA" />
 		<farmland id="62" priceScale="1" npcName="FARMER" />
+		<!-- Reserved IDs 63-76: enable after painting them in the farmlands info layer.
 		<farmland id="63" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="64" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="65" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
@@ -77,6 +78,7 @@
 		<farmland id="74" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="75" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="76" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
+		-->
 		<farmland id="77" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="78" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="79" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
