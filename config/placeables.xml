@@ -85,7 +85,6 @@
 	<!-- ЖД																																					-->
 	<!--====================================================================================================================================================-->
 	<placeable isPreplaced="true" uniqueId="preplaced_sellingStationProducts_9dd6c026f17646e284165d259581c97e"/>
-	<placeable isPreplaced="true" uniqueId="preplaced_sellingStationProducts_0ca796a1ab8114513d99adfe983259f8a"/>
 	<!-- скрытая точка продажи -->
 	<placeable isPreplaced="true" uniqueId="preplaced_RailBulkSellPoint_22b676c5d05843409adca29b40ca3845" canBeSold="false" farmId="100"/>
 	<placeable isPreplaced="true" uniqueId="preplaced_sellingStationWood_6b9aa86c9073c3ef85c004cc8eb3b327" canBeSold="false" farmId="100"/>
