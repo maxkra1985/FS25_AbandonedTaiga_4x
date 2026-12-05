@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
 <map xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/farmlands.xsd">
 	<farmlands infoLayer="farmlands" pricePerHa="60000">
 		<farmland id="1" priceScale="0.34" npcName="GRANDPA" defaultFarmProperty="true"/>
@@ -44,7 +44,7 @@
 		<farmland id="41" priceScale="1" npcName="FARMER" />
 		<farmland id="42" priceScale="1" npcName="HELPER" />
 		<farmland id="43" priceScale="1" npcName="GRANDPA" />
-		<farmland id="44" priceScale="1" npcName="FARMER" />
+	    <farmland id="44" priceScale="1" npcName="FARMER" />
 		<farmland id="45" priceScale="1" npcName="HELPER" />
 		<farmland id="46" priceScale="1" npcName="GRANDPA" />
 		<farmland id="47" priceScale="1" npcName="FARMER" />
@@ -63,22 +63,6 @@
 		<farmland id="60" priceScale="1" npcName="HELPER" />
 		<farmland id="61" priceScale="3" npcName="GRANDPA" />
 		<farmland id="62" priceScale="1" npcName="FARMER" />
-		<!-- Reserved IDs 63-76: enable after painting them in the farmlands info layer.
-		<farmland id="63" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="64" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="65" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="66" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="67" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="68" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="69" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="70" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="71" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="72" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="73" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="74" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="75" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		<farmland id="76" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
-		-->
 		<farmland id="77" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="78" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="79" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
@@ -143,5 +127,6 @@
 		<farmland id="138" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="139" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
 		<farmland id="140" priceScale="1" npcName="FORESTER" showOnFarmlandsScreen="false" />
+	    <farmland id="255" priceScale="1" npcName="FARMER" showOnFarmlandsScreen="false" />
 	</farmlands>
 </map>
