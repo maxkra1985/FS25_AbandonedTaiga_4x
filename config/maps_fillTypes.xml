@@ -655,7 +655,7 @@
 
 		<fillType name="WOODCHIPS" title="$l10n_fillType_woodChips" showOnPriceTable="true" isBulkType="true" isBaleType="true" unitShort="$l10n_unit_literShort">
 			<physics massPerLiter="0.35" maxPhysicalSurfaceAngle="40" />
-			<economy pricePerLiter="0.32">
+			<economy pricePerLiter="0.12">
 				<factors>
 					<factor period="1"  value="1.24" />
 					<factor period="2"  value="0.99" />
