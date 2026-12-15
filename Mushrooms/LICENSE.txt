@@ -1,0 +1,8 @@
+Lowpoly Mushrooms by Loïc Norgeot
+Author: https://sketchfab.com/norgeotloic
+Source: https://sketchfab.com/3d-models/lowpoly-mushrooms-c865fb845bac42c7939da06d4617b7b1
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Changes: models separated, transformed to Y-up, scaled and repositioned, textures compressed to DDS with mipmaps, constant gloss maps created, exported to I3D and OBJ. No geometry simplification.
+
+Changes in this selection: five models and associated textures renamed for FS25. In-game species labels are provisional.
