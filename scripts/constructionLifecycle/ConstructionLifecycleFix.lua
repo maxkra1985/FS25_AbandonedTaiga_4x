@@ -18,7 +18,7 @@
 TaigaConstructionLifecycleFix = TaigaConstructionLifecycleFix or {}
 local Fix = TaigaConstructionLifecycleFix
 
-Fix.VERSION = "1.0.2"
+Fix.VERSION = "1.0.3"
 Fix.LOG_PREFIX = "[TaigaConstructionLifecycleFix]"
 
 Fix.SYNC_INTERVAL_MS = 1000
@@ -27,12 +27,14 @@ Fix.NOTIFICATION_DURATION_MS = 7000
 
 Fix.SPAWN_SPACING = 1.8
 Fix.SPAWN_COLUMNS = 4
+Fix.ORPHANED_PALLET_FARM_ID = 15
 
 Fix.syncTimer = 0
 Fix.notificationArmTimer = Fix.NOTIFICATION_ARM_DELAY_MS
 Fix.notificationStates = Fix.notificationStates or setmetatable({}, {__mode = "k"})
 Fix.palletQueue = Fix.palletQueue or {}
 Fix.currentPalletJob = Fix.currentPalletJob or nil
+Fix.pendingPalletOwnerRepair = nil
 Fix.hooksInstalled = false
 
 local function logInfo(formatString, ...)
@@ -1171,12 +1173,56 @@ function Fix.captureConstructionResiduals(placeable)
     end
 
     if queued > 0 then
+        -- Один проход по паллетам после всей партии, включая ранее созданные остатки.
+        Fix.palletQueue[#Fix.palletQueue].isLastResidualPallet = true
         logInfo(
             "Queued %d residual pallet(s) before finalizing %s",
             queued,
             getPlaceableName(placeable)
         )
     end
+end
+
+-- Общий ремонт farmId=15 разрешён и в одиночке, и в мультиплеере.
+-- Вызывается сервером после завершения выдачи остатков; владелец берётся у стройки.
+function Fix.repairPalletOwners(farmId, placeableName)
+    if g_server == nil
+        or g_currentMission == nil
+        or g_currentMission.vehicleSystem == nil then
+        return 0
+    end
+
+    if type(farmId) ~= "number"
+        or farmId <= 0
+        or farmId == Fix.ORPHANED_PALLET_FARM_ID
+        or g_farmManager == nil
+        or g_farmManager:getFarmById(farmId) == nil then
+        logWarning("Cannot repair pallet owners after residual spawn for %s: invalid farm %s",
+            tostring(placeableName), tostring(farmId))
+        return 0
+    end
+
+    local repaired = 0
+    for _, pallet in ipairs(g_currentMission.vehicleSystem.vehicles or {}) do
+        if pallet.isPallet and pallet:getOwnerFarmId() == Fix.ORPHANED_PALLET_FARM_ID then
+            -- Без noEventSend: штатное событие передаёт нового владельца клиентам.
+            pallet:setOwnerFarmId(farmId)
+
+            local palletId = pallet:getUniqueId() or pallet.configFileName or tostring(pallet)
+            if pallet:getOwnerFarmId() == farmId then
+                repaired = repaired + 1
+                logInfo("Reassigned pallet %s from farm %d to farm %d after residual spawn for %s",
+                    tostring(palletId), Fix.ORPHANED_PALLET_FARM_ID, farmId, tostring(placeableName))
+            else
+                logWarning("Pallet %s owner repair failed: expected farm %d, got %s",
+                    tostring(palletId), farmId, tostring(pallet:getOwnerFarmId()))
+            end
+        end
+    end
+
+    logInfo("Pallet ownership check after residual spawn for %s: repaired %d pallet(s), farm %d -> %d",
+        tostring(placeableName), repaired, Fix.ORPHANED_PALLET_FARM_ID, farmId)
+    return repaired
 end
 
 function Fix.finalizeConstruction(placeable, superFunc)
@@ -1248,6 +1294,9 @@ function Fix.startNextPalletJob()
             job.placeableName
         )
         table.remove(Fix.palletQueue, 1)
+        if job.isLastResidualPallet then
+            Fix.pendingPalletOwnerRepair = job
+        end
         return
     end
 
@@ -1271,6 +1320,11 @@ function Fix:onResidualPalletLoaded(vehicles, vehicleLoadState)
 
     if job == nil then
         return
+    end
+
+    if job.isLastResidualPallet then
+        -- Следующий update выполняется после возврата из всех обработчиков загрузки.
+        Fix.pendingPalletOwnerRepair = job
     end
 
     if vehicleLoadState ~= VehicleLoadingState.OK or vehicles == nil or vehicles[1] == nil then
@@ -1399,6 +1453,7 @@ function Fix:loadMap(mapName)
     self.notificationArmTimer = self.NOTIFICATION_ARM_DELAY_MS
     self.notificationStates = setmetatable({}, {__mode = "k"})
     self.currentPalletJob = nil
+    self.pendingPalletOwnerRepair = nil
     table.clear(self.palletQueue)
 
     self.installHooks()
@@ -1427,8 +1482,16 @@ function Fix:update(dt)
         self.synchronizeMission()
     end
 
-    if g_server ~= nil and self.currentPalletJob == nil and #self.palletQueue > 0 then
-        self.startNextPalletJob()
+    if g_server ~= nil then
+        local repairJob = self.pendingPalletOwnerRepair
+        if repairJob ~= nil then
+            self.pendingPalletOwnerRepair = nil
+            self.repairPalletOwners(repairJob.farmId, repairJob.placeableName)
+        end
+
+        if self.currentPalletJob == nil and #self.palletQueue > 0 then
+            self.startNextPalletJob()
+        end
     end
 end
 
@@ -1437,6 +1500,7 @@ function Fix:deleteMap()
     self.notificationArmTimer = self.NOTIFICATION_ARM_DELAY_MS
     self.notificationStates = setmetatable({}, {__mode = "k"})
     self.currentPalletJob = nil
+    self.pendingPalletOwnerRepair = nil
     table.clear(self.palletQueue)
 
     local facilityLifecycle = getFacilityLifecycle()
