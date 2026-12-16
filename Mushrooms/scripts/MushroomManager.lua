@@ -9,6 +9,8 @@ function MushroomManager.new(mission)
     self.capacity, self.radius, self.halfWidth, self.targetCount = 50,20,5,3
     self.treeDistance,self.minTreeDistance,self.collectDistance,self.interval = 1.5,0.3,1,2000
     self.litersPerMushroom = 1
+    self.modelScale = 2.5
+    self.loggedModels = {}
     self.months = {[7]=true,[8]=true,[9]=true,[10]=true}
     self.species = {
         {id="mossBolete",fillType="MOSS_BOLETE",trees={ANY=true}},
@@ -46,6 +48,7 @@ function MushroomManager:loadConfig()
     self.collectDistance = number("collectDistance",1,0.2,5)
     self.interval = number("intervalMs",2000,250,60000)
     self.litersPerMushroom = number("litersPerMushroom",1,0.01,100)
+    self.modelScale = number("modelScale",2.5,0.1,10)
     self.debug = getXMLBool(xml,"mushrooms#debug") == true
     local months = {}
     for value in string.gmatch(getXMLString(xml,"mushrooms#months") or "", "%d+") do
@@ -135,7 +138,14 @@ function MushroomManager:addObject(o)
             link(getRootNode(),node)
             setTranslation(node,o.x,o.y,o.z)
             setRotation(node,0,o.yaw,0)
+            -- Масштабируем относительно основания ножки, не меняя точку сбора.
+            setScale(node,self.modelScale,self.modelScale,self.modelScale)
+            setVisibility(node,true)
             o.node=node
+            if self.debug and not self.loggedModels[o.species] then
+                self.loggedModels[o.species]=true
+                Logging.info("[Mushrooms] Модель загружена: %s, масштаб=%.2f, дочерних узлов=%d",filename,self.modelScale,getNumOfChildren(node))
+            end
         else
             Logging.warning("[Mushrooms] Не загружена модель %s",filename)
         end
@@ -319,8 +329,11 @@ end
 function MushroomManager:deliver(player)
     local inv=self:getInventory(player,false)
     if inv==nil or MushroomManager.total(inv)==0 or not MushroomManager.hasBasket(player) then return end
-    local storage=MushroomProduction.find(player)
-    if storage==nil then return end
+    local storage,reason=MushroomProduction.find(player)
+    if storage==nil then
+        Logging.warning("[Mushrooms] Сдача отклонена: %s, ферма=%s",tostring(reason),tostring(player:getFarmId()))
+        return
+    end
     local delivered=0
     for i,species in ipairs(self.species) do
         local fillType=g_fillTypeManager:getFillTypeIndexByName(species.fillType)
@@ -449,8 +462,21 @@ function MushroomManager:updateClient(dt)
     elseif MushroomManager.total(self.localInventory)>=self.capacity then label="mushroom_full" end
     MushroomManager.setAction(input.taigaMushroomCollect,nearest~=nil,label)
     MushroomManager.setAction(input.taigaMushroomMenu,walking and owns,"mushroom_menu")
-    local canDeliver=walking and owns and MushroomManager.total(self.localInventory)>0 and MushroomProduction.find(p)~=nil
+    local storage,deliveryReason,station=MushroomProduction.find(p)
+    local total=MushroomManager.total(self.localInventory)
+    local canDeliver=walking and owns and total>0 and storage~=nil
     MushroomManager.setAction(input.taigaMushroomDeliver,canDeliver,"mushroom_deliver")
+    -- Логируем только смену состояния в зоне сдачи, а не каждый кадр.
+    local state=nil
+    if station~=nil then
+        state=string.format("%s, корзинка=%s, грибов=%d, actionId=%s, F1=%s",
+            tostring(deliveryReason),tostring(owns),total,tostring(input.taigaMushroomDeliver),tostring(canDeliver))
+    end
+    if self.debug and state~=self.lastDeliveryState then
+        if state~=nil then Logging.info("[Mushrooms] Зона сдачи: %s",state)
+        else Logging.info("[Mushrooms] Игрок вышел из зоны сдачи") end
+    end
+    self.lastDeliveryState=state
 end
 
 -- Показывает и активирует только актуальные подсказки F1.
@@ -502,6 +528,9 @@ function MushroomManager.installHooks()
             local m=g_currentMission~=nil and g_currentMission.taigaMushrooms or nil
             if m~=nil then m:request(MushroomEvent.DELIVER) end
         end)
+        if input.taigaMushroomDeliver==nil then
+            Logging.warning("[Mushrooms] Не зарегистрировано действие TAIGA_MUSHROOM_DELIVER")
+        end
         g_inputBinding:endActionEventsModification()
     end)
     PlayerInputComponent.unregisterActionEvents=Utils.appendedFunction(PlayerInputComponent.unregisterActionEvents,function(input)

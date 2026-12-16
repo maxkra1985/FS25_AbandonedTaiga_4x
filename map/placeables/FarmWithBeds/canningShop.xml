@@ -170,7 +170,7 @@
 		<sounds/>
 	</productionPoint>
     <!-- Отдельный триггер пешего игрока поверх паллетной зоны. -->
-    <mushroomDelivery playerTrigger="mushroomDeliveryTrigger"/>
+    <mushroomDelivery playerTrigger="mushroomDeliveryTrigger" zoneNode="paletteUnloadTriggerMarker" radius="4" heightTolerance="3"/>
 	
 
 	<objectStorage isExtension="true" supportsExtension="false" supportsBales="true" supportsPallets="true" maxLength="8.5" maxWidth="6" maxHeight="3.5" fillTypes="SUGAR salt TOMATO CUCUMBER WHITECABBAGE STRAWBERRY strawberryJam barrel_tomatoes barrel_cucumbers barrel_cabbage" >
