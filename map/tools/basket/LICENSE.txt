@@ -1,0 +1,5 @@
+Basket by daniel.katz
+Source: https://sketchfab.com/3d-models/basket-b349b4fd68dc492cbba9ba7d7217ef52
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Changes: selected one basket, converted geometry to I3D and textures to DDS, adjusted scale and attachment nodes.

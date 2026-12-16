@@ -271,7 +271,7 @@
 		<!-- ТРАНСПОРТ -->
 		<storeItem xmlFilename="map/vehicles/UAZ_Forester/UAZ_3303_forester.xml"/>
 		<storeItem xmlFilename="map/vehicles/UAZ_Forester/UAZ_3303_forester2.xml"/>
-	    <storeItem xmlFilename="Mushrooms/basket/mushroomBasket.xml"/>
+	    <storeItem xmlFilename="map/tools/basket/mushroomBasket.xml"/>
     </storeItems>
 	<actions>
         <!-- Управление песнями подвижного радио, когда игрок находится в триггере. -->

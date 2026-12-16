@@ -89,7 +89,7 @@ function MushroomManager.isBasket(tool)
     if tool.taigaMushroomBasket == true then return true end
     local filename = string.lower(tool.configFileName or "")
     filename = string.gsub(filename, "\\", "/")
-    local suffix = "mushrooms/basket/mushroombasket.xml"
+    local suffix = "map/tools/basket/mushroombasket.xml"
     return string.sub(filename,-#suffix) == suffix
 end
 
