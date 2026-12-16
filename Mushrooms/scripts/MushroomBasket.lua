@@ -15,11 +15,13 @@ end
 -- Маркер не зависит от имени файла и пространства имён типа.
 function MushroomBasket:onLoad(xmlFile, baseDirectory)
     self.taigaMushroomBasket = true
+    Logging.info("[Mushrooms] Загружен инструмент корзинки")
 end
 
 -- Стандартный HandTool сам блокирует камеру, если включена соответствующая настройка.
 -- При отключённой настройке блокируем её самостоятельно только для корзинки.
 function MushroomBasket:onHeldStart(player)
+    Logging.info("[Mushrooms] Корзинка выбрана: server=%s, client=%s",tostring(self.isServer),tostring(self.isClient))
     if player == nil or not player.isOwner or player.camera == nil then return end
     if not player:getForceHandToolFirstPerson() then
         local camera = player.camera
@@ -43,6 +45,7 @@ function MushroomBasket.releaseCamera(tool)
 end
 
 function MushroomBasket:onHeldEnd()
+    Logging.info("[Mushrooms] Корзинка убрана: server=%s, client=%s",tostring(self.isServer),tostring(self.isClient))
     MushroomBasket.releaseCamera(self)
 end
 

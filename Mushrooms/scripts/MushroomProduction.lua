@@ -29,7 +29,12 @@ end
 function MushroomProduction:onLoad(savegame)
     if not self.xmlFile:hasProperty("placeable.mushroomDelivery") then return end
     local key = "placeable.mushroomDelivery"
-    local node = self.xmlFile:getValue(key.."#playerTrigger", nil, self.components, self.i3dMappings)
+    -- У заранее размещённых объектов нет дополнительных узлов из отдельного I3D.
+    -- Необязательный физический триггер читаем только при явной настройке.
+    local node = nil
+    if self.xmlFile:hasProperty(key.."#playerTrigger") then
+        node = self.xmlFile:getValue(key.."#playerTrigger", nil, self.components, self.i3dMappings)
+    end
     local zoneNode = self.xmlFile:getValue(key.."#zoneNode", nil, self.components, self.i3dMappings)
     if zoneNode == nil or zoneNode == 0 then zoneNode = node end
     if zoneNode == nil or zoneNode == 0 then

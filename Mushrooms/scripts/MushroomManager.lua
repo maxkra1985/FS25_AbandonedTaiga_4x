@@ -11,6 +11,9 @@ function MushroomManager.new(mission)
     self.litersPerMushroom = 1
     self.modelScale = 2.5
     self.loggedModels = {}
+    self.debug = true
+    self.debugClock = 0
+    self.playerDiagnostics = setmetatable({}, {__mode="k"})
     self.months = {[7]=true,[8]=true,[9]=true,[10]=true}
     self.species = {
         {id="mossBolete",fillType="MOSS_BOLETE",trees={ANY=true}},
@@ -27,15 +30,19 @@ function MushroomManager.new(mission)
     self.snapshotRequests = {}
     self:loadConfig()
     if mission:getIsServer() then self:load() end
-    Logging.info("[Mushrooms] Инициализация: радиус=%.1f, коридор=%.1f, лимит=%d, корзинка=%d",
-        self.radius,self.halfWidth*2,self.targetCount,self.capacity)
+    Logging.info("[Mushrooms] Инициализация диагностики v3: радиус=%.1f, коридор=%.1f, лимит=%d, корзинка=%d, масштаб=%.2f, debug=%s, server=%s, client=%s",
+        self.radius,self.halfWidth*2,self.targetCount,self.capacity,self.modelScale,tostring(self.debug),
+        tostring(mission:getIsServer()),tostring(mission:getIsClient()))
     return self
 end
 
 -- Читает числа и виды из XML; некорректные значения заменяются безопасными.
 function MushroomManager:loadConfig()
     local xml = loadXMLFile("taigaMushroomsConfig", self.mission.baseDirectory .. "Mushrooms/mushrooms.xml")
-    if xml == nil or xml == 0 then return end
+    if xml == nil or xml == 0 then
+        Logging.warning("[Mushrooms] Не загружен mushrooms.xml; используются настройки по умолчанию")
+        return
+    end
     local function number(name, default, min, max)
         return math.clamp(getXMLFloat(xml,"mushrooms#"..name) or default,min,max)
     end
@@ -49,7 +56,8 @@ function MushroomManager:loadConfig()
     self.interval = number("intervalMs",2000,250,60000)
     self.litersPerMushroom = number("litersPerMushroom",1,0.01,100)
     self.modelScale = number("modelScale",2.5,0.1,10)
-    self.debug = getXMLBool(xml,"mushrooms#debug") == true
+    local debugValue = getXMLBool(xml,"mushrooms#debug")
+    if debugValue ~= nil then self.debug = debugValue == true end
     local months = {}
     for value in string.gmatch(getXMLString(xml,"mushrooms#months") or "", "%d+") do
         local n=tonumber(value)
@@ -74,18 +82,33 @@ function MushroomManager:isSeason()
     return period ~= nil and self.months[(period+1)%12+1] == true
 end
 
--- Наличие и активность корзинки определяются штатным инвентарём HandTool.
+-- Определяет корзинку по специализации или точному пути её XML.
+-- Второй вариант позволяет распознать уже сохранённый экземпляр инструмента.
+function MushroomManager.isBasket(tool)
+    if tool == nil then return false end
+    if tool.taigaMushroomBasket == true then return true end
+    local filename = string.lower(tool.configFileName or "")
+    filename = string.gsub(filename, "\\", "/")
+    local suffix = "mushrooms/basket/mushroombasket.xml"
+    return string.sub(filename,-#suffix) == suffix
+end
+
+-- Наличие и активность определяются штатным инвентарём и выбранным инструментом.
 function MushroomManager.hasBasket(player)
+    if player == nil then return false end
     for _, tool in ipairs(player.carriedHandTools or {}) do
-        if tool.taigaMushroomBasket then return true end
+        if MushroomManager.isBasket(tool) then return true end
     end
     return false
 end
 
+-- Player:setCurrentHandTool сам вызывает startHolding/stopHolding.
+-- Для механики используем выбранный и принадлежащий игроку инструмент,
+-- а не дополнительное визуальное состояние HandTool.isHeld.
 function MushroomManager.isActive(player)
     if player == nil or player:getIsInVehicle() then return false end
     local tool = player:getHeldHandTool()
-    return tool ~= nil and tool.taigaMushroomBasket == true and tool:getIsHeld()
+    return MushroomManager.isBasket(tool) and player:getIsCarryingHandTool(tool)
 end
 
 -- Постоянный ID пользователя, не farmId и не временный сетевой ID.
@@ -246,34 +269,89 @@ function MushroomManager:spawnOne(trees,x,z,fx,fz)
     return false
 end
 
--- Дополняет общее количество до трёх; ранее созданные грибы считаются во всей окружности.
+-- Дополняет общее количество до трёх и возвращает причину результата для журнала.
 function MushroomManager:generate(player)
     local x,y,z=player:getGraphicalPosition()
-    local missing=self.targetCount-#self:nearby(x,z,self.radius)
-    if missing<=0 then return end
+    local existing=#self:nearby(x,z,self.radius)
+    local missing=self.targetCount-existing
+    if missing<=0 then return "лимит в радиусе",string.format("рядом=%d",existing) end
     local fx,fz=self:direction(player)
-    local trees=MushroomTreeScanner.scan(self.mission,x,y,z,self.radius)
+    local trees,stats=MushroomTreeScanner.scan(self.mission,x,y,z,self.radius)
+    local corridor,created=0,0
+    local bySpecies={}
+    for _,tree in ipairs(trees) do
+        local dx,dz=tree.x-x,tree.z-z
+        if dx*fx+dz*fz>=-self.treeDistance and math.abs(dx*fz-dz*fx)<=self.halfWidth+self.treeDistance then
+            corridor=corridor+1
+            bySpecies[tree.kind]=(bySpecies[tree.kind] or 0)+1
+        end
+    end
     for _=1,missing do
         if not self:spawnOne(trees,x,z,fx,fz) then break end
+        created=created+1
+    end
+    local kinds={}
+    for kind,count in pairs(bySpecies) do kinds[#kinds+1]=kind..":"..count end
+    table.sort(kinds)
+    local details=string.format("x=%.2f y=%.2f z=%.2f, направление=(%.2f,%.2f), рядом=%d, нужно=%d, деревьев=%d, кандидатов=%d [%s], создано=%d; %s",
+        x,y,z,fx,fz,existing,missing,#trees,corridor,table.concat(kinds,", "),created,stats or "")
+    local status=created>0 and "создание" or (#trees==0 and "нет стоящих деревьев" or (corridor==0 and "нет деревьев в коридоре" or "нет свободной позиции"))
+    return status,details
+end
+
+-- Пишет смену состояния сразу, повторную диагностику не чаще раза в 10 секунд.
+function MushroomManager:logPlayerState(player,status,details)
+    if not self.debug then return end
+    local previous=self.playerDiagnostics[player]
+    if previous==nil or previous.status~=status or self.debugClock-previous.time>=10000 then
+        Logging.info("[Mushrooms] Генерация: %s; %s",status,details or "")
+        self.playerDiagnostics[player]={status=status,time=self.debugClock}
     end
 end
 
 -- Выполняет периодическую серверную проверку всех подключённых игроков.
 function MushroomManager:updateServer(dt)
     self.elapsed=self.elapsed+dt
+    self.debugClock=self.debugClock+dt
     if self.elapsed<self.interval then return end
     self.elapsed=self.elapsed%self.interval
-    if not self:isSeason() then self:clearAndBroadcast("вне сезона"); return end
+    local period=self.mission.environment~=nil and self.mission.environment.currentPeriod or nil
+    local month=period~=nil and (period+1)%12+1 or nil
+    local season=self:isSeason()
     local active=0
     local system=self.mission.playerSystem
-    for i=1,system:getPlayerCount() do
+    local count=system:getPlayerCount()
+    local summary=string.format("игроков=%d, период=%s, месяц=%s, сезон=%s",count,tostring(period),tostring(month),tostring(season))
+    if self.debug and summary~=self.lastServerSummary then
+        Logging.info("[Mushrooms] Серверная проверка: %s",summary)
+        self.lastServerSummary=summary
+    end
+    for i=1,count do
         local p=system:getPlayerByIndex(i)
-        if p~=nil and MushroomManager.isActive(p) and p:getUniqueUserId()~=nil then
-            active=active+1
-            if MushroomManager.total(self:getInventory(p,false))<self.capacity then self:generate(p) end
+        if p~=nil then
+            local tool=p:getHeldHandTool()
+            local owns=MushroomManager.hasBasket(p)
+            local selected=MushroomManager.isActive(p)
+            local uid=p:getUniqueUserId()
+            local hasId=uid~=nil and uid~=""
+            local inventory=MushroomManager.total(self:getInventory(p,false))
+            local state=string.format("месяц=%s, корзинка=%s, выбрана=%s, инструмент=%s, isHeld=%s, в технике=%s, ID имеется=%s, грибов=%d",
+                tostring(month),tostring(owns),tostring(selected),tool~=nil and tostring(tool.configFileName) or "нет",
+                tostring(tool~=nil and tool:getIsHeld()),tostring(p:getIsInVehicle()),tostring(hasId),inventory)
+            if selected then active=active+1 end
+            if not season then self:logPlayerState(p,"вне сезона",state)
+            elseif not owns then self:logPlayerState(p,"корзинки нет",state)
+            elseif not selected then self:logPlayerState(p,"корзинка не выбрана",state)
+            elseif not hasId then self:logPlayerState(p,"не установлен ID игрока",state)
+            elseif inventory>=self.capacity then self:logPlayerState(p,"корзинка заполнена",state)
+            else
+                local result,details=self:generate(p)
+                self:logPlayerState(p,result,state.."; "..(details or ""))
+            end
         end
     end
-    if active==0 then self:clearAndBroadcast("нет активных корзинок") end
+    if not season then self:clearAndBroadcast("вне сезона")
+    elseif active==0 then self:clearAndBroadcast("нет активных корзинок") end
 end
 
 -- Выбирает ближайший гриб в одном метре, с ограничением разницы высоты.

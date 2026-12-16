@@ -169,8 +169,8 @@
 
 		<sounds/>
 	</productionPoint>
-    <!-- Отдельный триггер пешего игрока поверх паллетной зоны. -->
-    <mushroomDelivery playerTrigger="mushroomDeliveryTrigger" zoneNode="paletteUnloadTriggerMarker" radius="4" heightTolerance="3"/>
+    <!-- Пешая зона сдачи грибов по существующему маркеру паллетной разгрузки. -->
+    <mushroomDelivery zoneNode="paletteUnloadTriggerMarker" radius="4" heightTolerance="3"/>
 	
 
 	<objectStorage isExtension="true" supportsExtension="false" supportsBales="true" supportsPallets="true" maxLength="8.5" maxWidth="6" maxHeight="3.5" fillTypes="SUGAR salt TOMATO CUCUMBER WHITECABBAGE STRAWBERRY strawberryJam barrel_tomatoes barrel_cucumbers barrel_cabbage" >
@@ -338,6 +338,5 @@
 		<i3dMapping id="slidingDoor04Trigger" node="0>3|2|3|1" />
 		<i3dMapping id="slidingDoor04Sound" node="0>3|2|3|0|2" />
 
-	    <i3dMapping id="mushroomDeliveryTrigger" node="0>4|4"/>
     </i3dMappings>
 </placeable>
