@@ -372,6 +372,7 @@ function MissionTayga.new(baseDirectory, customMt)
     -- Интервал попыток генерации контрактов: 30 игровых минут.
     MissionManager.MISSION_GENERATION_INTERVAL = 1800000
 	
+    MushroomManager.installHooks()
     local mission = MissionTayga:superClass().new(baseDirectory, customMt or MissionTayga_mt)
     -- Подключаем радиостанцию к конкретному SoundPlayer до регистрации
     -- пользовательских действий и до старта миссии.
@@ -440,6 +441,7 @@ function MissionTayga:onStartMission()
     end
 
     MissionTayga:superClass().onStartMission(self)
+    self.taigaMushrooms = MushroomManager.new(self)
 
     -- В начале каждой игровой сессии сервер включает приёмники с громкостью 40%.
     -- Для клиентов состояние доставляется существующими сетевыми событиями.
@@ -511,6 +513,7 @@ end
 -- Передаёт серверный update в систему подрядчиков после штатного update миссии.
 function MissionTayga:update(dt)
     MissionTayga:superClass().update(self, dt)
+    if self.taigaMushrooms ~= nil then self.taigaMushrooms:update(dt) end
 
     if self.loggingContractor ~= nil then
         self.loggingContractor:update(dt)
@@ -538,6 +541,10 @@ end
 
 -- Освобождает ресурсы собственных систем карты перед удалением Mission00.
 function MissionTayga:delete()
+    if self.taigaMushrooms ~= nil then
+        self.taigaMushrooms:delete()
+        self.taigaMushrooms = nil
+    end
     if self.contractSupplyCalendar ~= nil then
         self.contractSupplyCalendar:delete()
         self.contractSupplyCalendar = nil

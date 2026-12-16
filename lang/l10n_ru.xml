@@ -437,7 +437,26 @@
 		<text name="taiga_you_do_not_have_permission_to_1abde" text="Недостаточно прав для передачи."/>
 		<text name="taiga_you_do_not_have_permission_to_4e62d" text="Недостаточно прав для заключения договоров от имени фермы."/>
 		<text name="taiga_your_farm_already_has_an_active_7eed8" text="На этом участке уже выполняется договор подрядчика вашей фермы."/>
-	</texts>
+	        <text name="mushroom_basket" text="Корзинка грибника"/>
+        <text name="mushroom_basket_description" text="Ручной инструмент для сбора лесных грибов"/>
+        <text name="mushroom_collect" text="Собрать гриб"/>
+        <text name="mushroom_buy" text="Сначала купите корзинку"/>
+        <text name="mushroom_equip" text="Возьмите корзинку"/>
+        <text name="mushroom_full" text="Корзинка заполнена"/>
+        <text name="mushroom_out_of_season" text="Сезон сбора: июль — октябрь"/>
+        <text name="mushroom_menu" text="Посмотреть корзинку"/>
+        <text name="mushroom_deliver" text="Сдать грибы на соления"/>
+        <text name="mushroom_delivered" text="Грибы сданы на производство"/>
+        <text name="mushroom_storage_full" text="Хранилище грибов заполнено"/>
+        <text name="mushroom_mossBolete" text="Моховик"/>
+        <text name="mushroom_aspenBolete" text="Подосиновик"/>
+        <text name="mushroom_bayBolete" text="Польский гриб"/>
+        <text name="mushroom_saffronMilkCap" text="Рыжик"/>
+        <text name="mushroom_oakBolete" text="Дубовик"/>
+        <text name="input_TAIGA_MUSHROOM_COLLECT" text="Собрать гриб"/>
+        <text name="input_TAIGA_MUSHROOM_MENU" text="Посмотреть корзинку"/>
+        <text name="input_TAIGA_MUSHROOM_DELIVER" text="Сдать грибы на соления"/>
+    </texts>
 	<!-- ===================================================================================== -->
 	<elements>
 		<!-- Коллекция малины -->

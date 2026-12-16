@@ -2949,7 +2949,32 @@
 			<economy pricePerLiter="0" />
 			<image   hud          ="$dataS/menu/hud/fillTypes/hud_fill_goat.png" />
 		</fillType>
-	</fillTypes>
+	        <fillType name="MOSS_BOLETE" title="$l10n_mushroom_mossBolete" showOnPriceTable="false" unitShort="$l10n_unit_literShort">
+            <physics massPerLiter="0.3" maxPhysicalSurfaceAngle="30"/>
+            <economy pricePerLiter="0"/>
+            <image hud="Mushrooms/textures/mossBolete_diffuse.dds"/>
+        </fillType>
+        <fillType name="ASPEN_BOLETE" title="$l10n_mushroom_aspenBolete" showOnPriceTable="false" unitShort="$l10n_unit_literShort">
+            <physics massPerLiter="0.3" maxPhysicalSurfaceAngle="30"/>
+            <economy pricePerLiter="0"/>
+            <image hud="Mushrooms/textures/aspenBolete_diffuse.dds"/>
+        </fillType>
+        <fillType name="BAY_BOLETE" title="$l10n_mushroom_bayBolete" showOnPriceTable="false" unitShort="$l10n_unit_literShort">
+            <physics massPerLiter="0.3" maxPhysicalSurfaceAngle="30"/>
+            <economy pricePerLiter="0"/>
+            <image hud="Mushrooms/textures/bayBolete_diffuse.dds"/>
+        </fillType>
+        <fillType name="SAFFRON_MILK_CAP" title="$l10n_mushroom_saffronMilkCap" showOnPriceTable="false" unitShort="$l10n_unit_literShort">
+            <physics massPerLiter="0.3" maxPhysicalSurfaceAngle="30"/>
+            <economy pricePerLiter="0"/>
+            <image hud="Mushrooms/textures/saffronMilkCap_diffuse.dds"/>
+        </fillType>
+        <fillType name="OAK_BOLETE" title="$l10n_mushroom_oakBolete" showOnPriceTable="false" unitShort="$l10n_unit_literShort">
+            <physics massPerLiter="0.3" maxPhysicalSurfaceAngle="30"/>
+            <economy pricePerLiter="0"/>
+            <image hud="Mushrooms/textures/oakBolete_diffuse.dds"/>
+        </fillType>
+    </fillTypes>
 
 	<fillTypeCategories>
 		<fillTypeCategory name="BULK" >SAND WHEAT BARLEY OAT CANOLA SORGHUM SUNFLOWER SOYBEAN MAIZE WHEAT_CLEAN BARLEY_CLEAN OAT_CLEAN SORGHUM_CLEAN GRAINWASTE POTATO SUGARBEET BEETROOT CARROT PARSNIP RICE RICELONGGRAIN GREENBEAN PEA SPINACH OLIVE SUGARCANE WOODCHIPS SUGARBEET_CUT SILAGE GRASS_WINDROW DRYGRASS_WINDROW STRAW CHAFF FORAGE FORAGE_MIXING PIGFOOD MINERAL_FEED SEEDS FERTILIZER LIME MANURE SNOW ROADSALT STONE</fillTypeCategory>

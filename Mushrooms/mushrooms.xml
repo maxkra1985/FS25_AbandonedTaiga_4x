@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mushrooms capacity="50" months="7 8 9 10" radius="20" corridorHalfWidth="5" targetCount="3" treeDistance="1.5" minTreeDistance="0.3" collectDistance="1" intervalMs="2000" litersPerMushroom="1" debug="true">
+    <species id="mossBolete" fillType="MOSS_BOLETE" trees="ANY"/>
+    <species id="aspenBolete" fillType="ASPEN_BOLETE" trees="SPRUCE PINE STONEPINE LODGEPOLEPINE PONDEROSAPINE PINUSTABULIFORMIS PINUSSYLVESTRIS"/>
+    <species id="bayBolete" fillType="BAY_BOLETE" trees="BIRCH BETULAERMANII"/>
+    <species id="saffronMilkCap" fillType="SAFFRON_MILK_CAP" trees="ANY"/>
+    <species id="oakBolete" fillType="OAK_BOLETE" trees="OAK"/>
+</mushrooms>

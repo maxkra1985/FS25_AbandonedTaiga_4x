@@ -438,5 +438,24 @@ The following number of saplings will also be sold:"/>
 		<text name="taiga_you_do_not_have_permission_to_1abde" text="You do not have permission to transfer material."/>
 		<text name="taiga_you_do_not_have_permission_to_4e62d" text="You do not have permission to hire contractors for this farm."/>
 		<text name="taiga_your_farm_already_has_an_active_7eed8" text="Your farm already has an active contractor on this plot."/>
-	</texts>
+	        <text name="mushroom_basket" text="Mushroom basket"/>
+        <text name="mushroom_basket_description" text="Hand tool for collecting forest mushrooms"/>
+        <text name="mushroom_collect" text="Collect mushroom"/>
+        <text name="mushroom_buy" text="Buy a basket first"/>
+        <text name="mushroom_equip" text="Equip your basket"/>
+        <text name="mushroom_full" text="Basket is full"/>
+        <text name="mushroom_out_of_season" text="Mushroom season: July to October"/>
+        <text name="mushroom_menu" text="View basket"/>
+        <text name="mushroom_deliver" text="Deliver mushrooms for pickling"/>
+        <text name="mushroom_delivered" text="Mushrooms delivered"/>
+        <text name="mushroom_storage_full" text="Mushroom storage is full"/>
+        <text name="mushroom_mossBolete" text="Moss bolete"/>
+        <text name="mushroom_aspenBolete" text="Aspen bolete"/>
+        <text name="mushroom_bayBolete" text="Bay bolete"/>
+        <text name="mushroom_saffronMilkCap" text="Saffron milk cap"/>
+        <text name="mushroom_oakBolete" text="Oak bolete"/>
+        <text name="input_TAIGA_MUSHROOM_COLLECT" text="Collect mushroom"/>
+        <text name="input_TAIGA_MUSHROOM_MENU" text="View basket"/>
+        <text name="input_TAIGA_MUSHROOM_DELIVER" text="Deliver mushrooms for pickling"/>
+    </texts>
 </l10n>

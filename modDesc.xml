@@ -59,7 +59,11 @@
 		<sourceFile filename="scripts/ObjectStorageAreaFillTypeFilter.lua" />
 		<sourceFile filename="scripts/TransferFromStorage/TransferFromStorageEvent.lua" />
 		<sourceFile filename="scripts/TransferFromStorage/TransferFromStorageDialog.lua" />
-	</extraSourceFiles>
+	    <!-- Сбор грибов: сетевой класс загружается до создания миссии. -->
+        <sourceFile filename="Mushrooms/scripts/MushroomEvent.lua"/>
+        <sourceFile filename="Mushrooms/scripts/MushroomTreeScanner.lua"/>
+        <sourceFile filename="Mushrooms/scripts/MushroomManager.lua"/>
+    </extraSourceFiles>
 
 	<specializations>
 		<specialization name="uazUniversalAutoloadCompat" className="UazUniversalAutoloadCompat" filename="scripts/UazUniversalAutoloadCompat.lua"/>
@@ -93,7 +97,8 @@
 		<specialization name="greenhouseSeasonal" className="PlaceableGreenhouseSeasonal" filename="scripts/PlaceableGreenhouseSeasonal.lua"/>
 		<specialization name="productionWarehouseSupply" className="PlaceableProductionWarehouseSupply" filename="scripts/PlaceableProductionWarehouseSupply.lua"/>
 		<specialization name="transferFromStorage" className="PlaceableTransferFromStorage" filename="scripts/TransferFromStorage/PlaceableTransferFromStorage.lua"/>
-	</placeableSpecializations>
+	    <specialization name="mushroomProduction" className="MushroomProduction" filename="Mushrooms/scripts/MushroomProduction.lua"/>
+    </placeableSpecializations>
 
 	<placeableTypes>
         <!-- Объект с локальным радиоприёмником и I3D-триггером. -->
@@ -125,6 +130,7 @@
 			  filename="$dataS/scripts/placeables/Placeable.lua">
 			<specialization name="objectStorage"/>
 			<specialization name="productionWarehouseSupply"/>
+			<specialization name="mushroomProduction"/>
 			<specialization name="transferFromStorage"/>
 		</type>
 
@@ -162,14 +168,18 @@
 	<handToolSpecializations>
 		<!-- HandPlantSaplings - ручная посадка саженцев -->
 		<specialization name="hpsShovel" className="HandToolHPSShovel" filename="map/placeables/HandPlantSaplings/scripts/handTools/specializations/HandToolHPSShovel.lua"/>
-	</handToolSpecializations>
+	    <specialization name="taigaMushroomBasket" className="MushroomBasket" filename="Mushrooms/scripts/MushroomBasket.lua"/>
+    </handToolSpecializations>
 	<handToolTypes>
 		<!-- HandPlantSaplings - ручная посадка саженцев -->
 		<type name="hpsShovel" className="HandTool" filename="$dataS/scripts/handTools/HandTool.lua">
 			<specialization name="storable"/>
 			<specialization name="hpsShovel"/>
 		</type>
-	</handToolTypes>
+	    <type name="taigaMushroomBasket" className="HandTool" filename="$dataS/scripts/handTools/HandTool.lua">
+            <specialization name="taigaMushroomBasket"/>
+        </type>
+    </handToolTypes>
 	<brands>
 		<brand name="FARMING_INNOVATIONS" title="Farming Innovations" image="map/placeables/HandPlantSaplings/shared/brand_farmingInnovations.dds"/>
 		<brand name="UAZ" title="UAZ" image="map/vehicles/UAZ_Forester/brand.dds"/>
@@ -261,7 +271,8 @@
 		<!-- ТРАНСПОРТ -->
 		<storeItem xmlFilename="map/vehicles/UAZ_Forester/UAZ_3303_forester.xml"/>
 		<storeItem xmlFilename="map/vehicles/UAZ_Forester/UAZ_3303_forester2.xml"/>
-	</storeItems>
+	    <storeItem xmlFilename="Mushrooms/basket/mushroomBasket.xml"/>
+    </storeItems>
 	<actions>
         <!-- Управление песнями подвижного радио, когда игрок находится в триггере. -->
         <action name="TAIGA_RADIO_TOGGLE" category="ONFOOT" axisType="HALF"/>
@@ -272,7 +283,10 @@
 		<!-- HandPlantSaplings - ручная посадка саженцев -->
 		<action name="HPS_ACTION_SECONDRY" axisType="HALF"/>
 		<action name="HPS_TOGGLE_FREE_PLANT" axisType="HALF"/>
-	</actions>
+	    <action name="TAIGA_MUSHROOM_COLLECT" category="ONFOOT" axisType="HALF"/>
+        <action name="TAIGA_MUSHROOM_MENU" category="ONFOOT" axisType="HALF"/>
+        <action name="TAIGA_MUSHROOM_DELIVER" category="ONFOOT" axisType="HALF"/>
+    </actions>
 	<inputBinding>
         <actionBinding action="TAIGA_RADIO_TOGGLE">
             <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_KP_0" index="1"/>
@@ -299,7 +313,16 @@
 			<binding device="KB_MOUSE_DEFAULT" input="KEY_comma" index="1"/>
 			<binding device="GAMEPAD_DEFAULT" input="BUTTON_5 BUTTON_18"/>
 		</actionBinding>
-	</inputBinding>
+	    <actionBinding action="TAIGA_MUSHROOM_COLLECT">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_r" index="1"/>
+        </actionBinding>
+        <actionBinding action="TAIGA_MUSHROOM_MENU">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_b" index="1"/>
+        </actionBinding>
+        <actionBinding action="TAIGA_MUSHROOM_DELIVER">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl KEY_r" index="1"/>
+        </actionBinding>
+    </inputBinding>
 	<constructionCategories>
 		<constructionType iconFilename="map/placeables/ConstructibleBuildings.dds"	name="ConstructibleBuildings"			title="$l10n_ConstructibleBuildings" />
 		<constructionCategory type="ConstructibleBuildings"							name="constructiblesProductionPoint"	title="$l10n_constructiblesProductionPoint"/>

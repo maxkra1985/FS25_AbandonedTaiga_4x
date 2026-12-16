@@ -1470,6 +1470,7 @@
             </TransformGroup>
           </TransformGroup>
         </TransformGroup>
+        <Shape name="mushroomDeliveryTrigger" translation="-8.02215 2 10.7595" rotation="-0.0766167 -0 0" scale="1 1 1.33943" shapeId="150" static="true" trigger="true" collisionFilterGroup="0x20000000" collisionFilterMask="0x110000" nodeId="1351" nonRenderable="true" materialIds="30"/>
       </TransformGroup>
       <TransformGroup name="objectStorage" nodeId="1311">
         <TransformGroup name="areas" nodeId="1312">

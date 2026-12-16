@@ -121,7 +121,12 @@
 			</production>
 		</productions>
 
-		<storage isExtension="false" supportsExtension="true" fillLevelSyncThreshold="1000">
+		<storage isExtension="false" supportsExtension="true" fillLevelSyncThreshold="1">
+            <capacity fillType="MOSS_BOLETE" capacity="1000"/>
+            <capacity fillType="ASPEN_BOLETE" capacity="1000"/>
+            <capacity fillType="BAY_BOLETE" capacity="1000"/>
+            <capacity fillType="SAFFRON_MILK_CAP" capacity="1000"/>
+            <capacity fillType="OAK_BOLETE" capacity="1000"/>
 			<capacity fillType="WATER"				capacity="50000"/>
 			<capacity fillType="SUGAR"				capacity="8000"/>
 			<capacity fillType="salt"				capacity="8000"/>
@@ -164,6 +169,8 @@
 
 		<sounds/>
 	</productionPoint>
+    <!-- Отдельный триггер пешего игрока поверх паллетной зоны. -->
+    <mushroomDelivery playerTrigger="mushroomDeliveryTrigger"/>
 	
 
 	<objectStorage isExtension="true" supportsExtension="false" supportsBales="true" supportsPallets="true" maxLength="8.5" maxWidth="6" maxHeight="3.5" fillTypes="SUGAR salt TOMATO CUCUMBER WHITECABBAGE STRAWBERRY strawberryJam barrel_tomatoes barrel_cucumbers barrel_cabbage" >
@@ -331,5 +338,6 @@
 		<i3dMapping id="slidingDoor04Trigger" node="0>3|2|3|1" />
 		<i3dMapping id="slidingDoor04Sound" node="0>3|2|3|0|2" />
 
-	</i3dMappings>
+	    <i3dMapping id="mushroomDeliveryTrigger" node="0>4|4"/>
+    </i3dMappings>
 </placeable>

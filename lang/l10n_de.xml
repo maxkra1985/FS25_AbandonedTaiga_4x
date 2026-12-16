@@ -437,5 +437,24 @@ Die folgende Anzahl von Setzlingen wird ebenfalls verkauft:"/>
 		<text name="taiga_you_do_not_have_permission_to_1abde" text="Du hast keine Berechtigung zur Materialübergabe."/>
 		<text name="taiga_you_do_not_have_permission_to_4e62d" text="Du hast keine Berechtigung, Aufträge für diesen Hof zu erteilen."/>
 		<text name="taiga_your_farm_already_has_an_active_7eed8" text="Auf diesem Grundstück läuft bereits ein Auftrag deines Hofs."/>
-	</texts>
+	        <text name="mushroom_basket" text="Pilzkorb"/>
+        <text name="mushroom_basket_description" text="Handgerät zum Sammeln von Waldpilzen"/>
+        <text name="mushroom_collect" text="Pilz sammeln"/>
+        <text name="mushroom_buy" text="Zuerst einen Korb kaufen"/>
+        <text name="mushroom_equip" text="Korb ausrüsten"/>
+        <text name="mushroom_full" text="Korb ist voll"/>
+        <text name="mushroom_out_of_season" text="Pilzsaison: Juli bis Oktober"/>
+        <text name="mushroom_menu" text="Korb ansehen"/>
+        <text name="mushroom_deliver" text="Pilze zum Einlegen abgeben"/>
+        <text name="mushroom_delivered" text="Pilze abgegeben"/>
+        <text name="mushroom_storage_full" text="Pilzlager ist voll"/>
+        <text name="mushroom_mossBolete" text="Filzröhrling"/>
+        <text name="mushroom_aspenBolete" text="Rotkappe"/>
+        <text name="mushroom_bayBolete" text="Maronenröhrling"/>
+        <text name="mushroom_saffronMilkCap" text="Reizker"/>
+        <text name="mushroom_oakBolete" text="Hexenröhrling"/>
+        <text name="input_TAIGA_MUSHROOM_COLLECT" text="Pilz sammeln"/>
+        <text name="input_TAIGA_MUSHROOM_MENU" text="Korb ansehen"/>
+        <text name="input_TAIGA_MUSHROOM_DELIVER" text="Pilze zum Einlegen abgeben"/>
+    </texts>
 </l10n>
