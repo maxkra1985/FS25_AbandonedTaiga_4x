@@ -272,6 +272,9 @@
 		<storeItem xmlFilename="map/vehicles/UAZ_Forester/UAZ_3303_forester.xml"/>
 		<storeItem xmlFilename="map/vehicles/UAZ_Forester/UAZ_3303_forester2.xml"/>
 	    <storeItem xmlFilename="map/tools/basket/mushroomBasket.xml"/>
+        <storeItem xmlFilename="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/palletForest.xml"/>
+        <storeItem xmlFilename="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/palletPremium.xml"/>
+        <storeItem xmlFilename="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/palletSaffron.xml"/>
     </storeItems>
 	<actions>
         <!-- Управление песнями подвижного радио, когда игрок находится в триггере. -->

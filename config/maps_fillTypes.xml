@@ -2974,6 +2974,69 @@
             <economy pricePerLiter="0"/>
             <image hud="Mushrooms/textures/oakBolete_diffuse.dds"/>
         </fillType>
+        <fillType name="SALTED_FOREST_MUSHROOMS" title="$l10n_mushroom_product_forest" showOnPriceTable="true" isPalletType="true">
+            <physics massPerLiter="0.8" maxPhysicalSurfaceAngle="38"/>
+            <economy pricePerLiter="15">
+                <factors>
+                    <factor period="1" value="1.40"/>
+                    <factor period="2" value="1.30"/>
+                    <factor period="3" value="1.20"/>
+                    <factor period="4" value="1.10"/>
+                    <factor period="5" value="0.95"/>
+                    <factor period="6" value="0.85"/>
+                    <factor period="7" value="0.80"/>
+                    <factor period="8" value="0.90"/>
+                    <factor period="9" value="1.10"/>
+                    <factor period="10" value="1.30"/>
+                    <factor period="11" value="1.40"/>
+                    <factor period="12" value="1.50"/>
+                </factors>
+            </economy>
+            <image hud="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/hudForest.dds"/>
+            <pallet filename="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/palletForest.xml"/>
+        </fillType>
+        <fillType name="SALTED_PREMIUM_MUSHROOMS" title="$l10n_mushroom_product_premium" showOnPriceTable="true" isPalletType="true">
+            <physics massPerLiter="0.8" maxPhysicalSurfaceAngle="38"/>
+            <economy pricePerLiter="30">
+                <factors>
+                    <factor period="1" value="1.40"/>
+                    <factor period="2" value="1.30"/>
+                    <factor period="3" value="1.20"/>
+                    <factor period="4" value="1.10"/>
+                    <factor period="5" value="0.95"/>
+                    <factor period="6" value="0.85"/>
+                    <factor period="7" value="0.80"/>
+                    <factor period="8" value="0.90"/>
+                    <factor period="9" value="1.10"/>
+                    <factor period="10" value="1.30"/>
+                    <factor period="11" value="1.40"/>
+                    <factor period="12" value="1.50"/>
+                </factors>
+            </economy>
+            <image hud="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/hudPremium.dds"/>
+            <pallet filename="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/palletPremium.xml"/>
+        </fillType>
+        <fillType name="SALTED_SAFFRON_MILK_CAP" title="$l10n_mushroom_product_saffron" showOnPriceTable="true" isPalletType="true">
+            <physics massPerLiter="0.8" maxPhysicalSurfaceAngle="38"/>
+            <economy pricePerLiter="22">
+                <factors>
+                    <factor period="1" value="1.40"/>
+                    <factor period="2" value="1.30"/>
+                    <factor period="3" value="1.20"/>
+                    <factor period="4" value="1.10"/>
+                    <factor period="5" value="0.95"/>
+                    <factor period="6" value="0.85"/>
+                    <factor period="7" value="0.80"/>
+                    <factor period="8" value="0.90"/>
+                    <factor period="9" value="1.10"/>
+                    <factor period="10" value="1.30"/>
+                    <factor period="11" value="1.40"/>
+                    <factor period="12" value="1.50"/>
+                </factors>
+            </economy>
+            <image hud="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/hudSaffron.dds"/>
+            <pallet filename="map/placeables/FarmWithBeds/pallets/SaltedMushrooms/palletSaffron.xml"/>
+        </fillType>
     </fillTypes>
 
 	<fillTypeCategories>
@@ -3000,7 +3063,7 @@
 		<fillTypeCategory name="FARMSILO" >WHEAT BARLEY OAT CANOLA SORGHUM SUNFLOWER SOYBEAN MAIZE WHEAT_CLEAN BARLEY_CLEAN OAT_CLEAN SORGHUM_CLEAN GRAINWASTE RICE RICELONGGRAIN</fillTypeCategory>
 		<fillTypeCategory name="HAYLOFT" >STRAW DRYGRASS_WINDROW</fillTypeCategory>
 		<fillTypeCategory name="LOADINGVEHICLE">SAND WHEAT BARLEY OAT CANOLA SORGHUM RICELONGGRAIN SUNFLOWER SOYBEAN MAIZE WHEAT_CLEAN BARLEY_CLEAN OAT_CLEAN SORGHUM_CLEAN GRAINWASTE WOODCHIPS SILAGE CHAFF FORAGE SEEDS FERTILIZER LIME</fillTypeCategory>
-		<fillTypeCategory name="PRODUCT">SAND HONEY FLOUR RICEFLOUR MILK_BOTTLED GOATMILK_BOTTLED BUFFALOMILK_BOTTLED BREAD CAKE BUFFALOMOZZARELLA GOATCHEESE CHEESE FABRIC SUGAR CLOTHES CEREAL SUNFLOWER_OIL CANOLA_OIL OLIVE_OIL RICE_OIL RAISINS GRAPEJUICE CEMENT CEMENTBRICKS BARREL BUCKET BATHTUB CHOCOLATE BOARDS FURNITURE STRAWBERRY strawberryJam LETTUCE TOMATO WHITECABBAGE CUCUMBER SPRING_ONION NAPACABBAGE CHILLI GARLIC ENOKI OYSTER EGG CARTONROLL PAPERROLL PLANKS PREFABWALL WOODBEAM POTATOCHIPS RICEROLLS FERMENTEDNAPACABBAGE PRESERVEDCARROTS PRESERVEDPARSNIP PRESERVEDBEETROOT NOODLESOUP SOUPCANSMIXED SOUPCANSCARROTS SOUPCANSPARSNIP SOUPCANSBEETROOT SOUPCANSPOTATO ROOFPLATES ROPE CANNED_PEAS SPINACH_BAGS JARRED_GREENBEAN RICE_BAGS RICE_BOXES RICESAPLINGS</fillTypeCategory>
+		<fillTypeCategory name="PRODUCT">SAND HONEY FLOUR RICEFLOUR MILK_BOTTLED GOATMILK_BOTTLED BUFFALOMILK_BOTTLED BREAD CAKE BUFFALOMOZZARELLA GOATCHEESE CHEESE FABRIC SUGAR CLOTHES CEREAL SUNFLOWER_OIL CANOLA_OIL OLIVE_OIL RICE_OIL RAISINS GRAPEJUICE CEMENT CEMENTBRICKS BARREL BUCKET BATHTUB CHOCOLATE BOARDS FURNITURE STRAWBERRY strawberryJam LETTUCE TOMATO WHITECABBAGE CUCUMBER SPRING_ONION NAPACABBAGE CHILLI GARLIC ENOKI OYSTER EGG CARTONROLL PAPERROLL PLANKS PREFABWALL WOODBEAM POTATOCHIPS RICEROLLS FERMENTEDNAPACABBAGE PRESERVEDCARROTS PRESERVEDPARSNIP PRESERVEDBEETROOT NOODLESOUP SOUPCANSMIXED SOUPCANSCARROTS SOUPCANSPARSNIP SOUPCANSBEETROOT SOUPCANSPOTATO ROOFPLATES ROPE CANNED_PEAS SPINACH_BAGS JARRED_GREENBEAN RICE_BAGS RICE_BOXES RICESAPLINGS SALTED_FOREST_MUSHROOMS SALTED_PREMIUM_MUSHROOMS SALTED_SAFFRON_MILK_CAP</fillTypeCategory>
 		<fillTypeCategory name="PRODUCT_BGA">METHANE ELECTRICCHARGE</fillTypeCategory>
 		<fillTypeCategory name="VEGETABLES">BEETROOT CARROT PARSNIP</fillTypeCategory>
 		<fillTypeCategory name="ROOT_CROPS">BEETROOT CARROT PARSNIP POTATO SUGARBEET</fillTypeCategory>
@@ -3010,7 +3073,7 @@
 
 		<fillTypeCategory name="SELLINGSTATION_FIELDFRUITS">WHEAT BARLEY OAT CANOLA SORGHUM SUNFLOWER SOYBEAN MAIZE WHEAT_CLEAN BARLEY_CLEAN OAT_CLEAN SORGHUM_CLEAN GRAINWASTE POTATO SUGARBEET BEETROOT CARROT PARSNIP RICE RICELONGGRAIN GREENBEAN PEA SPINACH OLIVE GRAPE SUGARCANE WOODCHIPS SUGARBEET_CUT</fillTypeCategory>
 		<fillTypeCategory name="SELLINGSTATION_PRODUCTS">SAND FIREWOOD FABRIC CLOTHES CEMENT CEMENTBRICKS BARREL BUCKET BATHTUB BOARDS FURNITURE CARTONROLL PAPERROLL PLANKS PREFABWALL ROOFPLATES ROPE WOODBEAM RICESAPLINGS</fillTypeCategory>
-		<fillTypeCategory name="SELLINGSTATION_PRODUCTSFOOD">EGG HONEY FLOUR RICEFLOUR MILK_BOTTLED GOATMILK GOATMILK_BOTTLED BUFFALOMILK_BOTTLED CHEESE BUFFALOMOZZARELLA GOATCHEESE BREAD CAKE SUGAR CEREAL SUNFLOWER_OIL CANOLA_OIL OLIVE_OIL RICE_OIL RAISINS GRAPE GRAPEJUICE CHOCOLATE STRAWBERRY strawberryJam LETTUCE TOMATO WHITECABBAGE CUCUMBER barrel_tomatoes barrel_cucumbers barrel_cabbage SPRING_ONION NAPACABBAGE CHILLI GARLIC ENOKI OYSTER POTATOCHIPS RICEROLLS FERMENTEDNAPACABBAGE PRESERVEDCARROTS PRESERVEDPARSNIP PRESERVEDBEETROOT NOODLESOUP SOUPCANSMIXED SOUPCANSCARROTS SOUPCANSPARSNIP SOUPCANSBEETROOT SOUPCANSPOTATO CANNED_PEAS SPINACH_BAGS JARRED_GREENBEAN RICE_BAGS RICE_BOXES WOOL</fillTypeCategory>
+		<fillTypeCategory name="SELLINGSTATION_PRODUCTSFOOD">EGG HONEY FLOUR RICEFLOUR MILK_BOTTLED GOATMILK GOATMILK_BOTTLED BUFFALOMILK_BOTTLED CHEESE BUFFALOMOZZARELLA GOATCHEESE BREAD CAKE SUGAR CEREAL SUNFLOWER_OIL CANOLA_OIL OLIVE_OIL RICE_OIL RAISINS GRAPE GRAPEJUICE CHOCOLATE STRAWBERRY strawberryJam LETTUCE TOMATO WHITECABBAGE CUCUMBER barrel_tomatoes barrel_cucumbers barrel_cabbage SPRING_ONION NAPACABBAGE CHILLI GARLIC ENOKI OYSTER POTATOCHIPS RICEROLLS FERMENTEDNAPACABBAGE PRESERVEDCARROTS PRESERVEDPARSNIP PRESERVEDBEETROOT NOODLESOUP SOUPCANSMIXED SOUPCANSCARROTS SOUPCANSPARSNIP SOUPCANSBEETROOT SOUPCANSPOTATO CANNED_PEAS SPINACH_BAGS JARRED_GREENBEAN RICE_BAGS RICE_BOXES WOOL SALTED_FOREST_MUSHROOMS SALTED_PREMIUM_MUSHROOMS SALTED_SAFFRON_MILK_CAP</fillTypeCategory>
 		<fillTypeCategory name="SELLINGSTATION_BALES">GRASS_WINDROW DRYGRASS_WINDROW STRAW CHAFF SILAGE FORAGE COTTON WOODCHIPS SUGARBEET_CUT</fillTypeCategory>
 		<fillTypeCategory name="SELLINGSTATION_WOOD">WOOD</fillTypeCategory>
 	</fillTypeCategories>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<vehicle type="pallet" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../shared/xml/schema/vehicle.xsd">
+	<annotation>Copyright (C) GIANTS Software GmbH, All Rights Reserved.</annotation>
+
+	<storeData>
+		<name>$l10n_mushroom_product_premium</name>
+		<image>map/placeables/FarmWithBeds/pallets/SaltedMushrooms/hudPremium.dds</image>
+		<price>100</price>
+		<showInStore>false</showInStore>
+		<allowLeasing>false</allowLeasing>
+		<category>pallets</category>
+		<financeCategory>PURCHASE_PALLETS</financeCategory>
+		<brand>LIZARD</brand>
+		<shopHeight>2</shopHeight>
+		<storeIconRendering>
+			<settings cameraXRot="-15" cameraYRot="25"/>
+		</storeIconRendering>
+		<vertexBufferMemoryUsage>50688</vertexBufferMemoryUsage>
+		<indexBufferMemoryUsage>6912</indexBufferMemoryUsage>
+		<textureMemoryUsage>1048576</textureMemoryUsage>
+		<instanceVertexBufferMemoryUsage>0</instanceVertexBufferMemoryUsage>
+		<instanceIndexBufferMemoryUsage>0</instanceIndexBufferMemoryUsage>
+		<audioMemoryUsage>0</audioMemoryUsage>
+	</storeData>
+
+	<base>
+		<typeDesc>$l10n_typeDesc_pallet</typeDesc>
+		<filename>map/placeables/FarmWithBeds/pallets/SaltedMushrooms/palletPremium.i3d</filename>
+		<size width="1.4" length="1" height="1.2" />
+		<canBeReset>false</canBeReset>
+		<components>
+			<component centerOfMass="0 0.1 0" solverIterationCount="10" mass="25"/>
+		</components>
+		<showInVehicleMenu>false</showInVehicleMenu>
+		<mapHotspot available="false" />
+		<input allowed="false"/>
+	</base>
+
+	<fillUnit>
+		<fillUnitConfigurations>
+			<fillUnitConfiguration>
+				<fillUnits removeVehicleIfEmpty="true">
+					<fillUnit unitTextOverride="$l10n_unit_literShort" fillTypes="SALTED_PREMIUM_MUSHROOMS" capacity="50" startFillType="SALTED_PREMIUM_MUSHROOMS" startFillLevel="50" ignoreFillLimit="true"/>
+				</fillUnits>
+			</fillUnitConfiguration>
+		</fillUnitConfigurations>
+	</fillUnit>
+
+	<dischargeable requiresTipOcclusionArea="false">
+		<dischargeNode node="dischargeNode" emptySpeed="100" fillUnitIndex="1" maxDistance="6" canStartDischargeAutomatically="true" playSound="false"/>
+	</dischargeable>
+
+	<pallet fillUnitIndex="1" node="pallet_vis">
+		<content>
+			<object node="Cardboard01" tensionBeltNode="StrawberryJam_Tension01"/>
+			<object node="Cardboard02" tensionBeltNode="StrawberryJam_Tension02"/>
+			<object node="Cardboard03" tensionBeltNode="StrawberryJam_Tension03"/>
+			<object node="Cardboard04" tensionBeltNode="StrawberryJam_Tension04"/>
+			<object node="Cardboard05" tensionBeltNode="StrawberryJam_Tension05"/>
+			<object node="Cardboard06" tensionBeltNode="StrawberryJam_Tension06"/>
+			<object node="Cardboard07" tensionBeltNode="StrawberryJam_Tension07"/>
+			<object node="Cardboard08" tensionBeltNode="StrawberryJam_Tension08"/>
+			<object node="Cardboard12" tensionBeltNode="StrawberryJam_Tension12"/>
+			<object node="Cardboard13" tensionBeltNode="StrawberryJam_Tension13"/>
+		</content>
+
+		<sounds>
+			<unload template="palletsFillPaper" pitchScale="0.8" />
+		</sounds>
+	</pallet>
+
+	<dynamicMount triggerNode="dynamicMountTrigger" triggerForceAcceleration="4" additionalMountDistance="0.95" jointTransY="0.11" jointLimitToRotY="true"/>
+
+	<i3dMappings>
+		<i3dMapping id="pallet_vis" node="0>0" />
+		<i3dMapping id="dynamicMountTrigger" node="0>0|0" />
+		<i3dMapping id="dischargeNode" node="0>0|1" />
+		<i3dMapping id="Cardboard01" node="0>0|2|0" />
+		<i3dMapping id="Cardboard02" node="0>0|2|1" />
+		<i3dMapping id="Cardboard03" node="0>0|2|2" />
+		<i3dMapping id="Cardboard04" node="0>0|2|3" />
+		<i3dMapping id="Cardboard05" node="0>0|2|4" />
+		<i3dMapping id="Cardboard06" node="0>0|2|5" />
+		<i3dMapping id="Cardboard07" node="0>0|2|6" />
+		<i3dMapping id="Cardboard08" node="0>0|2|7" />
+		<i3dMapping id="Cardboard12" node="0>0|2|8" />
+		<i3dMapping id="Cardboard13" node="0>0|2|9" />
+		<i3dMapping id="StrawberryJam_Tension01" node="0>0|2|0|1" />
+		<i3dMapping id="StrawberryJam_Tension02" node="0>0|2|1|1" />
+		<i3dMapping id="StrawberryJam_Tension03" node="0>0|2|2|1" />
+		<i3dMapping id="StrawberryJam_Tension04" node="0>0|2|3|1" />
+		<i3dMapping id="StrawberryJam_Tension05" node="0>0|2|4|1" />
+		<i3dMapping id="StrawberryJam_Tension06" node="0>0|2|5|1" />
+		<i3dMapping id="StrawberryJam_Tension07" node="0>0|2|6|1" />
+		<i3dMapping id="StrawberryJam_Tension08" node="0>0|2|7|1" />
+		<i3dMapping id="StrawberryJam_Tension12" node="0>0|2|8|1" />
+		<i3dMapping id="StrawberryJam_Tension13" node="0>0|2|9|1" />
+	</i3dMappings>
+</vehicle>

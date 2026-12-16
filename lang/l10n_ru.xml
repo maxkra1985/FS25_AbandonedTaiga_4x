@@ -456,6 +456,14 @@
         <text name="input_TAIGA_MUSHROOM_COLLECT" text="Собрать гриб"/>
         <text name="input_TAIGA_MUSHROOM_MENU" text="Посмотреть корзинку"/>
         <text name="input_TAIGA_MUSHROOM_DELIVER" text="Сдать грибы на соления"/>
+            <text name="mushroom_product_forest" text="Грибы лесные солёные"/>
+        <text name="mushroom_product_premium" text="Грибы солёные отборные"/>
+        <text name="mushroom_product_saffron" text="Рыжики солёные"/>
+        <text name="mushroom_recipe_moss" text="Соление: 8"/>
+        <text name="mushroom_recipe_aspen" text="Соление: 8"/>
+        <text name="mushroom_recipe_bay" text="Соление: 8"/>
+        <text name="mushroom_recipe_oak" text="Соление: 8"/>
+        <text name="mushroom_recipe_saffron" text="Соление: 9"/>
     </texts>
 	<!-- ===================================================================================== -->
 	<elements>

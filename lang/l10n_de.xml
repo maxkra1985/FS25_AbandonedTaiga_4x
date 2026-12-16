@@ -456,5 +456,13 @@ Die folgende Anzahl von Setzlingen wird ebenfalls verkauft:"/>
         <text name="input_TAIGA_MUSHROOM_COLLECT" text="Pilz sammeln"/>
         <text name="input_TAIGA_MUSHROOM_MENU" text="Korb ansehen"/>
         <text name="input_TAIGA_MUSHROOM_DELIVER" text="Pilze zum Einlegen abgeben"/>
+            <text name="mushroom_product_forest" text="Gesalzene Waldpilze"/>
+        <text name="mushroom_product_premium" text="Gesalzene Edelpilze"/>
+        <text name="mushroom_product_saffron" text="Gesalzene Reizker"/>
+        <text name="mushroom_recipe_moss" text="Einlegen: Moss boletes"/>
+        <text name="mushroom_recipe_aspen" text="Einlegen: Aspen boletes"/>
+        <text name="mushroom_recipe_bay" text="Einlegen: Bay boletes"/>
+        <text name="mushroom_recipe_oak" text="Einlegen: Oak boletes"/>
+        <text name="mushroom_recipe_saffron" text="Einlegen: Saffron milk caps"/>
     </texts>
 </l10n>

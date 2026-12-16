@@ -119,7 +119,57 @@
 					<output fillType="strawberryJam" amount="70"/>
 				</outputs>
 			</production>
-		</productions>
+		    <production id="salted_mushrooms_moss" name="$l10n_mushroom_recipe_moss" cyclesPerHour="2" costsPerActiveHour="4">
+                <inputs>
+                    <input fillType="MOSS_BOLETE" amount="10"/>
+                    <input fillType="salt" amount="1"/>
+                    <input fillType="WATER" amount="3"/>
+                </inputs>
+                <outputs>
+                    <output fillType="SALTED_FOREST_MUSHROOMS" amount="8"/>
+                </outputs>
+            </production>
+            <production id="salted_mushrooms_aspen" name="$l10n_mushroom_recipe_aspen" cyclesPerHour="2" costsPerActiveHour="4">
+                <inputs>
+                    <input fillType="ASPEN_BOLETE" amount="10"/>
+                    <input fillType="salt" amount="1"/>
+                    <input fillType="WATER" amount="3"/>
+                </inputs>
+                <outputs>
+                    <output fillType="SALTED_FOREST_MUSHROOMS" amount="8"/>
+                </outputs>
+            </production>
+            <production id="salted_mushrooms_bay" name="$l10n_mushroom_recipe_bay" cyclesPerHour="2" costsPerActiveHour="4">
+                <inputs>
+                    <input fillType="BAY_BOLETE" amount="10"/>
+                    <input fillType="salt" amount="1"/>
+                    <input fillType="WATER" amount="3"/>
+                </inputs>
+                <outputs>
+                    <output fillType="SALTED_PREMIUM_MUSHROOMS" amount="8"/>
+                </outputs>
+            </production>
+            <production id="salted_mushrooms_oak" name="$l10n_mushroom_recipe_oak" cyclesPerHour="2" costsPerActiveHour="4">
+                <inputs>
+                    <input fillType="OAK_BOLETE" amount="10"/>
+                    <input fillType="salt" amount="1"/>
+                    <input fillType="WATER" amount="3"/>
+                </inputs>
+                <outputs>
+                    <output fillType="SALTED_PREMIUM_MUSHROOMS" amount="8"/>
+                </outputs>
+            </production>
+            <production id="salted_mushrooms_saffron" name="$l10n_mushroom_recipe_saffron" cyclesPerHour="2" costsPerActiveHour="4">
+                <inputs>
+                    <input fillType="SAFFRON_MILK_CAP" amount="10"/>
+                    <input fillType="salt" amount="1"/>
+                    <input fillType="WATER" amount="2"/>
+                </inputs>
+                <outputs>
+                    <output fillType="SALTED_SAFFRON_MILK_CAP" amount="9"/>
+                </outputs>
+            </production>
+        </productions>
 
 		<storage isExtension="false" supportsExtension="true" fillLevelSyncThreshold="1">
             <capacity fillType="MOSS_BOLETE" capacity="1000"/>
@@ -138,7 +188,10 @@
 			<capacity fillType="barrel_tomatoes"	capacity="10000"/>
 			<capacity fillType="barrel_cucumbers"	capacity="10000"/>
 			<capacity fillType="barrel_cabbage"		capacity="10000"/>
-		</storage>
+		    <capacity fillType="SALTED_FOREST_MUSHROOMS" capacity="1000"/>
+            <capacity fillType="SALTED_PREMIUM_MUSHROOMS" capacity="1000"/>
+            <capacity fillType="SALTED_SAFFRON_MILK_CAP" capacity="1000"/>
+        </storage>
 
 		<sellingStation node="sellingStation" appearsOnStats="true" supportsExtension="false" hideFromPricesMenu="true">
 			<supportedFillTypes>
@@ -149,7 +202,12 @@
 				<fillType name="CUCUMBER" />
 				<fillType name="WHITECABBAGE" />
 				<fillType name="STRAWBERRY" />
-			</supportedFillTypes>
+			    <fillType name="MOSS_BOLETE"/>
+                <fillType name="ASPEN_BOLETE"/>
+                <fillType name="BAY_BOLETE"/>
+                <fillType name="OAK_BOLETE"/>
+                <fillType name="SAFFRON_MILK_CAP"/>
+            </supportedFillTypes>
 			<unloadTrigger exactFillRootNode="exactFillRootNodeWater" aiNode="unloadTriggerAINodeWater" fillTypes="WATER"/>
 			<palletTrigger triggerNode="paletteFillRootNode" aiNode="paletteAiUnloadingNode" fillTypes="SUGAR salt TOMATO CUCUMBER WHITECABBAGE STRAWBERRY"/>
 		</sellingStation>
@@ -173,7 +231,7 @@
     <mushroomDelivery zoneNode="paletteUnloadTriggerMarker" radius="4" heightTolerance="3"/>
 	
 
-	<objectStorage isExtension="true" supportsExtension="false" supportsBales="true" supportsPallets="true" maxLength="8.5" maxWidth="6" maxHeight="3.5" fillTypes="SUGAR salt TOMATO CUCUMBER WHITECABBAGE STRAWBERRY strawberryJam barrel_tomatoes barrel_cucumbers barrel_cabbage" >
+	<objectStorage isExtension="true" supportsExtension="false" supportsBales="true" supportsPallets="true" maxLength="8.5" maxWidth="6" maxHeight="3.5" fillTypes="SUGAR salt TOMATO CUCUMBER WHITECABBAGE STRAWBERRY strawberryJam barrel_tomatoes barrel_cucumbers barrel_cabbage SALTED_FOREST_MUSHROOMS SALTED_PREMIUM_MUSHROOMS SALTED_SAFFRON_MILK_CAP" >
 		<playerTrigger node="storagePlayerTrigger" />
 		<objectTrigger node="objectTrigger" />
 		<transferFromStorage playerTrigger="transferFromStorageTrigger">
