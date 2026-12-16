@@ -52,16 +52,22 @@
 
 	<pallet fillUnitIndex="1" node="pallet_vis">
 		<content>
-			<object node="Cardboard01" tensionBeltNode="StrawberryJam_Tension01"/>
-			<object node="Cardboard02" tensionBeltNode="StrawberryJam_Tension02"/>
-			<object node="Cardboard03" tensionBeltNode="StrawberryJam_Tension03"/>
-			<object node="Cardboard04" tensionBeltNode="StrawberryJam_Tension04"/>
-			<object node="Cardboard05" tensionBeltNode="StrawberryJam_Tension05"/>
-			<object node="Cardboard06" tensionBeltNode="StrawberryJam_Tension06"/>
-			<object node="Cardboard07" tensionBeltNode="StrawberryJam_Tension07"/>
-			<object node="Cardboard08" tensionBeltNode="StrawberryJam_Tension08"/>
-			<object node="Cardboard12" tensionBeltNode="StrawberryJam_Tension12"/>
-			<object node="Cardboard13" tensionBeltNode="StrawberryJam_Tension13"/>
+			<object node="Cardboard01" tensionBeltNode="Mushrooms_Tension01"/>
+			<object node="Cardboard02" tensionBeltNode="Mushrooms_Tension02"/>
+			<object node="Cardboard03" tensionBeltNode="Mushrooms_Tension03"/>
+			<object node="Cardboard04" tensionBeltNode="Mushrooms_Tension04"/>
+			<object node="Cardboard05" tensionBeltNode="Mushrooms_Tension05"/>
+			<object node="Cardboard06" tensionBeltNode="Mushrooms_Tension06"/>
+			<object node="Cardboard07" tensionBeltNode="Mushrooms_Tension07"/>
+			<object node="Cardboard08" tensionBeltNode="Mushrooms_Tension08"/>
+			<object node="Cardboard11" tensionBeltNode="Mushrooms_Tension11"/>
+			<object node="Cardboard12" tensionBeltNode="Mushrooms_Tension12"/>
+			<object node="Cardboard13" tensionBeltNode="Mushrooms_Tension13"/>
+			<object node="Cardboard14" tensionBeltNode="Mushrooms_Tension14"/>
+			<object node="Cardboard15" tensionBeltNode="Mushrooms_Tension15"/>
+			<object node="Cardboard16" tensionBeltNode="Mushrooms_Tension16"/>
+			<object node="Cardboard17" tensionBeltNode="Mushrooms_Tension17"/>
+			<object node="Cardboard18" tensionBeltNode="Mushrooms_Tension18"/>
 		</content>
 
 		<sounds>
@@ -83,17 +89,29 @@
 		<i3dMapping id="Cardboard06" node="0>0|2|5" />
 		<i3dMapping id="Cardboard07" node="0>0|2|6" />
 		<i3dMapping id="Cardboard08" node="0>0|2|7" />
-		<i3dMapping id="Cardboard12" node="0>0|2|8" />
-		<i3dMapping id="Cardboard13" node="0>0|2|9" />
-		<i3dMapping id="StrawberryJam_Tension01" node="0>0|2|0|1" />
-		<i3dMapping id="StrawberryJam_Tension02" node="0>0|2|1|1" />
-		<i3dMapping id="StrawberryJam_Tension03" node="0>0|2|2|1" />
-		<i3dMapping id="StrawberryJam_Tension04" node="0>0|2|3|1" />
-		<i3dMapping id="StrawberryJam_Tension05" node="0>0|2|4|1" />
-		<i3dMapping id="StrawberryJam_Tension06" node="0>0|2|5|1" />
-		<i3dMapping id="StrawberryJam_Tension07" node="0>0|2|6|1" />
-		<i3dMapping id="StrawberryJam_Tension08" node="0>0|2|7|1" />
-		<i3dMapping id="StrawberryJam_Tension12" node="0>0|2|8|1" />
-		<i3dMapping id="StrawberryJam_Tension13" node="0>0|2|9|1" />
+		<i3dMapping id="Cardboard11" node="0>0|2|8" />
+		<i3dMapping id="Cardboard12" node="0>0|2|9" />
+		<i3dMapping id="Cardboard13" node="0>0|2|10" />
+		<i3dMapping id="Cardboard14" node="0>0|2|11" />
+		<i3dMapping id="Cardboard15" node="0>0|2|12" />
+		<i3dMapping id="Cardboard16" node="0>0|2|13" />
+		<i3dMapping id="Cardboard17" node="0>0|2|14" />
+		<i3dMapping id="Cardboard18" node="0>0|2|15" />
+		<i3dMapping id="Mushrooms_Tension01" node="0>0|2|0|1" />
+		<i3dMapping id="Mushrooms_Tension02" node="0>0|2|1|1" />
+		<i3dMapping id="Mushrooms_Tension03" node="0>0|2|2|1" />
+		<i3dMapping id="Mushrooms_Tension04" node="0>0|2|3|1" />
+		<i3dMapping id="Mushrooms_Tension05" node="0>0|2|4|1" />
+		<i3dMapping id="Mushrooms_Tension06" node="0>0|2|5|1" />
+		<i3dMapping id="Mushrooms_Tension07" node="0>0|2|6|1" />
+		<i3dMapping id="Mushrooms_Tension08" node="0>0|2|7|1" />
+		<i3dMapping id="Mushrooms_Tension11" node="0>0|2|8|1" />
+		<i3dMapping id="Mushrooms_Tension12" node="0>0|2|9|1" />
+		<i3dMapping id="Mushrooms_Tension13" node="0>0|2|10|1" />
+		<i3dMapping id="Mushrooms_Tension14" node="0>0|2|11|1" />
+		<i3dMapping id="Mushrooms_Tension15" node="0>0|2|12|1" />
+		<i3dMapping id="Mushrooms_Tension16" node="0>0|2|13|1" />
+		<i3dMapping id="Mushrooms_Tension17" node="0>0|2|14|1" />
+		<i3dMapping id="Mushrooms_Tension18" node="0>0|2|15|1" />
 	</i3dMappings>
 </vehicle>
