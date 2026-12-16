@@ -3,8 +3,7 @@
     <storeData>
         <name>$l10n_mushroom_basket</name>
         <functions><function>$l10n_mushroom_basket_description</function></functions>
-        <!-- Временное изображение до появления модели корзины. -->
-        <image>map/placeables/HandPlantSaplings/handTools/store_handPlantSaplingsShovel.dds</image>
+        <image>map/tools/basket/store_mushroomBasket.dds</image>
         <price>50</price>
         <dailyUpkeep>0</dailyUpkeep>
         <lifetime>1000</lifetime>
