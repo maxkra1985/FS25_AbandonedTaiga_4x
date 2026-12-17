@@ -31,7 +31,7 @@
         <Shape name="basketHandle" shapeId="2" clipDistance="50" nodeId="12" castsShadows="true" receiveShadows="true" materialIds="5"/>
       </TransformGroup>
       <TransformGroup name="handNode" nodeId="13"/>
-      <TransformGroup name="firstPersonNode" translation="-0.28 0.15 0.6" nodeId="14"/>
+      <TransformGroup name="firstPersonNode" translation="0.38 0.12 -0.68" nodeId="14"/>
     </TransformGroup>
   </Scene>
 
