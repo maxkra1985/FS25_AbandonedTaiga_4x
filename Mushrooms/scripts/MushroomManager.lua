@@ -10,6 +10,7 @@ function MushroomManager.new(mission)
     self.treeDistance,self.minTreeDistance,self.collectDistance,self.interval = 1.5,0.3,1,2000
     self.litersPerMushroom = 1
     self.modelScale = 2.5
+    self.modelClearanceRadius = 0.12
     self.loggedModels = {}
     self.debug = true
     self.debugClock = 0
@@ -56,6 +57,7 @@ function MushroomManager:loadConfig()
     self.interval = number("intervalMs",2000,250,60000)
     self.litersPerMushroom = number("litersPerMushroom",1,0.01,100)
     self.modelScale = number("modelScale",2.5,0.1,10)
+    self.modelClearanceRadius = number("modelClearanceRadius",0.12,0.01,1)
     local debugValue = getXMLBool(xml,"mushrooms#debug")
     if debugValue ~= nil then self.debug = debugValue == true end
     local months = {}
@@ -223,6 +225,14 @@ function MushroomManager:direction(player)
     return MathUtil.getDirectionFromYRotation(player:getGraphicalYaw())
 end
 
+-- Предварительный отбор деревьев учитывает возможную толщину ствола.
+-- Точный коридор проверяется после расчёта позиции самого гриба.
+function MushroomManager:isTreeCandidate(tree,x,z,fx,fz)
+    local dx,dz=tree.x-x,tree.z-z
+    local reach=self.treeDistance+MushroomTreeScanner.TRUNK_PROBE_WIDTH*0.5+self.modelClearanceRadius*self.modelScale
+    return dx*fx+dz*fz>=-reach and math.abs(dx*fz-dz*fx)<=self.halfWidth+reach
+end
+
 -- Выбирает вид случайно, затем случайное подходящее дерево и точку около него.
 -- Исчерпанные виды исключаются только на текущую попытку.
 function MushroomManager:spawnOne(trees,x,z,fx,fz)
@@ -232,36 +242,41 @@ function MushroomManager:spawnOne(trees,x,z,fx,fz)
         local species=self.species[speciesIndex]
         local candidates={}
         for _,tree in ipairs(trees) do
-            local dx,dz=tree.x-x,tree.z-z
-            local forward=dx*fx+dz*fz
-            local side=dx*fz-dz*fx
             if (species.trees.ANY or species.trees[tree.kind])
-                and forward>=-self.treeDistance
-                and math.abs(side)<=self.halfWidth+self.treeDistance then
+                and self:isTreeCandidate(tree,x,z,fx,fz) then
                 candidates[#candidates+1]=tree
             end
         end
         -- Перебираем деревья в случайном порядке, а не от ближайшего.
         while #candidates>0 do
             local tree=table.remove(candidates,math.random(#candidates))
-            for _=1,8 do
-                local angle=math.random()*math.pi*2
-                local distance=self.minTreeDistance+math.random()*(self.treeDistance-self.minTreeDistance)
-                local px,pz=tree.x+math.cos(angle)*distance,tree.z+math.sin(angle)*distance
-                local dx,dz=px-x,pz-z
-                if dx*fx+dz*fz>0.1 and math.abs(dx*fz-dz*fx)<=self.halfWidth
-                    and dx*dx+dz*dz<=self.radius*self.radius
-                    and #self:nearby(px,pz,0.25)==0 then
-                    local py=getTerrainHeightAtWorldPos(self.mission.terrainRootNode,px,0,pz)
-                    local object={id=self.nextId,species=speciesIndex,x=px,y=py,z=pz,yaw=math.random()*math.pi*2}
-                    self.nextId=self.nextId+1
-                    self:addObject(object)
-                    self:broadcast(MushroomEvent.SPAWN,object)
-                    if self.debug then
-                        Logging.info("[Mushrooms] Создан #%d %s, дерево=%s, x=%.2f z=%.2f, всего=%d",
-                            object.id,species.id,tree.kind,px,pz,self.count)
+            local trunk=MushroomTreeScanner.measureTrunk(tree,self.mission.terrainRootNode)
+            if trunk~=nil then
+                local modelRadius=self.modelClearanceRadius*self.modelScale
+                -- Старые 0.3–1.5 м теперь означают отступ от поверхности ствола
+                -- до края модели, а не расстояние от оси дерева до ножки гриба.
+                for _=1,8 do
+                    local angle=math.random()*math.pi*2
+                    local gap=self.minTreeDistance+math.random()*(self.treeDistance-self.minTreeDistance)
+                    local distance=trunk.radius+modelRadius+gap
+                    local px,pz=trunk.x+math.cos(angle)*distance,trunk.z+math.sin(angle)*distance
+                    local dx,dz=px-x,pz-z
+                    if dx*fx+dz*fz>0.1 and math.abs(dx*fz-dz*fx)<=self.halfWidth
+                        and dx*dx+dz*dz<=self.radius*self.radius
+                        and #self:nearby(px,pz,0.25)==0 then
+                        local py=getTerrainHeightAtWorldPos(self.mission.terrainRootNode,px,0,pz)
+                        if MushroomTreeScanner.isSpawnClear(px,py,pz,modelRadius) then
+                            local object={id=self.nextId,species=speciesIndex,x=px,y=py,z=pz,yaw=math.random()*math.pi*2}
+                            self.nextId=self.nextId+1
+                            self:addObject(object)
+                            self:broadcast(MushroomEvent.SPAWN,object)
+                            if self.debug then
+                                Logging.info("[Mushrooms] Создан #%d %s, дерево=%s, x=%.2f z=%.2f, всего=%d, диаметр=%.2f м, отступ=%.2f м",
+                                    object.id,species.id,tree.kind,px,pz,self.count,trunk.radius*2,gap)
+                            end
+                            return true
+                        end
                     end
-                    return true
                 end
             end
         end
@@ -280,8 +295,7 @@ function MushroomManager:generate(player)
     local corridor,created=0,0
     local bySpecies={}
     for _,tree in ipairs(trees) do
-        local dx,dz=tree.x-x,tree.z-z
-        if dx*fx+dz*fz>=-self.treeDistance and math.abs(dx*fz-dz*fx)<=self.halfWidth+self.treeDistance then
+        if self:isTreeCandidate(tree,x,z,fx,fz) then
             corridor=corridor+1
             bySpecies[tree.kind]=(bySpecies[tree.kind] or 0)+1
         end
@@ -290,6 +304,14 @@ function MushroomManager:generate(player)
         if not self:spawnOne(trees,x,z,fx,fz) then break end
         created=created+1
     end
+    local measured,unmeasurable=0,0
+    for _,tree in ipairs(trees) do
+        if tree.trunkMeasured then
+            measured=measured+1
+            if tree.trunk==nil then unmeasurable=unmeasurable+1 end
+        end
+    end
+    stats=string.format("%s, измерено стволов=%d, без сечения=%d",stats or "",measured,unmeasurable)
     local kinds={}
     for kind,count in pairs(bySpecies) do kinds[#kinds+1]=kind..":"..count end
     table.sort(kinds)
