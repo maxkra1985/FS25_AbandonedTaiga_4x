@@ -73,7 +73,7 @@
     <File fileId="652" filename="data/densityMap_fruits.png"/>
     <File fileId="626" filename="data/densityMap_ground.png"/>
     <File fileId="651" filename="data/densityMap_groundFoliage.png"/>
-    <File fileId="647" filename="data/densityMap_height.png"/>
+    <File fileId="647" filename="data/densityMap_height.gdm"/>
     <File fileId="654" filename="data/densityMap_stones.png"/>
     <File fileId="653" filename="data/densityMap_weed.png"/>
     <File fileId="433" filename="data/dirt01_weight.png"/>
@@ -5232,7 +5232,7 @@
           <DistanceTexture match="13;*;1" fileId="645"/>
           <DistanceTexture match="14;*;1" fileId="646"/>
         </DetailLayer>
-        <DetailLayer name="terrainDetailHeight" densityMapId="647" numDensityMapChannels="12" compressionChannels="6" cellSize="8" objectMask="0xff00ff" decalLayer="2" materialId="173" viewDistance="75" blendOutDistance="5" densityMapShaderNames="terrainFillMap" combinedValuesChannels="0 6 0" heightFirstChannel="6" heightNumChannels="6" maxHeight="4"/>
+        <DetailLayer name="terrainDetailHeight" densityMapId="647" numDensityMapChannels="16" compressionChannels="10" cellSize="8" objectMask="0xff00ff" decalLayer="2" materialId="173" viewDistance="75" blendOutDistance="5" densityMapShaderNames="terrainFillMap" combinedValuesChannels="0 10 0" heightFirstChannel="10" heightNumChannels="6" maxHeight="4"/>
         <DisplacementLayer name="terrainDisplacement" size="16384" tileSize="16" numChannels="6" cellSize="4" viewDistance="25" blendOutDistance="5" maxHeight="0.2" densityMapShaderNames="terrainDisplacementMap"/>
         <FoliageSystem cellSize="8" graphicsCellScale="2" objectMask="16711935" decalLayer="0">
           <FoliageMultiLayer densityMapId="651" numChannels="4" numTypeIndexChannels="0">
