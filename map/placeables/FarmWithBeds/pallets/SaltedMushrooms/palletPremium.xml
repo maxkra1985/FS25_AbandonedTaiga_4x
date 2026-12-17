@@ -26,7 +26,7 @@
 	<base>
 		<typeDesc>$l10n_typeDesc_pallet</typeDesc>
 		<filename>map/placeables/FarmWithBeds/pallets/SaltedMushrooms/palletPremium.i3d</filename>
-		<size width="1.4" length="1" height="1.2" />
+		<size width="1.4" length="1" height="0.40" />
 		<canBeReset>false</canBeReset>
 		<components>
 			<component centerOfMass="0 0.1 0" solverIterationCount="10" mass="25"/>
