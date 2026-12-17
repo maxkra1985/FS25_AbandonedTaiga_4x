@@ -12,6 +12,16 @@
                         outputFillTypes="BEEF PORK"/>
         </inputs>
 
+    Альтернативное обязательное сырьё:
+        <input fillType="MOSS_BOLETE" amount="10" alternativeGroup="mushrooms"/>
+        <input fillType="ASPEN_BOLETE" amount="10" alternativeGroup="mushrooms"/>
+
+    Ресурсы одной группы заменяют друг друга. Для каждой группы выбирается
+    один ресурс на шаг расчёта; обычные входы остаются обязательными.
+    При недостатке выбранного сырья выполняется пропорциональная часть шага.
+    Атрибут legacyProductionIds у production переносит старые ID сохранений.
+    Для рецептов без групп исходная механика бустов сохраняется.
+
     Rules:
       * inputBoost is NEVER a mandatory ProductionPoint input.
       * Missing inputBoost never causes MISSING_INPUTS.
@@ -24,7 +34,7 @@
 
 ProductionOptionalBoost = ProductionOptionalBoost or {}
 
-ProductionOptionalBoost.VERSION = "0.1.4.0"
+ProductionOptionalBoost.VERSION = "0.2.0.0"
 ProductionOptionalBoost.DEBUG = false
 ProductionOptionalBoost.EPSILON = 0.000001
 ProductionOptionalBoost.DATA_KEY = "optionalInputBoosts"
@@ -68,9 +78,9 @@ local function productionHasBoosts(production)
     return boosts ~= nil and #boosts > 0
 end
 
-local function productionPointHasActiveBoosts(productionPoint)
+local function productionPointHasActiveExtensions(productionPoint)
     for _, production in ipairs(productionPoint.activeProductions or {}) do
-        if productionHasBoosts(production) then
+        if productionHasBoosts(production) or production.taigaAlternativeGroups ~= nil then
             return true
         end
     end
@@ -79,7 +89,10 @@ local function productionPointHasActiveBoosts(productionPoint)
 end
 
 local function registerXMLPaths(schema, basePath)
-    local boostPath = basePath .. ".productions.production(?).inputs.inputBoost(?)"
+    local productionPath = basePath .. ".productions.production(?)"
+    schema:register(XMLValueType.STRING, productionPath .. ".inputs.input(?)#alternativeGroup", "Mandatory alternative input group (OR)")
+    schema:register(XMLValueType.STRING, productionPath .. "#legacyProductionIds", "Old production IDs accepted when loading a save")
+    local boostPath = productionPath .. ".inputs.inputBoost(?)"
     schema:register(XMLValueType.STRING, boostPath .. "#fillType", "Optional boost fillType", nil, true)
     schema:register(XMLValueType.FLOAT, boostPath .. "#amountPerCycle", "Optional boost amount consumed per boosted production cycle", 1)
     schema:register(XMLValueType.FLOAT, boostPath .. "#bonus", "Additive output bonus (0.10 = +10 percent)", 0)
@@ -212,6 +225,139 @@ local function loadBoosts(productionPoint, xmlFile, key)
     if totalBoostCount > 0 then
         debugLog("ProductionPoint '%s': loaded %d optional boost(s)", tostring(productionPoint:getName()), totalBoostCount)
     end
+end
+
+-- Сохраняет штатный список inputs для регистрации типов, складов и интерфейса.
+-- Группы являются метаданными, а не новыми типами сырья.
+local function loadAlternativeInputs(productionPoint, xmlFile, key)
+    local aliases = {}
+    local groupCount = 0
+
+    xmlFile:iterate(key .. ".productions.production", function(_, productionKey)
+        local id = xmlFile:getValue(productionKey .. "#id")
+        local production = id ~= nil and productionPoint.productionsIdToObj[id] or nil
+        if production == nil then return end
+
+        local byType, duplicate = {}, false
+        for _, input in ipairs(production.inputs or {}) do
+            if byType[input.type] ~= nil then duplicate = true end
+            byType[input.type] = input
+        end
+
+        local groups, byName, valid = {}, {}, true
+        xmlFile:iterate(productionKey .. ".inputs.input", function(_, inputKey)
+            local groupName = xmlFile:getValue(inputKey .. "#alternativeGroup")
+            if groupName == nil or string.isNilOrWhitespace(groupName) then return end
+            local typeName = xmlFile:getValue(inputKey .. "#fillType")
+            local fillType = typeName ~= nil and g_fillTypeManager:getFillTypeIndexByName(typeName) or nil
+            local input = fillType ~= nil and byType[fillType] or nil
+            if input == nil or input.amount <= 0 or duplicate then
+                valid = false
+                return
+            end
+            local group = byName[groupName]
+            if group == nil then
+                group = {name=groupName, inputs={}, index=#groups+1}
+                byName[groupName] = group
+                groups[#groups+1] = group
+            end
+            group.inputs[#group.inputs+1] = input
+        end)
+
+        for _, group in ipairs(groups) do
+            if #group.inputs < 2 then valid = false end
+        end
+
+        if not valid then
+            -- Ошибочная конфигурация не должна разрешать бесплатное производство.
+            Logging.xmlError(xmlFile, "%s Некорректная alternativeGroup в рецепте '%s'; применяется штатное И",
+                LOG_PREFIX, tostring(id))
+        elseif #groups > 0 then
+            production.taigaAlternativeGroups = groups
+            for _, group in ipairs(groups) do
+                for _, input in ipairs(group.inputs) do
+                    input.taigaAlternativeGroup = group
+                end
+            end
+            groupCount = groupCount + #groups
+        end
+
+        for _, oldId in ipairs(splitFillTypeNames(xmlFile:getValue(productionKey .. "#legacyProductionIds"))) do
+            if oldId ~= id then
+                if productionPoint.productionsIdToObj[oldId] ~= nil or aliases[oldId] ~= nil then
+                    Logging.xmlWarning(xmlFile, "%s Повторный legacyProductionIds '%s'; пропущен", LOG_PREFIX, oldId)
+                else
+                    aliases[oldId] = id
+                end
+            end
+        end
+    end)
+
+    if next(aliases) ~= nil then productionPoint.taigaLegacyProductionIds = aliases end
+    if groupCount > 0 then
+        Logging.info("%s Загружено групп альтернативного сырья: %d (%s)", LOG_PREFIX, groupCount,
+            tostring(productionPoint:getName()))
+    end
+end
+
+-- Выбирает один вход каждой группы по максимальному числу доступных циклов.
+-- При равенстве сохраняется порядок XML. Дробный последний шаг позволяет
+-- израсходовать остаток без отрицательного уровня и бесплатной продукции.
+-- Повтор одного fillType внутри рецепта с группами запрещён при загрузке.
+function ProductionOptionalBoost.planAlternativeInputs(productionPoint, production, requestedCycles)
+    local inputs = {}
+    local possibleCycles = math.max(requestedCycles, 0)
+    for _, input in ipairs(production.inputs) do
+        if input.taigaAlternativeGroup == nil then
+            inputs[#inputs+1] = input
+            if input.amount > 0 then
+                local level = math.max(productionPoint:getFillLevel(input.type) or 0, 0)
+                possibleCycles = math.min(possibleCycles, level / input.amount)
+            end
+        end
+    end
+
+    for _, group in ipairs(production.taigaAlternativeGroups) do
+        local chosen, bestCycles = nil, -1
+        for _, input in ipairs(group.inputs) do
+            local level = math.max(productionPoint:getFillLevel(input.type) or 0, 0)
+            local availableCycles = level / input.amount
+            if availableCycles > bestCycles then
+                chosen, bestCycles = input, availableCycles
+            end
+        end
+        if chosen == nil then return {}, 0 end
+        inputs[#inputs+1] = chosen
+        possibleCycles = math.min(possibleCycles, bestCycles)
+    end
+    return inputs, math.max(possibleCycles, 0)
+end
+
+-- Переносит активность старых рецептов только на время штатной загрузки.
+-- Склад и режимы распределения продукции загружает оригинальный метод.
+-- Старые ID не участвуют в сетевых индексах и не записываются при сохранении.
+function ProductionOptionalBoost.productionPointLoadFromXMLFile(productionPoint, superFunc, xmlFile, key)
+    local aliases = productionPoint.taigaLegacyProductionIds
+    if aliases == nil then return superFunc(productionPoint, xmlFile, key) end
+    local oldEnabled = {}
+    xmlFile:iterate(key .. ".production", function(_, productionKey)
+        local oldId = xmlFile:getValue(productionKey .. "#id")
+        local id = oldId ~= nil and aliases[oldId] or nil
+        if id ~= nil and xmlFile:getValue(productionKey .. "#isEnabled") then
+            oldEnabled[id] = true
+        end
+    end)
+    -- Скрываем неизвестные старые ID от штатного загрузчика через временные алиасы.
+    for oldId, id in pairs(aliases) do
+        productionPoint.productionsIdToObj[oldId] = productionPoint.productionsIdToObj[id]
+    end
+    local ok, result = pcall(superFunc, productionPoint, xmlFile, key)
+    for oldId in pairs(aliases) do productionPoint.productionsIdToObj[oldId] = nil end
+    if not ok then error(result) end
+    if result then
+        for id in pairs(oldEnabled) do productionPoint:setProductionState(id, true) end
+    end
+    return result
 end
 
 -- Reserve the mandatory internal-storage consumption of every active recipe for
@@ -377,13 +523,14 @@ function ProductionOptionalBoost.productionPointLoad(productionPoint, superFunc,
 
     if result then
         loadBoosts(productionPoint, xmlFile, key)
+        loadAlternativeInputs(productionPoint, xmlFile, key)
     end
 
     return result
 end
 
 function ProductionOptionalBoost.productionPointUpdateProduction(productionPoint, superFunc)
-    if not productionPointHasActiveBoosts(productionPoint) then
+    if not productionPointHasActiveExtensions(productionPoint) then
         return superFunc(productionPoint)
     end
 
@@ -407,28 +554,38 @@ function ProductionOptionalBoost.productionPointUpdateProduction(productionPoint
             local production = productionPoint.activeProductions[i]
             local cyclesTimescaled = production.cyclesPerMinute * minuteFactorTimescaledDt
             local cyclesNoTimescale = production.cyclesPerMinute * minuteFactorDt
-            local actualCycles = cyclesTimescaled / throughputDivisor
+            local scheduledCycles = cyclesTimescaled / throughputDivisor
+            local actualCycles = scheduledCycles
             local enoughInputResources = true
             local enoughOutputSpace = true
+            local selectedInputs = production.inputs
+            local hasAlternatives = production.taigaAlternativeGroups ~= nil
 
-            for x = 1, #production.inputs do
-                local input = production.inputs[x]
+            if hasAlternatives then
+                selectedInputs, actualCycles = ProductionOptionalBoost.planAlternativeInputs(
+                    productionPoint, production, scheduledCycles)
+                -- Состояние и списание используют один план, а не две независимые проверки.
+                enoughInputResources = scheduledCycles <= 0 or actualCycles > 0
+            end
+
+            for _, input in ipairs(selectedInputs) do
                 local fillLevel = productionPoint:getFillLevel(input.type)
                 productionPoint.inputFillLevels[input] = fillLevel
 
-                if productionPoint.isOwned and fillLevel < input.amount * cyclesNoTimescale then
+                -- Для обычных рецептов оставляем исходный порог проверки.
+                if not hasAlternatives and productionPoint.isOwned
+                    and fillLevel < input.amount * cyclesNoTimescale then
                     enoughInputResources = false
-
-                    if production.status ~= ProductionPoint.PROD_STATUS.MISSING_INPUTS then
-                        production.status = ProductionPoint.PROD_STATUS.MISSING_INPUTS
-                        productionPoint.owningPlaceable:productionStatusChanged(
-                            production,
-                            ProductionPoint.PROD_STATUS.MISSING_INPUTS
-                        )
-                        productionPoint:setProductionStatus(production.id, production.status)
-                    end
                     break
                 end
+            end
+
+            if productionPoint.isOwned and not enoughInputResources
+                and production.status ~= ProductionPoint.PROD_STATUS.MISSING_INPUTS then
+                production.status = ProductionPoint.PROD_STATUS.MISSING_INPUTS
+                productionPoint.owningPlaceable:productionStatusChanged(
+                    production, ProductionPoint.PROD_STATUS.MISSING_INPUTS)
+                productionPoint:setProductionStatus(production.id, production.status)
             end
 
             local boostUsage = {}
@@ -446,7 +603,8 @@ function ProductionOptionalBoost.productionPointUpdateProduction(productionPoint
                     -- this is exactly equal to producedAmount.
                     local baseActualAmount = output.amount * actualCycles
                     local bonusAmount = math.max(producedAmount - baseActualAmount, 0)
-                    local requiredCapacity = output.amount * cyclesTimescaled + bonusAmount
+                    local capacityCycles = hasAlternatives and actualCycles * throughputDivisor or cyclesTimescaled
+                    local requiredCapacity = output.amount * capacityCycles + bonusAmount
 
                     if not output.sellDirectly
                         and productionPoint.storage:getFreeCapacity(output.type) + ProductionOptionalBoost.EPSILON < requiredCapacity then
@@ -468,14 +626,12 @@ function ProductionOptionalBoost.productionPointUpdateProduction(productionPoint
             end
 
             if not productionPoint.isOwned or enoughInputResources and enoughOutputSpace then
-                for x = 1, #production.inputs do
-                    local input = production.inputs[x]
-
+                for _, input in ipairs(selectedInputs) do
                     if productionPoint.loadingStation == nil then
                         local fillLevel = productionPoint.inputFillLevels[input]
                         if fillLevel and fillLevel > 0 then
                             productionPoint.storage:setFillLevel(
-                                fillLevel - input.amount * actualCycles,
+                                math.max(fillLevel - input.amount * actualCycles, 0),
                                 input.type
                             )
                         end
@@ -524,7 +680,9 @@ function ProductionOptionalBoost.productionPointUpdateProduction(productionPoint
             -- the mandatory reserve during this update, irrespective of whether it
             -- actually ran. Later recipes may therefore use the released surplus.
             if productionPoint.loadingStation == nil then
-                releaseMandatoryReserve(mandatoryReserve, production, actualCycles)
+                -- Для OR резерв консервативно включает все альтернативы, чтобы бусты
+                -- других рецептов не забрали возможное обязательное сырьё заранее.
+                releaseMandatoryReserve(mandatoryReserve, production, scheduledCycles)
             end
         end
     end
@@ -596,7 +754,8 @@ function ProductionOptionalBoost.productionMenuPopulateCell(
 
     local production = frame.selectedProduction
     local productionPoint = frame.selectedProductionPoint
-    local boosts = getProductionBoosts(production)
+    local boosts = getProductionBoosts(production) or {}
+    local groups = production ~= nil and production.taigaAlternativeGroups or nil
 
     local isRecipeCell =
         list == frame.detailsList
@@ -604,8 +763,7 @@ function ProductionOptionalBoost.productionMenuPopulateCell(
         and cell.name == "recipeCell"
         and production ~= nil
         and productionPoint ~= nil
-        and boosts ~= nil
-        and #boosts > 0
+        and (#boosts > 0 or groups ~= nil)
 
     if not isRecipeCell then
         return superFunc(frame, list, section, index, cell)
@@ -646,6 +804,24 @@ function ProductionOptionalBoost.productionMenuPopulateCell(
     local inputElements = inputLayout ~= nil and inputLayout.elements or nil
 
     if inputElements ~= nil then
+        -- Каждая альтернатива остаётся отдельной строкой со своей иконкой.
+        -- Метка ИЛИ показывает, что одновременное наличие не требуется.
+        if groups ~= nil then
+            local orText = TaigaLocalization ~= nil and TaigaLocalization.get("production_input_or") or "OR"
+            for inputIndex, input in ipairs(production.inputs) do
+                local group = input.taigaAlternativeGroup
+                local item = inputElements[inputIndex]
+                if group ~= nil and item ~= nil then
+                    local nameElement = item:getDescendantByName("name")
+                    local fillType = g_fillTypeManager:getFillTypeByIndex(input.type)
+                    if nameElement ~= nil and fillType ~= nil then
+                        local groupText = #groups > 1 and (orText .. " " .. group.index) or orText
+                        nameElement:setText(string.format("x %s (%s)", tostring(fillType.title), groupText))
+                        shrinkRecipeText(nameElement, 0.90)
+                    end
+                end
+            end
+        end
         for boostIndex, boost in ipairs(boosts) do
             local boostItem = inputElements[baseInputCount + boostIndex]
 
@@ -747,6 +923,11 @@ function ProductionOptionalBoost.install()
     ProductionPoint.load = Utils.overwrittenFunction(
         ProductionPoint.load,
         ProductionOptionalBoost.productionPointLoad
+    )
+
+    ProductionPoint.loadFromXMLFile = Utils.overwrittenFunction(
+        ProductionPoint.loadFromXMLFile,
+        ProductionOptionalBoost.productionPointLoadFromXMLFile
     )
 
     ProductionPoint.updateProduction = Utils.overwrittenFunction(

@@ -459,10 +459,6 @@ Die folgende Anzahl von Setzlingen wird ebenfalls verkauft:"/>
             <text name="mushroom_product_forest" text="Gesalzene Waldpilze"/>
         <text name="mushroom_product_premium" text="Gesalzene Edelpilze"/>
         <text name="mushroom_product_saffron" text="Gesalzene Reizker"/>
-        <text name="mushroom_recipe_moss" text="Einlegen: Moss boletes"/>
-        <text name="mushroom_recipe_aspen" text="Einlegen: Aspen boletes"/>
-        <text name="mushroom_recipe_bay" text="Einlegen: Bay boletes"/>
-        <text name="mushroom_recipe_oak" text="Einlegen: Oak boletes"/>
-        <text name="mushroom_recipe_saffron" text="Einlegen: Saffron milk caps"/>
+            <text name="production_input_or" text="ODER"/>
     </texts>
 </l10n>

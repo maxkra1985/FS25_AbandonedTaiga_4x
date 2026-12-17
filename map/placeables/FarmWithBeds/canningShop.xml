@@ -119,9 +119,10 @@
 					<output fillType="strawberryJam" amount="70"/>
 				</outputs>
 			</production>
-		    <production id="salted_mushrooms_moss" name="$l10n_mushroom_recipe_moss" cyclesPerHour="2" costsPerActiveHour="4">
+		    <production id="salted_mushrooms_moss" name="$l10n_mushroom_product_forest" cyclesPerHour="2" costsPerActiveHour="4" legacyProductionIds="salted_mushrooms_aspen">
                 <inputs>
-                    <input fillType="MOSS_BOLETE" amount="10"/>
+                    <input fillType="MOSS_BOLETE" amount="10" alternativeGroup="mushrooms"/>
+                    <input fillType="ASPEN_BOLETE" amount="10" alternativeGroup="mushrooms"/>
                     <input fillType="salt" amount="1"/>
                     <input fillType="WATER" amount="3"/>
                 </inputs>
@@ -129,19 +130,10 @@
                     <output fillType="SALTED_FOREST_MUSHROOMS" amount="8"/>
                 </outputs>
             </production>
-            <production id="salted_mushrooms_aspen" name="$l10n_mushroom_recipe_aspen" cyclesPerHour="2" costsPerActiveHour="4">
+            <production id="salted_mushrooms_bay" name="$l10n_mushroom_product_premium" cyclesPerHour="2" costsPerActiveHour="4" legacyProductionIds="salted_mushrooms_oak">
                 <inputs>
-                    <input fillType="ASPEN_BOLETE" amount="10"/>
-                    <input fillType="salt" amount="1"/>
-                    <input fillType="WATER" amount="3"/>
-                </inputs>
-                <outputs>
-                    <output fillType="SALTED_FOREST_MUSHROOMS" amount="8"/>
-                </outputs>
-            </production>
-            <production id="salted_mushrooms_bay" name="$l10n_mushroom_recipe_bay" cyclesPerHour="2" costsPerActiveHour="4">
-                <inputs>
-                    <input fillType="BAY_BOLETE" amount="10"/>
+                    <input fillType="BAY_BOLETE" amount="10" alternativeGroup="mushrooms"/>
+                    <input fillType="OAK_BOLETE" amount="10" alternativeGroup="mushrooms"/>
                     <input fillType="salt" amount="1"/>
                     <input fillType="WATER" amount="3"/>
                 </inputs>
@@ -149,17 +141,7 @@
                     <output fillType="SALTED_PREMIUM_MUSHROOMS" amount="8"/>
                 </outputs>
             </production>
-            <production id="salted_mushrooms_oak" name="$l10n_mushroom_recipe_oak" cyclesPerHour="2" costsPerActiveHour="4">
-                <inputs>
-                    <input fillType="OAK_BOLETE" amount="10"/>
-                    <input fillType="salt" amount="1"/>
-                    <input fillType="WATER" amount="3"/>
-                </inputs>
-                <outputs>
-                    <output fillType="SALTED_PREMIUM_MUSHROOMS" amount="8"/>
-                </outputs>
-            </production>
-            <production id="salted_mushrooms_saffron" name="$l10n_mushroom_recipe_saffron" cyclesPerHour="2" costsPerActiveHour="4">
+            <production id="salted_mushrooms_saffron" name="$l10n_mushroom_product_saffron" cyclesPerHour="2" costsPerActiveHour="4">
                 <inputs>
                     <input fillType="SAFFRON_MILK_CAP" amount="10"/>
                     <input fillType="salt" amount="1"/>

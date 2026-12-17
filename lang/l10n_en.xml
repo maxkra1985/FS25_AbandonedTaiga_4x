@@ -460,10 +460,6 @@ The following number of saplings will also be sold:"/>
             <text name="mushroom_product_forest" text="Salted forest mushrooms"/>
         <text name="mushroom_product_premium" text="Premium salted mushrooms"/>
         <text name="mushroom_product_saffron" text="Salted saffron milk caps"/>
-        <text name="mushroom_recipe_moss" text="Salting: Моховики"/>
-        <text name="mushroom_recipe_aspen" text="Salting: Подосиновики"/>
-        <text name="mushroom_recipe_bay" text="Salting: Польские грибы"/>
-        <text name="mushroom_recipe_oak" text="Salting: Дубовики"/>
-        <text name="mushroom_recipe_saffron" text="Salting: Рыжики"/>
+            <text name="production_input_or" text="OR"/>
     </texts>
 </l10n>

@@ -459,11 +459,7 @@
             <text name="mushroom_product_forest" text="Грибы лесные солёные"/>
         <text name="mushroom_product_premium" text="Грибы солёные отборные"/>
         <text name="mushroom_product_saffron" text="Рыжики солёные"/>
-        <text name="mushroom_recipe_moss" text="Соление: 8"/>
-        <text name="mushroom_recipe_aspen" text="Соление: 8"/>
-        <text name="mushroom_recipe_bay" text="Соление: 8"/>
-        <text name="mushroom_recipe_oak" text="Соление: 8"/>
-        <text name="mushroom_recipe_saffron" text="Соление: 9"/>
+            <text name="production_input_or" text="ИЛИ"/>
     </texts>
 	<!-- ===================================================================================== -->
 	<elements>
