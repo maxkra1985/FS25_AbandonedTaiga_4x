@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpLines>
+    <category title="Строительство складов">
+        <page title="Большой склад">
+            <paragraph>
+                <title text="Дополнение"/>
+                <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
+            </paragraph>
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 17. Для строительства используются инструменты, древесина, длинные доски и кровельные материалы."/>
+            </paragraph>
+            <paragraph>
+                <title text="Характеристики"/>
+                <text text="Вместимость — 1 000 единиц хранения. Можно хранить паллеты и тюки."/>
+            </paragraph>
+        </page>
+        <page title="Логистический склад древесины">
+            <paragraph>
+                <title text="Дополнение"/>
+                <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
+            </paragraph>
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 6. Для строительства используются инструменты и древесина."/>
+            </paragraph>
+            <paragraph>
+                <title text="Назначение"/>
+                <text text="Принимает древесину и распределяет её по производствам. Размещённую на складе древесину нельзя забрать обратно."/>
+            </paragraph>
+            <paragraph>
+                <title text="Характеристики"/>
+                <text text="Входное хранилище древесины — 500 000 л, выходное — 1 000 000 л."/>
+            </paragraph>
+        </page>
+        <page title="Большой бетонный силос 12 × 50 м">
+            <paragraph>
+                <title text="Дополнение"/>
+                <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
+            </paragraph>
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 15. Для возведения требуются инструменты, строительный металл, доски, длинные доски и цемент."/>
+            </paragraph>
+            <paragraph>
+                <title text="Назначение"/>
+                <text text="Используется для приготовления силоса."/>
+            </paragraph>
+        </page>
+        <page title="Деревянный элеватор — хранение">
+            <paragraph>
+                <title text="Дополнение"/>
+                <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
+            </paragraph>
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 31. Подробности производства описаны в разделе строительства производств."/>
+            </paragraph>
+            <paragraph>
+                <title text="Назначение"/>
+                <text text="Хранит зерновые и масличные культуры, убираемые зерноуборочным комбайном. Оборудован зерноочистительной линией и системой выдачи семян."/>
+            </paragraph>
+        </page>
+    </category>
+</helpLines>

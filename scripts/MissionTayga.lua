@@ -294,6 +294,11 @@ function MissionTayga.new(baseDirectory, customMt)
     end
     TaigaWildlifePaths.install(baseDirectory)
 
+    -- Справочник карты загружается один раз после штатного менеджера справки.
+    if MapHelpSystem == nil then
+        source(Utils.getFilename("scripts/MapHelpSystem.lua", baseDirectory))
+    end
+
     MissionTayga.loadLoggingContractorModules(baseDirectory)
     MissionTayga.installLicensePlateHooks()
 
@@ -439,6 +444,9 @@ function MissionTayga:onStartMission()
     else
         Logging.warning("MissionTayga: g_treePlantManager не найден")
     end
+
+    -- HelpLineManager уже загружен штатным Mission00; GUI прочитает категории при открытии.
+    MapHelpSystem.load(self, "help/mapHelp.xml")
 
     MissionTayga:superClass().onStartMission(self)
     self.taigaMushrooms = MushroomManager.new(self)

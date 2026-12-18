@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpLines>
+    <category title="Строительство загонов для животных">
+        <page title="Таёжный коровник">
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 16. Реконструкция начинается с демонтажа старых конструкций."/>
+            </paragraph>
+            <paragraph>
+                <title text="Характеристики"/>
+                <text text="До 300 животных. Вместимость кормов — 350 000 л. Вода подаётся автоматически; предусмотрен склад тюков."/>
+            </paragraph>
+        </page>
+        <page title="Ограждение коровника">
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 11. Для строительства предусмотрены поставки инструментов и древесины."/>
+            </paragraph>
+        </page>
+        <page title="Курятник с открытым загоном">
+            <paragraph>
+                <title text="Дополнение"/>
+                <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
+            </paragraph>
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 18. Требуются инструменты, древесина, доски, длинные доски и гвозди."/>
+            </paragraph>
+            <paragraph>
+                <title text="Характеристики"/>
+                <text text="До 1 000 кур; вместимость корма — 35 000 л."/>
+            </paragraph>
+        </page>
+        <page title="Овчарня с насосом и накопителем воды">
+            <paragraph>
+                <title text="Дополнение"/>
+                <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
+            </paragraph>
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 11. Для строительства требуются инструменты и строительные материалы."/>
+            </paragraph>
+            <paragraph>
+                <title text="Характеристики"/>
+                <text text="До 250 овец; вместимость кормов — 60 000 л. Автоматическая подача воды."/>
+            </paragraph>
+        </page>
+    </category>
+</helpLines>

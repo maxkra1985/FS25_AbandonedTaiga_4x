@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Порядок файлов определяет порядок разделов в справочнике карты. -->
+<mapHelp>
+    <section filename="help/general.xml"/>
+    <section filename="help/productions.xml"/>
+    <section filename="help/animals.xml"/>
+    <section filename="help/tools.xml"/>
+    <section filename="help/storages.xml"/>
+</mapHelp>

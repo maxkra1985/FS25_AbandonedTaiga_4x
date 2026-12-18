@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<helpLines>
+    <category title="Строительство инструментов">
+        <page title="Ремонтная мастерская">
+            <paragraph>
+                <title text="Дополнение"/>
+                <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
+            </paragraph>
+            <paragraph>
+                <title text="Строительство"/>
+                <text text="Рабочих этапов: 8. Требуются инструменты, цемент, строительный металл, древесина, доски, длинные доски, гвозди, кровельные материалы и металл."/>
+            </paragraph>
+            <paragraph>
+                <title text="Назначение"/>
+                <text text="После завершения работ мастерская служит для обслуживания техники."/>
+            </paragraph>
+        </page>
+    </category>
+</helpLines>
