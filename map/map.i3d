@@ -26,9 +26,6 @@
     <File fileId="768" filename="Objects/RailRoads/textures_map/railTracksLOD_diffuse.dds"/>
     <File fileId="766" filename="Objects/RailRoads/textures_map/road_diffuse.dds"/>
     <File fileId="767" filename="Objects/RailRoads/textures_map/road_normal.dds"/>
-    <File fileId="878" filename="Objects/RoadDecals/textures/groundStain01_diffuse.png"/>
-    <File fileId="876" filename="Objects/RoadDecals/textures/groundStain02_diffuse.png"/>
-    <File fileId="879" filename="Objects/RoadDecals/textures/groundStain03_diffuse.png"/>
     <File fileId="896" filename="Objects/observationTower/textures_map/observationTowerLOD_diffuse.dds"/>
     <File fileId="894" filename="Objects/observationTower/textures_map/observationTower_specular.dds"/>
     <File fileId="892" filename="Objects/observationTower/textures_map/universalSilo_diffuse.dds"/>
@@ -70,7 +67,7 @@
     <File fileId="245" filename="data/concreteShattered01_weight.png"/>
     <File fileId="250" filename="data/concreteShattered02_weight.png"/>
     <File fileId="2" filename="data/dem.png"/>
-    <File fileId="652" filename="data/densityMap_fruits.png"/>
+    <File fileId="652" filename="data/densityMap_fruits_expanded.gdm"/>
     <File fileId="626" filename="data/densityMap_ground.png"/>
     <File fileId="651" filename="data/densityMap_groundFoliage.png"/>
     <File fileId="647" filename="data/densityMap_height.gdm"/>
@@ -789,10 +786,6 @@
     <File fileId="855" filename="$data/maps/mapEU/textures/props/logStores_diffuse.png"/>
     <File fileId="856" filename="$data/maps/mapEU/textures/props/logStores_normal.png"/>
     <File fileId="857" filename="$data/maps/mapEU/textures/props/logStores_specular.png"/>
-    <File fileId="870" filename="$data/maps/mapEU/textures/props/puddles/largePuddle_diffuse.png"/>
-    <File fileId="874" filename="$data/maps/mapEU/textures/props/puddles/largePuddle_mask.png"/>
-    <File fileId="871" filename="$data/maps/mapEU/textures/props/puddles/largePuddle_normal.png"/>
-    <File fileId="872" filename="$data/maps/mapEU/textures/props/puddles/largePuddle_specular.png"/>
     <File fileId="862" filename="$data/maps/mapEU/textures/props/residentialLight01.i3d"/>
     <File fileId="1142" filename="$data/maps/mapEU/textures/props/sawHorse_diffuse.png"/>
     <File fileId="1143" filename="$data/maps/mapEU/textures/props/sawHorse_normal.png"/>
@@ -817,7 +810,6 @@
     <File fileId="924" filename="$data/maps/mapEU/textures/props/woodenTable_normal.dds"/>
     <File fileId="925" filename="$data/maps/mapEU/textures/props/woodenTable_specular.dds"/>
     <File fileId="944" filename="$data/maps/mapEU/textures/props/workBench01.i3d"/>
-    <File fileId="875" filename="$data/maps/mapEU/textures/shared/puddles/ripples_mask.png"/>
     <File fileId="1273" filename="$data/maps/mapUS/textures/buildings/bridgeRiverShort/bridgeRiverShort_diffuse.dds"/>
     <File fileId="1274" filename="$data/maps/mapUS/textures/buildings/bridgeRiverShort/bridgeRiverShort_normal.dds"/>
     <File fileId="1275" filename="$data/maps/mapUS/textures/buildings/bridgeRiverShort/bridgeRiverShort_specular.dds"/>
@@ -1285,11 +1277,6 @@
     <File fileId="716" filename="$data/maps/textures/shared/dirtGeneric_normal.png"/>
     <File fileId="717" filename="$data/maps/textures/shared/dirtGeneric_specular.png"/>
     <File fileId="780" filename="$data/maps/textures/shared/doorsSET_diffuse.png"/>
-    <File fileId="890" filename="$data/maps/textures/shared/farmGravelDecals_alpha.png"/>
-    <File fileId="887" filename="$data/maps/textures/shared/farmGravelDecals_diffuse.png"/>
-    <File fileId="891" filename="$data/maps/textures/shared/farmGravelDecals_height.png"/>
-    <File fileId="888" filename="$data/maps/textures/shared/farmGravelDecals_normal.png"/>
-    <File fileId="889" filename="$data/maps/textures/shared/farmGravelDecals_specular.png"/>
     <File fileId="1324" filename="$data/maps/textures/shared/mapLeaksFR_diffuse.png"/>
     <File fileId="1334" filename="$data/maps/textures/shared/mapLeaks_diffuse.png"/>
     <File fileId="993" filename="$data/maps/textures/shared/props/boardStack02/boardStack02Board.i3d"/>
@@ -1325,11 +1312,6 @@
     <File fileId="790" filename="$data/maps/textures/shared/snow_diffuse.png"/>
     <File fileId="791" filename="$data/maps/textures/shared/snow_normal.png"/>
     <File fileId="719" filename="$data/maps/textures/shared/snow_specular.png"/>
-    <File fileId="885" filename="$data/maps/textures/shared/tireTracksDecals_alpha.png"/>
-    <File fileId="880" filename="$data/maps/textures/shared/tireTracksDecals_diffuse.png"/>
-    <File fileId="886" filename="$data/maps/textures/shared/tireTracksDecals_height.png"/>
-    <File fileId="881" filename="$data/maps/textures/shared/tireTracksDecals_normal.png"/>
-    <File fileId="882" filename="$data/maps/textures/shared/tireTracksDecals_specular.png"/>
     <File fileId="968" filename="$data/maps/textures/shared/water_normal.png"/>
     <File fileId="837" filename="$data/maps/textures/shared/woodChipsDecal_Height.png"/>
     <File fileId="834" filename="$data/maps/textures/shared/woodChipsDecal_diffuse.dds"/>
@@ -2373,17 +2355,6 @@
       <Glossmap fileId="1254"/>
       <CustomParameter name="directions" value="0.002 -0.001 0.002 -0.002"/>
     </Material>
-    <Material name="farmGravelDecals_mat" materialId="130" customShaderId="883" customShaderVariation="alphaNoise_customParallax_alphaMap">
-      <Texture fileId="887"/>
-      <Normalmap fileId="888"/>
-      <Glossmap fileId="889"/>
-      <Custommap name="mBlendedDiffuse" fileId="356"/>
-      <Custommap name="alphaMap" fileId="890"/>
-      <Custommap name="mParallaxMap" fileId="891"/>
-      <CustomParameter name="colorTint" value="0 0 0.02"/>
-      <CustomParameter name="alphaShift" value="0.99"/>
-      <CustomParameter name="contrastLuminiosity" value="-0.5 -0.23"/>
-    </Material>
     <Material name="farmHouseBed_mat" materialId="131">
       <Texture fileId="1065"/>
       <Normalmap fileId="1066" bumpDepth="0"/>
@@ -2605,21 +2576,6 @@
     </Material>
     <Material name="groundDetailHeight_mat" materialId="173" diffuseColor="0 0 0 0" customShaderId="649">
       <Custommap name="heightNoiseMap" fileId="650"/>
-    </Material>
-    <Material name="groundStain01_mat" materialId="174" alphaBlending="true" customShaderId="786">
-      <Texture fileId="878"/>
-      <Normalmap fileId="680"/>
-      <Glossmap fileId="877"/>
-    </Material>
-    <Material name="groundStain02_mat" materialId="175" alphaBlending="true" customShaderId="786">
-      <Texture fileId="876"/>
-      <Normalmap fileId="680"/>
-      <Glossmap fileId="877"/>
-    </Material>
-    <Material name="groundStain03_mat" materialId="176" alphaBlending="true" customShaderId="786">
-      <Texture fileId="879"/>
-      <Normalmap fileId="680"/>
-      <Glossmap fileId="877"/>
     </Material>
     <Material name="handSaw_mat" materialId="177" customShaderId="718">
       <Texture fileId="1136"/>
@@ -3834,16 +3790,6 @@
       <Custommap name="detailDiffuse" fileId="848"/>
       <CustomParameter name="scratches_dirt_snow_wetness" value="0.36 0.15 0 0"/>
     </Material>
-    <Material name="smallPuddle_mat" materialId="368" customShaderId="873">
-      <Texture fileId="870"/>
-      <Normalmap fileId="871"/>
-      <Glossmap fileId="872"/>
-      <Custommap name="mHeightMask" fileId="874"/>
-      <Custommap name="mRippleMask" fileId="875"/>
-      <CustomParameter name="waterColor" value="0.274 0.251 0.278"/>
-      <CustomParameter name="waterOpacity" value="0.4"/>
-      <CustomParameter name="rippleUVCoords" value="3.5 1"/>
-    </Material>
     <Material name="snow_mat" materialId="369" customShaderId="792">
       <Texture fileId="790"/>
       <Normalmap fileId="791" bumpDepth="0.5"/>
@@ -4012,17 +3958,6 @@
       <Glossmap fileId="759"/>
     </Material>
     <Material name="tipCol_mat" materialId="405" diffuseColor="0.8 0.8 0 1" specularColor="0.501961 1 0">
-    </Material>
-    <Material name="tireTracksDecals_mat" materialId="406" customShaderId="883" customShaderVariation="alphaNoise_customParallax_alphaMap">
-      <Texture fileId="880"/>
-      <Normalmap fileId="881"/>
-      <Glossmap fileId="882"/>
-      <Custommap name="mBlendedDiffuse" fileId="356"/>
-      <Custommap name="alphaMap" fileId="885"/>
-      <Custommap name="mParallaxMap" fileId="886"/>
-      <CustomParameter name="colorTint" value="-0.02 -0.02 -0.02"/>
-      <CustomParameter name="alphaShift" value="0.5"/>
-      <CustomParameter name="contrastLuminiosity" value="1 0.125"/>
     </Material>
     <Material name="toolBox_mat" materialId="407">
       <Texture fileId="1104"/>
@@ -4748,7 +4683,7 @@
   <Scene>
     <Light name="sun" translation="0 500 0" rotation="-39.5664 39.1063 0" objectMask="0x83ff0000" nodeId="1580" type="directional" color="1 1 1" emitDiffuse="true" emitSpecular="true" castShadowMap="true" depthMapBias="0.001" depthMapSlopeScaleBias="2" depthMapSlopeClamp="0.001" depthMapResolution="2048" shadowFarDistance="1000" shadowExtrusionDistance="200" softShadowsLightSize="0.5" softShadowsLightDistance="15" softShadowsDepthBiasFactor="1" softShadowsMaxPenumbraSize="0.5" numShadowMapSplits="5" shadowMapSplitDistancesParameter="0.9" lastShadowMapSplitBboxMin="-2048,-128,-2048" lastShadowMapSplitBboxMax="2048,148,2048" range="10000" scattering="true"/>
     <Shape name="plane" scale="8180 1 8180" shapeId="1" visibility="false" nodeId="1581" castsShadows="false" receiveShadows="false" distanceBlending="false" terrainDecal="true" materialIds="456"/>
-    <Camera name="persp" translation="-186.215 394.355 -393.647" rotation="124.137 -613.188 -180" visibility="false" nodeId="1582" fov="60" nearClip="0.01" farClip="6000" orthographicHeight="1500"/>
+    <Camera name="persp" translation="1169.72 594.885 1543.59" rotation="137.888 -558.757 -180" visibility="false" nodeId="1582" fov="60" nearClip="0.01" farClip="6000" orthographicHeight="1500"/>
     <TerrainTransformGroup name="terrain" static="true" collisionFilterGroup="0x100" collisionFilterMask="0xfffff9c3" nodeId="1584" heightMapId="2" patchSize="65" maxLODDistance="750" heightScale="255" unitsPerPixel="1" lodBlendStart="200" lodBlendEnd="300" lodTextureSize="4096" lodBlendStartDynamic="50" lodBlendEndDynamic="65" detailLodBlendDelta="5" materialId="398" castShadowMap="true" occNumLODs="1" occMaxLODDistance="300" occPatchSize="65" occLevel="2" occDistanceWeight="1" occMaxAdjacentFaces="10">
       <OccluderLods>
         <OccluderLod occLodLevel="0" occFaceCount="100" occMaxHausdorffDistance="7" occMaxHausdorffDistanceExtra="9" occMinHorizontalDistance="1" />
@@ -5238,7 +5173,7 @@
           <FoliageMultiLayer densityMapId="651" numChannels="4" numTypeIndexChannels="0">
             <FoliageType name="decoBush" foliageXmlId="593"/>
           </FoliageMultiLayer>
-          <FoliageMultiLayer densityMapId="652" numChannels="10" numTypeIndexChannels="5" compressionChannels="5">
+          <FoliageMultiLayer densityMapId="652" numChannels="13" numTypeIndexChannels="8" compressionChannels="8">
             <FoliageType name="decoFoliage" foliageXmlId="594"/>
             <FoliageType name="decoBushUS" foliageXmlId="595"/>
             <FoliageType name="meadow" foliageXmlId="596"/>
@@ -11073,42 +11008,6 @@
           <Shape name="stopCrossing" translation="30 0 0" rotation="-180 -1.86693e-05 -180" shapeId="264" clipDistance="20" nodeId="7309" castsShadows="false" receiveShadows="false" materialIds="327"/>
           <Shape name="stopCrossing" translation="-50 0 0" rotation="180 -1.86693e-05 180" shapeId="264" clipDistance="20" nodeId="7310" castsShadows="false" receiveShadows="false" materialIds="327"/>
         </TransformGroup>
-      </TransformGroup>
-      <TransformGroup name="FieldsBordersX" visibility="false" nodeId="7311">
-        <Shape name="cube_0" scale="0.2 1 2240" shapeId="140" nodeId="7312" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+1" translation="224 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7313" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+2" translation="448 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7314" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+3" translation="672 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7315" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+4" translation="896 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7316" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+5" translation="1120 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7317" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+1" translation="-224 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7318" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-2" translation="-448 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7319" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-3" translation="-672 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7320" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-4" translation="-896 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7321" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-5" translation="-1120 0 0" scale="0.2 1 2240" shapeId="140" nodeId="7322" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-4" translation="-896 5 0" scale="0.2 1 2240" shapeId="140" nodeId="7323" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-      </TransformGroup>
-      <TransformGroup name="FieldsBordersZ" visibility="false" nodeId="7324">
-        <Shape name="cube_-5" translation="0 0 -1120" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7325" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+1" translation="0 0 224" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7326" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+2" translation="0 0 448" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7327" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+3" translation="0 0 672" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7328" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+4" translation="0 0 896" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7329" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+5" translation="0 0 1120" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7330" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-1" translation="0 0 -224" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7331" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-2" translation="0 0 -448" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7332" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-3" translation="0 0 -672" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7333" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-4" translation="0 0 -896" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7334" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_0" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7335" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-5" translation="0 -21 -1120" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7336" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-5" translation="0 -18 -1120" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7337" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-5" translation="0 -15 -1120" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7338" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-2" translation="0 5 -448" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7339" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_-1" translation="0 5 -224" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7340" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_0" translation="0 5 0" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7341" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+4.1" translation="0 0 941" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7342" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+4.2" translation="0 0 986" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7343" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
-        <Shape name="cube_+4.3" translation="0 0 1031" rotation="-0 90 0" scale="0.2 1 2240" shapeId="140" nodeId="7344" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="455"/>
       </TransformGroup>
       <TransformGroup name="mapBoundariesTrees" translation="-4.04159 -3.98139 3.22244" nodeId="7345">
         <ReferenceNode name="betulaErmanii_stage04" translation="589.742 -18.4462 -2017.72" rotation="0 -40.7 0" referenceId="908" nodeId="7363"/>
@@ -277655,77 +277554,6 @@
       </Shape>
       <Shape name="cube" translation="-4.50403 0 -4.55273" shapeId="140" visibility="false" clipDistance="1000" nodeId="554023" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="480"/>
       <Shape name="cube" translation="4.50035 0 -4.55274" shapeId="140" visibility="false" clipDistance="1000" nodeId="554024" castsShadows="false" receiveShadows="false" distanceBlending="false" materialIds="480"/>
-    </TransformGroup>
-    <TransformGroup name="trees" visibility="false" nodeId="554025">
-      <TransformGroup name="TreeTemplates" nodeId="554026">
-        <TransformGroup name="DenseForest" nodeId="554027">
-          <ReferenceNode name="deadwood" translation="1233.16 45.5089 1225.9" rotation="180 -13 180" referenceId="921" nodeId="554028"/>
-          <ReferenceNode name="lodgepolePine_stage03Var2" translation="1210.1 44.9387 1288.07" rotation="0 -53 0" referenceId="1199" nodeId="554034"/>
-          <ReferenceNode name="lodgepolePine_stage03Var2" translation="1183.76 46.3228 1224.25" rotation="0 -81 0" referenceId="1199" nodeId="554040"/>
-          <ReferenceNode name="lodgepolePine_stage03Var2" translation="1297.91 45.4565 1171.29" rotation="180 70 -180" referenceId="1199" nodeId="554046"/>
-          <ReferenceNode name="lodgepolePine_stage03" translation="1291.46 43.8412 1271.81" rotation="-180 -74 -180" referenceId="1200" nodeId="554052"/>
-          <ReferenceNode name="lodgepolePine_stage03" translation="1251 44.6516 1262.77" rotation="0 -36 0" referenceId="1200" nodeId="554058"/>
-          <ReferenceNode name="lodgepolePine_stage03" translation="1241.81 46.2376 1173.93" rotation="0 17 0" referenceId="1200" nodeId="554064"/>
-          <ReferenceNode name="lodgepolePine_stage03" translation="1289.15 44.8869 1212.49" rotation="-180 52 180" referenceId="1200" nodeId="554070"/>
-          <ReferenceNode name="oak_stage05" translation="1172.05 47.5437 1166.67" rotation="0 -67 0" referenceId="920" nodeId="554076"/>
-          <ReferenceNode name="treePineRavaged_big" translation="1235.13 43.9919 1321.39" rotation="180 -8 180" referenceId="1203" nodeId="554082"/>
-          <ReferenceNode name="aspen_stage06_var02" translation="1211.8 46.3407 1195.08" rotation="-180 4 180" referenceId="1204" nodeId="554086"/>
-          <ReferenceNode name="aspen_stage06_var02" translation="1151.64 45.8315 1294.53" rotation="180 -25 180" referenceId="1204" nodeId="554090"/>
-          <ReferenceNode name="betulaErmanii_stage04" translation="1329.08 42.1915 1330.09" rotation="180 -35 180" referenceId="908" nodeId="554094"/>
-          <ReferenceNode name="beech_stage06_var02" translation="1326.03 43.9074 1235.92" rotation="180 12 -180" referenceId="1205" nodeId="554101"/>
-          <ReferenceNode name="beech_stage06_var02" translation="1320.91 45.6887 1140.51" rotation="-180 54 180" referenceId="1205" nodeId="554105"/>
-          <TransformGroup name="spruceVar01_stage02" translation="1186.77 45.5593 1250.24" rotation="180 65 -180" lodDistance="0 120" clipDistance="1000" nodeId="554109">
-            <Shape name="LOD0" shapeId="499" static="true" collisionFilterGroup="0x830" collisionFilterMask="0xfe3ffb83" angularDamping="0.15" rollingFriction="0.27" density="0.47" nodeId="554110" castsShadows="true" receiveShadows="true" splitType="1" splitUvs="0 0 1 0.064 1.8" materialIds="385">
-              <Shape name="LOD0Attachments" shapeId="500" nodeId="554111" castsShadows="true" receiveShadows="true" materialIds="384"/>
-            </Shape>
-            <Shape name="LOD1" shapeId="501" nodeId="554112" castsShadows="true" receiveShadows="true" materialIds="380"/>
-          </TransformGroup>
-          <TransformGroup name="spruceVar01_stage02" translation="1140.24 46.6612 1251.21" rotation="180 80 -180" lodDistance="0 120" clipDistance="1000" nodeId="554113">
-            <Shape name="LOD0" shapeId="499" static="true" collisionFilterGroup="0x830" collisionFilterMask="0xfe3ffb83" angularDamping="0.15" rollingFriction="0.27" density="0.47" nodeId="554114" castsShadows="true" receiveShadows="true" splitType="1" splitUvs="0 0 1 0.064 1.8" materialIds="385">
-              <Shape name="LOD0Attachments" shapeId="500" nodeId="554115" castsShadows="true" receiveShadows="true" materialIds="384"/>
-            </Shape>
-            <Shape name="LOD1" shapeId="501" nodeId="554116" castsShadows="true" receiveShadows="true" materialIds="380"/>
-          </TransformGroup>
-          <TransformGroup name="spruceVar01_stage02" translation="1273.52 45.5373 1187.67" rotation="0 -17 0" lodDistance="0 120" clipDistance="1000" nodeId="554117">
-            <Shape name="LOD0" shapeId="499" static="true" collisionFilterGroup="0x830" collisionFilterMask="0xfe3ffb83" angularDamping="0.15" rollingFriction="0.27" density="0.47" nodeId="554118" castsShadows="true" receiveShadows="true" splitType="1" splitUvs="0 0 1 0.064 1.8" materialIds="385">
-              <Shape name="LOD0Attachments" shapeId="500" nodeId="554119" castsShadows="true" receiveShadows="true" materialIds="384"/>
-            </Shape>
-            <Shape name="LOD1" shapeId="501" nodeId="554120" castsShadows="true" receiveShadows="true" materialIds="380"/>
-          </TransformGroup>
-          <TransformGroup name="spruceVar01_stage03" translation="1255.71 45.0883 1230.61" rotation="0 -13 0" lodDistance="0 160" clipDistance="1000" nodeId="554121">
-            <Shape name="LOD0" shapeId="265" static="true" collisionFilterGroup="0x830" collisionFilterMask="0xfe3ffb83" angularDamping="0.15" rollingFriction="0.27" density="0.47" nodeId="554122" castsShadows="true" receiveShadows="true" splitType="1" splitUvs="0 0 1 0.064 1.3" materialIds="385">
-              <Shape name="LOD0Attachments" shapeId="266" nodeId="554123" castsShadows="true" receiveShadows="true" materialIds="384"/>
-            </Shape>
-            <Shape name="LOD1" shapeId="267" nodeId="554124" castsShadows="true" receiveShadows="true" materialIds="382"/>
-          </TransformGroup>
-          <TransformGroup name="spruceVar01_stage03" translation="1165.75 45.1984 1323.4" rotation="0 -61 0" lodDistance="0 160" clipDistance="1000" nodeId="554125">
-            <Shape name="LOD0" shapeId="265" static="true" collisionFilterGroup="0x830" collisionFilterMask="0xfe3ffb83" angularDamping="0.15" rollingFriction="0.27" density="0.47" nodeId="554126" castsShadows="true" receiveShadows="true" splitType="1" splitUvs="0 0 1 0.064 1.3" materialIds="385">
-              <Shape name="LOD0Attachments" shapeId="266" nodeId="554127" castsShadows="true" receiveShadows="true" materialIds="384"/>
-            </Shape>
-            <Shape name="LOD1" shapeId="267" nodeId="554128" castsShadows="true" receiveShadows="true" materialIds="382"/>
-          </TransformGroup>
-          <TransformGroup name="spruceVar01_stage03" translation="1125.17 46.0078 1316.22" rotation="0 37 0" lodDistance="0 160" clipDistance="1000" nodeId="554129">
-            <Shape name="LOD0" shapeId="265" static="true" collisionFilterGroup="0x830" collisionFilterMask="0xfe3ffb83" angularDamping="0.15" rollingFriction="0.27" density="0.47" nodeId="554130" castsShadows="true" receiveShadows="true" splitType="1" splitUvs="0 0 1 0.064 1.3" materialIds="385">
-              <Shape name="LOD0Attachments" shapeId="266" nodeId="554131" castsShadows="true" receiveShadows="true" materialIds="384"/>
-            </Shape>
-            <Shape name="LOD1" shapeId="267" nodeId="554132" castsShadows="true" receiveShadows="true" materialIds="382"/>
-          </TransformGroup>
-          <TransformGroup name="spruceVar01_stage03" translation="1134.76 47.9365 1182.13" rotation="0 -43 0" lodDistance="0 160" clipDistance="1000" nodeId="554133">
-            <Shape name="LOD0" shapeId="265" static="true" collisionFilterGroup="0x830" collisionFilterMask="0xfe3ffb83" angularDamping="0.15" rollingFriction="0.27" density="0.47" nodeId="554134" castsShadows="true" receiveShadows="true" splitType="1" splitUvs="0 0 1 0.064 1.3" materialIds="385">
-              <Shape name="LOD0Attachments" shapeId="266" nodeId="554135" castsShadows="true" receiveShadows="true" materialIds="384"/>
-            </Shape>
-            <Shape name="LOD1" shapeId="267" nodeId="554136" castsShadows="true" receiveShadows="true" materialIds="382"/>
-          </TransformGroup>
-          <TransformGroup name="spruceVar01_stage03" translation="1146.88 48.5093 1131.49" rotation="0 -3 0" lodDistance="0 160" clipDistance="1000" nodeId="554137">
-            <Shape name="LOD0" shapeId="265" static="true" collisionFilterGroup="0x830" collisionFilterMask="0xfe3ffb83" angularDamping="0.15" rollingFriction="0.27" density="0.47" nodeId="554138" castsShadows="true" receiveShadows="true" splitType="1" splitUvs="0 0 1 0.064 1.3" materialIds="385">
-              <Shape name="LOD0Attachments" shapeId="266" nodeId="554139" castsShadows="true" receiveShadows="true" materialIds="384"/>
-            </Shape>
-            <Shape name="LOD1" shapeId="267" nodeId="554140" castsShadows="true" receiveShadows="true" materialIds="382"/>
-          </TransformGroup>
-        </TransformGroup>
-        <TransformGroup name="Forest" nodeId="554141"/>
-        <TransformGroup name="LowDensity" nodeId="554142"/>
-      </TransformGroup>
     </TransformGroup>
     <Shape name="gardenSwing" translation="-1030 -50 1013" rotation="0 90 0" scale="1 3 2" shapeId="1030" visibility="false" static="true" collisionFilterGroup="0x10004" collisionFilterMask="0xfe3ffb83" clipDistance="300" nodeId="554143" castsShadows="true" receiveShadows="true" nonRenderable="true" materialIds="213">
       <TransformGroup name="cameras" translation="0 0.0111508 0" scale="1 0.333333 0.5" nodeId="554144">
