@@ -233,9 +233,19 @@ function MushroomManager:isTreeCandidate(tree,x,z,fx,fz)
     return dx*fx+dz*fz>=-reach and math.abs(dx*fz-dz*fx)<=self.halfWidth+reach
 end
 
+-- Проверяем конечную точку гриба по горизонтали для всех игроков, включая тех, кто без корзинки.
+local MIN_SPAWN_DISTANCE = 10
+local function isSpawnFarEnough(px,pz,positions)
+    for _,pos in ipairs(positions) do
+        local dx,dz=px-pos.x,pz-pos.z
+        if dx*dx+dz*dz<MIN_SPAWN_DISTANCE*MIN_SPAWN_DISTANCE then return false end
+    end
+    return true
+end
+
 -- Выбирает вид случайно, затем случайное подходящее дерево и точку около него.
 -- Исчерпанные виды исключаются только на текущую попытку.
-function MushroomManager:spawnOne(trees,x,z,fx,fz)
+function MushroomManager:spawnOne(trees,x,z,fx,fz,positions)
     local kinds={1,2,3,4,5}
     while #kinds>0 do
         local speciesIndex=table.remove(kinds,math.random(#kinds))
@@ -263,6 +273,7 @@ function MushroomManager:spawnOne(trees,x,z,fx,fz)
                     local dx,dz=px-x,pz-z
                     if dx*fx+dz*fz>0.1 and math.abs(dx*fz-dz*fx)<=self.halfWidth
                         and dx*dx+dz*dz<=self.radius*self.radius
+                        and isSpawnFarEnough(px,pz,positions)
                         and #self:nearby(px,pz,0.25)==0 then
                         local py=getTerrainHeightAtWorldPos(self.mission.terrainRootNode,px,0,pz)
                         if MushroomTreeScanner.isSpawnClear(px,py,pz,modelRadius) then
@@ -300,8 +311,17 @@ function MushroomManager:generate(player)
             bySpecies[tree.kind]=(bySpecies[tree.kind] or 0)+1
         end
     end
+    local positions={{x=x,z=z}}
+    local system=self.mission.playerSystem
+    for i=1,system:getPlayerCount() do
+        local other=system:getPlayerByIndex(i)
+        if other~=nil and other~=player then
+            local ox,_,oz=other:getGraphicalPosition()
+            positions[#positions+1]={x=ox,z=oz}
+        end
+    end
     for _=1,missing do
-        if not self:spawnOne(trees,x,z,fx,fz) then break end
+        if not self:spawnOne(trees,x,z,fx,fz,positions) then break end
         created=created+1
     end
     local measured,unmeasurable=0,0
