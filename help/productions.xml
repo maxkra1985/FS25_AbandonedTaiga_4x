@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <helpLines>
     <category title="Строительство производств">
-        <page title="Малая лесопилка">
+        <page title="Малая лесопилка" iconSliceId="taigaHelp.smallSawmill">
             <paragraph>
                 <title text="Строительство"/>
                 <text text="Рабочих этапов: 10. Для строительства используются инструменты и древесина."/>
@@ -15,7 +15,7 @@
                 <text text="Сырьё: 25 000 л древесины. Вместимость для досок и длинных досок — по 20 000 л; для дров — 10 000 л."/>
             </paragraph>
         </page>
-        <page title="Восстановление старой лесопилки">
+        <page title="Восстановление старой лесопилки" iconSliceId="taigaHelp.oldSawmill">
             <paragraph>
                 <title text="Строительство"/>
                 <text text="Рабочих этапов: 24. Сначала демонтируются старые конструкции, затем возводятся новые. Понадобятся инструменты, балки, длинные доски, гвозди, строительный металл и цемент."/>
@@ -29,13 +29,13 @@
                 <text text="Вместимость для древесины — 300 000 л, для щепы — 200 000 л."/>
             </paragraph>
         </page>
-        <page title="Восстановление ограждения лесопилки">
+        <page title="Восстановление ограждения лесопилки" iconSliceId="taigaHelp.sawmillFence">
             <paragraph>
                 <title text="Строительство"/>
                 <text text="Рабочих этапов: 11. Для восстановления ограждения требуются инструменты и доски."/>
             </paragraph>
         </page>
-        <page title="Большая лесопилка">
+        <page title="Большая лесопилка" iconSliceId="taigaHelp.bigSawmill">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -53,7 +53,7 @@
                 <text text="Вместимость для древесины — 300 000 л, для щепы — 200 000 л."/>
             </paragraph>
         </page>
-        <page title="Целлюлозно-бумажное производство">
+        <page title="Целлюлозно-бумажное производство" iconSliceId="taigaHelp.pulpPaper">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -71,7 +71,7 @@
                 <text text="Вместимость для щепы — 1 000 000 л, воды — 100 000 л."/>
             </paragraph>
         </page>
-        <page title="Цех производства моносмеси">
+        <page title="Цех производства моносмеси" iconSliceId="taigaHelp.monomix">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -89,7 +89,7 @@
                 <text text="Ёмкости для сена, силоса и соломы — по 200 000 л, для готовой моносмеси — 300 000 л. Склад рассчитан на 120 тюков."/>
             </paragraph>
         </page>
-        <page title="Молокоперерабатывающий завод">
+        <page title="Молокоперерабатывающий завод" iconSliceId="taigaHelp.milkProcessing">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -107,7 +107,7 @@
                 <text text="Коровье молоко — 100 000 л, козье и буйволиное — по 50 000 л. Склад готовой продукции рассчитан на 120 паллет."/>
             </paragraph>
         </page>
-        <page title="Производство биодизеля">
+        <page title="Производство биодизеля" iconSliceId="taigaHelp.biodiesel">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -125,7 +125,7 @@
                 <text text="Общая вместимость бункера для трёх видов сырья — 50 000 л; отдельная ёмкость дизеля — 25 000 л. Готовое топливо можно выдавать бочками по 600 л."/>
             </paragraph>
         </page>
-        <page title="Забойный цех">
+        <page title="Забойный цех" iconSliceId="taigaHelp.slaughterhouse">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -143,7 +143,7 @@
                 <text text="Склад продукции рассчитан на 350 паллет."/>
             </paragraph>
         </page>
-        <page title="Деревянный элеватор — очистка зерна">
+        <page title="Деревянный элеватор — очистка зерна" iconSliceId="taigaHelp.grainCleaning">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -161,7 +161,7 @@
                 <text text="При достижении рейтинга 10 открываются отдельные рецепты очистки с отбором и протравливанием семян. Семена выдаются через загрузочную трубу или бигбэгами по 1 000 л."/>
             </paragraph>
         </page>
-        <page title="Грядки">
+        <page title="Грядки" iconSliceId="taigaHelp.gardenBeds">
             <paragraph>
                 <title text="Готовое производство"/>
                 <text text="Грядки не требуют поэтапного строительства. Выращивают клубнику, огурцы, помидоры и белокочанную капусту; предусмотрена сезонная механика."/>
@@ -171,7 +171,7 @@
                 <text text="Для выращивания используются семена и вода."/>
             </paragraph>
         </page>
-        <page title="Цех консервирования">
+        <page title="Цех консервирования" iconSliceId="taigaHelp.canningShop">
             <paragraph>
                 <title text="Готовое производство"/>
                 <text text="Цех не требует поэтапного строительства. Перерабатывает овощи, клубнику и грибы; выпускает солёные овощи, варенье и три вида солёных грибов."/>

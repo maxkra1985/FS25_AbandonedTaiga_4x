@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <helpLines>
     <category title="Строительство складов">
-        <page title="Большой склад">
+        <page title="Большой склад" iconSliceId="taigaHelp.storage">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -15,7 +15,7 @@
                 <text text="Вместимость — 1 000 единиц хранения. Можно хранить паллеты и тюки."/>
             </paragraph>
         </page>
-        <page title="Логистический склад древесины">
+        <page title="Логистический склад древесины" iconSliceId="taigaHelp.woodDistributor">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -33,7 +33,7 @@
                 <text text="Входное хранилище древесины — 500 000 л, выходное — 1 000 000 л."/>
             </paragraph>
         </page>
-        <page title="Большой бетонный силос 12 × 50 м">
+        <page title="Большой бетонный силос 12 × 50 м" iconSliceId="taigaHelp.bunkerSilo">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -47,7 +47,7 @@
                 <text text="Используется для приготовления силоса."/>
             </paragraph>
         </page>
-        <page title="Деревянный элеватор — хранение">
+        <page title="Деревянный элеватор — хранение" iconSliceId="taigaHelp.grainStorage">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>

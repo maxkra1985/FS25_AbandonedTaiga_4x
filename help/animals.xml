@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <helpLines>
     <category title="Строительство загонов для животных">
-        <page title="Таёжный коровник">
+        <page title="Таёжный коровник" iconSliceId="taigaHelp.cowBarn">
             <paragraph>
                 <title text="Строительство"/>
                 <text text="Рабочих этапов: 16. Реконструкция начинается с демонтажа старых конструкций."/>
@@ -11,13 +11,13 @@
                 <text text="До 300 животных. Вместимость кормов — 350 000 л. Вода подаётся автоматически; предусмотрен склад тюков."/>
             </paragraph>
         </page>
-        <page title="Ограждение коровника">
+        <page title="Ограждение коровника" iconSliceId="taigaHelp.cowBarnFence">
             <paragraph>
                 <title text="Строительство"/>
                 <text text="Рабочих этапов: 11. Для строительства предусмотрены поставки инструментов и древесины."/>
             </paragraph>
         </page>
-        <page title="Курятник с открытым загоном">
+        <page title="Курятник с открытым загоном" iconSliceId="taigaHelp.chickenCoop">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
@@ -31,7 +31,7 @@
                 <text text="До 1 000 кур; вместимость корма — 35 000 л."/>
             </paragraph>
         </page>
-        <page title="Овчарня с насосом и накопителем воды">
+        <page title="Овчарня с насосом и накопителем воды" iconSliceId="taigaHelp.sheepBarn">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <helpLines>
     <category title="Строительство инструментов">
-        <page title="Ремонтная мастерская">
+        <page title="Ремонтная мастерская" iconSliceId="taigaHelp.repairWorkshop">
             <paragraph>
                 <title text="Дополнение"/>
                 <text text="Для размещения этой постройки требуется подключить FS25_AbandonedTaiga_BuildingsUnderConstruction."/>
