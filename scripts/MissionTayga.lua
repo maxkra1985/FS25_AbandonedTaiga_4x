@@ -521,6 +521,7 @@ end
 -- Передаёт серверный update в систему подрядчиков после штатного update миссии.
 function MissionTayga:update(dt)
     MissionTayga:superClass().update(self, dt)
+    if self.mapHelpStartup ~= nil then MapHelpSystem.updateStartup(self, dt) end
     if self.taigaMushrooms ~= nil then self.taigaMushrooms:update(dt) end
 
     if self.loggingContractor ~= nil then
@@ -549,6 +550,7 @@ end
 
 -- Освобождает ресурсы собственных систем карты перед удалением Mission00.
 function MissionTayga:delete()
+    if self.cancelHelpUpdate ~= nil then MapHelpSystem.cancelStartup(self) end
     if self.taigaMushrooms ~= nil then
         self.taigaMushrooms:delete()
         self.taigaMushrooms = nil

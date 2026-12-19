@@ -6,55 +6,58 @@
 		<size width="2048" height="2048"/>
 	</meta>
 	<slices>
-		<!-- 1. О карте -->
+		<!-- =========================================================== -->
+		<!-- О карте -->
 		<slice id="about" uvs="0px 0px 256px 256px"/>
-		<!-- 2. Как строить -->
-		<slice id="construction" uvs="256px 0px 256px 256px"/>
-		<!-- 3. Строительные материалы -->
-		<slice id="materials" uvs="512px 0px 256px 256px"/>
-		<!-- 4. Реконструкция бревенчатого дома -->
-		<slice id="logCabin" uvs="768px 0px 256px 256px"/>
-		<!-- 5. Малая лесопилка -->
-		<slice id="smallSawmill" uvs="1024px 0px 256px 256px"/>
-		<!-- 6. Восстановление старой лесопилки -->
-		<slice id="oldSawmill" uvs="1280px 0px 256px 256px"/>
-		<!-- 7. Восстановление ограждения лесопилки -->
-		<slice id="sawmillFence" uvs="1536px 0px 256px 256px"/>
-		<!-- 8. Большая лесопилка -->
-		<slice id="bigSawmill" uvs="1792px 0px 256px 256px"/>
-		<!-- 9. Целлюлозно-бумажное производство -->
-		<slice id="pulpPaper" uvs="0px 256px 256px 256px"/>
-		<!-- 10. Цех производства моносмеси -->
-		<slice id="monomix" uvs="256px 256px 256px 256px"/>
-		<!-- 11. Молокоперерабатывающий завод -->
-		<slice id="milkProcessing" uvs="512px 256px 256px 256px"/>
-		<!-- 12. Производство биодизеля -->
-		<slice id="biodiesel" uvs="768px 256px 256px 256px"/>
-		<!-- 13. Забойный цех -->
-		<slice id="slaughterhouse" uvs="1024px 256px 256px 256px"/>
-		<!-- 14. Деревянный элеватор — очистка зерна -->
-		<slice id="grainCleaning" uvs="1280px 256px 256px 256px"/>
-		<!-- 15. Грядки -->
-		<slice id="gardenBeds" uvs="1536px 256px 256px 256px"/>
-		<!-- 16. Цех консервирования -->
-		<slice id="canningShop" uvs="1792px 256px 256px 256px"/>
-		<!-- 17. Таёжный коровник -->
-		<slice id="cowBarn" uvs="0px 512px 256px 256px"/>
-		<!-- 18. Ограждение коровника -->
-		<slice id="cowBarnFence" uvs="256px 512px 256px 256px"/>
-		<!-- 19. Курятник с открытым загоном -->
-		<slice id="chickenCoop" uvs="512px 512px 256px 256px"/>
-		<!-- 20. Овчарня с насосом и накопителем воды -->
-		<slice id="sheepBarn" uvs="768px 512px 256px 256px"/>
-		<!-- 21. Ремонтная мастерская -->
-		<slice id="repairWorkshop" uvs="1024px 512px 256px 256px"/>
-		<!-- 22. Большой склад -->
-		<slice id="storage" uvs="1280px 512px 256px 256px"/>
-		<!-- 23. Логистический склад древесины -->
-		<slice id="woodDistributor" uvs="1536px 512px 256px 256px"/>
-		<!-- 24. Большой бетонный силос 12 × 50 м -->
-		<slice id="bunkerSilo" uvs="1792px 512px 256px 256px"/>
-		<!-- 25. Деревянный элеватор — хранение -->
-		<slice id="grainStorage" uvs="0px 768px 256px 256px"/>
+		<!-- Железнодорожный вокзал -->
+		<slice id="railway" uvs="256px 0px 256px 256px"/>
+		<!-- Как строить -->
+		<slice id="construction" uvs="512px 0px 256px 256px"/>
+		<!-- Строительные материалы -->
+		<slice id="materials" uvs="768px 0px 256px 256px"/>
+		<!-- Цех консервирования -->
+		<slice id="canningShop" uvs="1536px 0px 256px 256px"/>
+		<!-- Реконструкция бревенчатого дома -->
+		<slice id="logCabin" uvs="1024px 0px 256px 256px"/>
+		<!-- В DDS заполнены первые шесть ячеек. До добавления отдельных рисунков
+		     используем дом с инструментами для реконструкции, забор для ограждений,
+		     кран для строительства и стройматериалы для складов. -->
+		<slice id="cowBarn" uvs="1024px 0px 256px 256px"/>
+		<slice id="cowBarnFence" uvs="1280px 0px 256px 256px"/>
+		<slice id="oldSawmill" uvs="1024px 0px 256px 256px"/>
+		<slice id="sawmillFence" uvs="1280px 0px 256px 256px"/>
+
+		<!-- Малая лесопилка -->
+		<slice id="smallSawmill" uvs="512px 0px 256px 256px"/>
+		<!-- Большая лесопилка -->
+		<slice id="bigSawmill" uvs="512px 0px 256px 256px"/>
+		<!-- Целлюлозно-бумажное производство -->
+		<slice id="pulpPaper" uvs="512px 0px 256px 256px"/>
+		<!-- Цех производства моносмеси -->
+		<slice id="monomix" uvs="512px 0px 256px 256px"/>
+		<!-- Молокоперерабатывающий завод -->
+		<slice id="milkProcessing" uvs="512px 0px 256px 256px"/>
+		<!-- Производство биодизеля -->
+		<slice id="biodiesel" uvs="512px 0px 256px 256px"/>
+		<!-- Забойный цех -->
+		<slice id="slaughterhouse" uvs="512px 0px 256px 256px"/>
+		<!-- Деревянный элеватор — очистка зерна -->
+		<slice id="grainCleaning" uvs="512px 0px 256px 256px"/>
+		<!-- Грядки -->
+		<slice id="gardenBeds" uvs="512px 0px 256px 256px"/>
+		<!-- Курятник с открытым загоном -->
+		<slice id="chickenCoop" uvs="512px 0px 256px 256px"/>
+		<!-- Овчарня с насосом и накопителем воды -->
+		<slice id="sheepBarn" uvs="512px 0px 256px 256px"/>
+		<!-- Ремонтная мастерская -->
+		<slice id="repairWorkshop" uvs="512px 0px 256px 256px"/>
+		<!-- Большой склад -->
+		<slice id="storage" uvs="768px 0px 256px 256px"/>
+		<!-- Логистический склад древесины -->
+		<slice id="woodDistributor" uvs="768px 0px 256px 256px"/>
+		<!-- Большой бетонный силос 12 × 50 м -->
+		<slice id="bunkerSilo" uvs="768px 0px 256px 256px"/>
+		<!-- Деревянный элеватор — хранение -->
+		<slice id="grainStorage" uvs="768px 0px 256px 256px"/>
 	</slices>
 </texture>

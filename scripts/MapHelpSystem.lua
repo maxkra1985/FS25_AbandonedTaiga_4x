@@ -290,10 +290,200 @@ function MapHelpSystem.load(mission, manifestPath)
     local validIcons, missingIcons = MapHelpSystem.validateThumbnails(
         manager, customEnvironment, firstCategory, atlasStatus)
     mission.mapHelpLoaded = true
+    if pageCount > 0 then
+        mission.mapHelpStartup = {environment = customEnvironment, section = firstCategory, elapsed = 0}
+    end
 
     Logging.info("%s Миниатюры: атласов=%d, доступно=%d, скрыто=%d",
         LOG_PREFIX, atlasCount, validIcons, missingIcons)
 
     Logging.info("%s Справочник карты %s: файлов=%d, разделов=%d, статей=%d",
         LOG_PREFIX, customEnvironment, fileCount, categoryCount, pageCount)
+end
+
+-- В списке справки могут быть другие моды. Ищем название карты, а не номер вкладки.
+local function findMapSelector(element, environment, title)
+    if type(element.setState) == "function" and type(element.texts) == "table" then
+        for index, text in ipairs(element.texts) do
+            if text == environment or text == title
+                or (type(text) == "string" and type(title) == "string" and utf8ToUpper(text) == utf8ToUpper(title)) then
+                return element, index
+            end
+        end
+    end
+    for _, child in ipairs(element.elements or {}) do
+        local selector, index = findMapSelector(child, environment, title)
+        if selector ~= nil then return selector, index end
+    end
+end
+
+-- Выбираем статью только после того, как GUI действительно открыл HelpFrame.
+local function selectMapArticle(frame, request)
+    local selector, index = findMapSelector(frame, request.environment, request.title)
+    if selector == nil then return false end
+    if not request.selected or selector:getState() ~= index then
+        selector:setState(index, true)
+        request.selected = true
+    end
+    if selector:getState() ~= index then return false end
+
+    for _, control in pairs(frame) do
+        if type(control) == "table" and control.dataSource == frame
+            and type(control.setSelectedItem) == "function" then
+            control:setSelectedItem(request.section, 1, true, true)
+            if control.selectedSectionIndex == request.section and control.selectedIndex == 1 then
+                return true
+            end
+        end
+    end
+    return false
+end
+
+-- В FS25 справка вложена в меню с плитками сохранения и настроек.
+local function openHelpTile(menu, frame)
+    local hub = menu.currentPage
+    if hub ~= nil then
+        local click = hub.onClickHelpLine or hub.onClickHelp
+        if type(click) == "function" then
+            click(hub)
+            return
+        end
+        local button = hub.helpLineButton or hub.helpButton
+        if button ~= nil and type(button.raiseClickCallback) == "function" then
+            button:raiseClickCallback(true)
+            return
+        end
+    end
+    local open = menu.openHelpLineScreen or menu.openHelpScreen
+    if type(open) == "function" then
+        open(menu)
+    else
+        menu:goToPage(frame, true)
+    end
+end
+
+local function advanceHelp(menu, frame, request)
+    if g_gui.currentGuiName ~= "InGameMenu" or g_gui:getIsDialogVisible() then
+        return true -- закрыто игроком или открыт другой экран
+    end
+    request.frames = request.frames + 1
+    if menu.currentPage ~= frame then
+        if request.entered then return true end
+        if request.frames == 1 then
+            request.initialPage = menu.currentPage
+            if menu.pageSave ~= nil then
+                menu:goToPage(menu.pageSave, true)
+            elseif type(menu.openSaveScreen) == "function" then
+                menu:openSaveScreen()
+            else
+                menu:goToPage(frame, true)
+            end
+        elseif not request.clicked and menu.currentPage ~= nil
+            and (menu.currentPage == menu.pageSave or menu.currentPage ~= request.initialPage
+                or request.frames >= 4) then
+            request.clicked = true
+            Logging.info("%s Переход к справке из %s", LOG_PREFIX, tostring(menu.currentPage.name))
+            openHelpTile(menu, frame)
+        elseif request.frames == 7 and menu.pagingElement ~= nil then
+            -- Резервный переход только для доступной вкладки.
+            local paging = menu.pagingElement
+            for index, pageId in ipairs(paging.pageMapping or {}) do
+                if paging:getPageElementByIndex(pageId) == frame then
+                    paging:setPage(index)
+                    break
+                end
+            end
+        end
+    elseif not request.entered then
+        request.entered = true
+    elseif selectMapArticle(frame, request) then
+        Logging.info("%s Выбрана справка %s, раздел %d, статья 1", LOG_PREFIX,
+            request.environment, request.section)
+        return true
+    end
+    if request.frames >= 20 then
+        if menu.currentPage ~= frame then
+            local names = {}
+            for key, value in pairs(InGameMenu or {}) do
+                if type(key) == "string" and type(value) == "function"
+                    and string.find(string.lower(key), "help", 1, true) then
+                    table.insert(names, key)
+                end
+            end
+            Logging.info("%s Методы справки InGameMenu: %s", LOG_PREFIX, table.concat(names, ", "))
+        end
+        for key, control in pairs(frame) do
+            if type(control) == "table" and type(control.texts) == "table" then
+                Logging.info("%s %s: %s", LOG_PREFIX, tostring(key), table.concat(control.texts, " | "))
+            end
+        end
+        Logging.warning("%s Автозапуск: вкладка=%s, справка=%s, название=%s, раздел=%d",
+            LOG_PREFIX, tostring(menu.currentPage and menu.currentPage.name),
+            tostring(frame.name), tostring(request.title), request.section)
+        return true
+    end
+    return false
+end
+
+-- В одиночной игре пауза останавливает миссию, но не обновление GUI.
+function MapHelpSystem.cancelStartup(mission)
+    if mission.cancelHelpUpdate ~= nil then mission.cancelHelpUpdate() end
+end
+
+local function openMapHelp(mission, menu, request)
+    local frame = menu.pageHelpLine or menu.pageHelp
+    if frame == nil or type(menu.goToPage) ~= "function" then
+        Logging.warning("%s Вкладка справки недоступна", LOG_PREFIX)
+        return
+    end
+    local mod = g_modManager:getModByName(request.environment)
+    request.title = mod ~= nil and mod.title or nil
+    request.frames = 0
+    g_gui:showGui("InGameMenu")
+
+    local gui = g_gui
+    local previous, override = gui.update, rawget(gui, "update")
+    local active = true
+    local function update(self, dt)
+        previous(self, dt)
+        if not active then return end
+        local ok, done = pcall(advanceHelp, menu, frame, request)
+        if not ok or done then
+            MapHelpSystem.cancelStartup(mission)
+            if not ok then
+                Logging.warning("%s Ошибка выбора справки: %s", LOG_PREFIX, tostring(done))
+            end
+        end
+    end
+    mission.cancelHelpUpdate = function()
+        active = false
+        if gui.update == update then gui.update = override end
+        mission.cancelHelpUpdate = nil
+    end
+    gui.update = update
+end
+
+-- Запрос живёт только в этой миссии. Ждём закрытия стартовых диалогов и выбора фермы.
+function MapHelpSystem.updateStartup(mission, dt)
+    local request = mission.mapHelpStartup
+    if request == nil then return end
+    local menu = g_inGameMenu or mission.inGameMenu
+    if menu ~= nil and menu.currentPage ~= nil and g_gui ~= nil and g_gui.currentGuiName == "InGameMenu"
+        and (menu.currentPage == menu.pageHelpLine or menu.currentPage == menu.pageHelp) then
+        mission.mapHelpStartup = nil
+        return
+    end
+    if menu == nil or g_gui == nil or g_localPlayer == nil or g_gui:getIsGuiVisible()
+        or mission:getFarmId() == nil or mission:getFarmId() == FarmManager.SPECTATOR_FARM_ID then
+        request.elapsed = 0
+        return
+    end
+    request.elapsed = request.elapsed + dt
+    if request.elapsed < 1000 then return end
+
+    mission.mapHelpStartup = nil
+    local ok, err = pcall(openMapHelp, mission, menu, request)
+    if not ok then
+        Logging.warning("%s Не удалось открыть справку карты: %s", LOG_PREFIX, tostring(err))
+    end
 end
