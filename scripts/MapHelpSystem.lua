@@ -319,7 +319,7 @@ end
 
 -- Выбираем статью только после того, как GUI действительно открыл HelpFrame.
 local function selectMapArticle(frame, request)
-    local selector, index = findMapSelector(frame, request.environment, request.title)
+    local selector, index = findMapSelector(frame.helpLineSelector or frame, request.environment, request.title)
     if selector == nil then return false end
     if not request.selected or selector:getState() ~= index then
         selector:setState(index, true)
@@ -341,6 +341,13 @@ end
 
 -- В FS25 справка вложена в меню с плитками сохранения и настроек.
 local function openHelpTile(menu, frame)
+    -- Штатный обработчик FS25 сам включает вложенную страницу справки.
+    -- goToPage для скрытой страницы может вернуть игрока на обзор карты.
+    if type(menu.openHelpLine) == "function" then
+        Logging.info("%s Открываем справку через InGameMenu:openHelpLine()", LOG_PREFIX)
+        menu:openHelpLine()
+        return
+    end
     local hub = menu.currentPage
     if hub ~= nil then
         local click = hub.onClickHelpLine or hub.onClickHelp
@@ -362,46 +369,36 @@ local function openHelpTile(menu, frame)
     end
 end
 
-local function advanceHelp(menu, frame, request)
+local function advanceHelp(menu, frame, request, dt)
     if g_gui.currentGuiName ~= "InGameMenu" or g_gui:getIsDialogVisible() then
         return true -- закрыто игроком или открыт другой экран
     end
-    request.frames = request.frames + 1
+    request.waitMs = request.waitMs + dt
     if menu.currentPage ~= frame then
         if request.entered then return true end
-        if request.frames == 1 then
-            request.initialPage = menu.currentPage
-            if menu.pageSave ~= nil then
+        if not request.settingsRequested then
+            request.settingsRequested = true
+            if menu.pageSave ~= nil and menu.currentPage ~= menu.pageSave then
                 menu:goToPage(menu.pageSave, true)
-            elseif type(menu.openSaveScreen) == "function" then
+            elseif menu.pageSave == nil and type(menu.openSaveScreen) == "function" then
                 menu:openSaveScreen()
-            else
-                menu:goToPage(frame, true)
             end
         elseif not request.clicked and menu.currentPage ~= nil
-            and (menu.currentPage == menu.pageSave or menu.currentPage ~= request.initialPage
-                or request.frames >= 4) then
+            and (menu.pageSave == nil or menu.currentPage == menu.pageSave) then
             request.clicked = true
+            request.waitMs = 0
             Logging.info("%s Переход к справке из %s", LOG_PREFIX, tostring(menu.currentPage.name))
             openHelpTile(menu, frame)
-        elseif request.frames == 7 and menu.pagingElement ~= nil then
-            -- Резервный переход только для доступной вкладки.
-            local paging = menu.pagingElement
-            for index, pageId in ipairs(paging.pageMapping or {}) do
-                if paging:getPageElementByIndex(pageId) == frame then
-                    paging:setPage(index)
-                    break
-                end
-            end
         end
     elseif not request.entered then
         request.entered = true
+        request.waitMs = 0
     elseif selectMapArticle(frame, request) then
         Logging.info("%s Выбрана справка %s, раздел %d, статья 1", LOG_PREFIX,
             request.environment, request.section)
         return true
     end
-    if request.frames >= 20 then
+    if request.waitMs >= 3000 then
         if menu.currentPage ~= frame then
             local names = {}
             for key, value in pairs(InGameMenu or {}) do
@@ -438,7 +435,7 @@ local function openMapHelp(mission, menu, request)
     end
     local mod = g_modManager:getModByName(request.environment)
     request.title = mod ~= nil and mod.title or nil
-    request.frames = 0
+    request.waitMs = 0
     g_gui:showGui("InGameMenu")
 
     local gui = g_gui
@@ -447,7 +444,7 @@ local function openMapHelp(mission, menu, request)
     local function update(self, dt)
         previous(self, dt)
         if not active then return end
-        local ok, done = pcall(advanceHelp, menu, frame, request)
+        local ok, done = pcall(advanceHelp, menu, frame, request, dt)
         if not ok or done then
             MapHelpSystem.cancelStartup(mission)
             if not ok then
